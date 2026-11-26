@@ -1,0 +1,101 @@
+{
+  "created_at": "2026-10-28T18:23:20+08:00",
+  "robot_motion_requested_for_report": false,
+  "files": [
+    {
+      "source": "/home/rob/table_clean_ws/.agent_tasks/5cd7ad19-e4b3-4f1b-9d3e-3c21b6ea97fd/output/round_0001/camera_rgb.jpg",
+      "copy": "images/01_before.jpg",
+      "sha256": "078ec77609ed59be32903658bd11091dcecc36f0ab7c4a1d9ec89c862f0b02d4"
+    },
+    {
+      "source": "/home/rob/table_clean_ws/.agent_tasks/5c55b986-a8c9-4510-92b4-df65a9083432/output/round_0001/agent_overlay.jpg",
+      "copy": "images/02_agent_choices.jpg",
+      "sha256": "8aa33641e2268ca7e5145c6c13ef68c23f4660a8ebd7695186d12e69fe50b87d"
+    },
+    {
+      "source": "/home/rob/table_clean_ws/debug_output/two_bowls_live_20261028/during_green/frame_001.png",
+      "copy": "images/03_during_green.png",
+      "sha256": "769c03e84ab0d9c760b5a273c959ec298708f8f8b2292a866010a08437bb9eb3"
+    },
+    {
+      "source": "/home/rob/table_clean_ws/.agent_tasks/23d3fc37-69f3-495e-b379-5f103d091479/output/round_0002/camera_rgb.jpg",
+      "copy": "images/04_after_green.jpg",
+      "sha256": "fca2f6deac3bf78641ba1d7e2fd282c5c51419f7abe48f9d2686a91ec09e4527"
+    },
+    {
+      "source": "/home/rob/table_clean_ws/.agent_tasks/0a9d4cf0-3a6d-4fbc-bcfd-87c4c35d55c6/output/round_0001/camera_rgb.jpg",
+      "copy": "images/05_last_preview.jpg",
+      "sha256": "4131928728692dd6e5c51f4d8eb3b7992f0ed5131c510eb6181fe41b4f8db097"
+    },
+    {
+      "source": "/home/rob/table_clean_ws/.agent_tasks/8d3ba515-a337-4d23-aa3c-028b32e9829c/output/result.json",
+      "copy": "evidence/8d3ba515-a337-4d23-aa3c-028b32e9829c.json",
+      "sha256": "aed66fcd021338268a59c46cccc6600cb6cfe12b11cb08d07fe2c137f935fa7f"
+    },
+    {
+      "source": "/home/rob/table_clean_ws/.agent_tasks/5cd7ad19-e4b3-4f1b-9d3e-3c21b6ea97fd/output/result.json",
+      "copy": "evidence/5cd7ad19-e4b3-4f1b-9d3e-3c21b6ea97fd.json",
+      "sha256": "a2c58dc62a1d3859fa301bfafd06139f0f961331769c611eb3b81fbb6ada8165"
+    },
+    {
+      "source": "/home/rob/table_clean_ws/.agent_tasks/5c55b986-a8c9-4510-92b4-df65a9083432/output/result.json",
+      "copy": "evidence/5c55b986-a8c9-4510-92b4-df65a9083432.json",
+      "sha256": "f5b929f7ea375030a7cd347ea6ae6fad41502d52252588d966ff21e9a9fee5f5"
+    },
+    {
+      "source": "/home/rob/table_clean_ws/.agent_tasks/cb7351ed-f450-4552-add5-92ceadfc6eb0/output/result.json",
+      "copy": "evidence/cb7351ed-f450-4552-add5-92ceadfc6eb0.json",
+      "sha256": "bf088e115c4cdcd2157ff50d52ff399be850aea82c27ad3eff4cb95a92eb07e9"
+    },
+    {
+      "source": "/home/rob/table_clean_ws/.agent_tasks/0bfe9fd1-b403-456b-9c06-1b2d49e9902b/output/result.json",
+      "copy": "evidence/0bfe9fd1-b403-456b-9c06-1b2d49e9902b.json",
+      "sha256": "393fce6371301d93c1131b07fa99c6faeeaf6dabba1cd165c562b96365c18ac6"
+    },
+    {
+      "source": "/home/rob/table_clean_ws/.agent_tasks/23d3fc37-69f3-495e-b379-5f103d091479/output/result.json",
+      "copy": "evidence/23d3fc37-69f3-495e-b379-5f103d091479.json",
+      "sha256": "381d28bd1798166e0df2acd4beacb925b29be0b274cdcff33792711a4a198a93"
+    },
+    {
+      "source": "/home/rob/table_clean_ws/.agent_tasks/7fde4776-85a2-4a83-b757-c3754a3144bd/output/result.json",
+      "copy": "evidence/7fde4776-85a2-4a83-b757-c3754a3144bd.json",
+      "sha256": "af14925e7e853a7193a34d54b0d126a2f853ec809a5070f14360e55617ce6a06"
+    },
+    {
+      "source": "/home/rob/table_clean_ws/.agent_tasks/0a9d4cf0-3a6d-4fbc-bcfd-87c4c35d55c6/output/result.json",
+      "copy": "evidence/0a9d4cf0-3a6d-4fbc-bcfd-87c4c35d55c6.json",
+      "sha256": "0377babfcfd1d536088d8101c83283b18f8b66aa29b064e8d6bbf27ed6fc40bf"
+    },
+    {
+      "source": "/home/rob/table_clean_ws/.agent_tasks/23d3fc37-69f3-495e-b379-5f103d091479/output/round_0001/scene.json",
+      "copy": "evidence/green_scene_0001.json",
+      "sha256": "a91ff2d5cba2697e77420515860b9cee61ec68e09d67d5cbc3324208ef6499fe"
+    },
+    {
+      "source": "/home/rob/table_clean_ws/.agent_tasks/23d3fc37-69f3-495e-b379-5f103d091479/output/round_0002/scene.json",
+      "copy": "evidence/green_scene_0002.json",
+      "sha256": "c77ac693c00c2ac3785ed187a66a37e4e0ce6ecbf559b31305a94ac1317f28e2"
+    },
+    {
+      "source": "/home/rob/table_clean_ws/.agent_tasks/23d3fc37-69f3-495e-b379-5f103d091479/output/round_0003/scene.json",
+      "copy": "evidence/green_scene_0003.json",
+      "sha256": "09c8aaa624e3ce3d702431bfa33ded5c04f819a4673d4bd813a024339bfb135f"
+    },
+    {
+      "source": "/home/rob/table_clean_ws/.agent_tasks/23d3fc37-69f3-495e-b379-5f103d091479/output/round_0004/scene.json",
+      "copy": "evidence/green_scene_0004.json",
+      "sha256": "120babfc427f7aedb6469b759352b6235ebad0ff8628ecf2ea130334439e15a6"
+    },
+    {
+      "source": "/home/rob/table_clean_ws/.agent_tasks/23d3fc37-69f3-495e-b379-5f103d091479/output/round_0001/execution.json",
+      "copy": "evidence/green_execution.json",
+      "sha256": "63af7eadd8690603b4f55a665bd47c6e324746c1e42d12b3c718a56ee9fb4b14"
+    },
+    {
+      "source": "/run/user/1000/robot-grasp-2/logs/20261028-180043-ySBJLV/ur_driver.log",
+      "copy": "evidence/ur_driver.log",
+      "sha256": "4eb99c71c12b7445841cb59321689c4a776675efc546709ab4e1dad54158a36f"
+    }
+  ]
+}

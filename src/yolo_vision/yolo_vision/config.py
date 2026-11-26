@@ -1,6 +1,6 @@
 """Validated JSON configuration; paths are resolved against the package share."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import json
 import math
 from pathlib import Path
@@ -33,8 +33,20 @@ class VisionConfig:
     tile_single_confidence: float = 0.35
     # Optional shared clear-table configuration. Legacy observations stay unchanged.
     tray_config_path: str | None = None
+    # Frozen visual-prompt YOLOE: one inference returns all scene classes.
+    # None retains standalone/legacy single-target operation.
+    scene_classes: list | None = None
+    # Map model labels to task labels without changing visual embeddings.
+    class_aliases: dict = field(default_factory=dict)
+    class_confidences: dict = field(default_factory=dict)
 
     def __post_init__(self):
+        if (not isinstance(self.class_confidences, dict)
+                or any(self.scene_classes is None or name not in self.scene_classes
+                       or isinstance(value, bool) or not isinstance(value, (int, float))
+                       or not math.isfinite(value) or not 0 < value <= 1
+                       for name, value in self.class_confidences.items())):
+            raise ValueError('invalid_config:class_confidences')
         if type(self.inference_tile_size) is not int or self.inference_tile_size < 0 or 0 < self.inference_tile_size < 64:
             raise ValueError('invalid_config:inference_tile_size')
         for name in ('tile_overlap', 'tile_mask_iou', 'tile_single_confidence'):
@@ -52,7 +64,24 @@ class VisionConfig:
         if self.tray_config_path is not None and (not isinstance(self.tray_config_path, str)
                                                  or not self.tray_config_path.strip()):
             raise ValueError("invalid_config:tray_config_path")
-        if self.device != "intel:cpu":
+        if self.scene_classes is not None:
+            names = self.scene_classes
+            if (not isinstance(names, list) or len(names) < 2
+                    or any(not isinstance(n, str) or not n.strip() or n != n.strip() for n in names)
+                    or len(set(names)) != len(names) or self.target_class not in names):
+                raise ValueError('invalid_config:scene_classes')
+            if self.inference_roi is None:
+                raise ValueError('scene_inference_requires_table_roi')
+            if self.inference_tile_size != 0:
+                raise ValueError('scene_inference_requires_no_tiles')
+        if (not isinstance(self.class_aliases, dict)
+                or any(not isinstance(source, str) or not isinstance(target, str)
+                       or self.scene_classes is None or source not in self.scene_classes
+                       or target not in self.scene_classes or source == target
+                       or source == self.target_class or target in self.class_aliases
+                       for source, target in self.class_aliases.items())):
+            raise ValueError('invalid_config:class_aliases')
+        if self.device != "intel:cpu" and not (self.scene_classes is not None and self.device == 'cpu'):
             raise ValueError("first_version_requires_intel:cpu")
         for name in ("confidence", "sync_slop", "input_timeout", "max_source_age"):
             value = getattr(self, name)

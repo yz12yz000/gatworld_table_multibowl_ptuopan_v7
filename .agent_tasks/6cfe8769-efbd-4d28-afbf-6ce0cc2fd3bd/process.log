@@ -1,0 +1,7 @@
+收桌面：每轮选择托盘外一只碗，放入空位并返回后重新观察。 取物 ROI: [330, 375, 930, 595]
+rim_locator {"status": "waiting_input", "task_id": "aa28eda239f046869def3a3d850c00bb", "observation_id": "aa28eda239f046869def3a3d850c00bb/round_0001"}
+yolo_vision {"status": "ready", "task_id": "aa28eda239f046869def3a3d850c00bb", "observation_id": "aa28eda239f046869def3a3d850c00bb/round_0001", "source_not_before_ns": 1793349116932546615}
+yolo_vision {"status": "processing", "task_id": "aa28eda239f046869def3a3d850c00bb", "observation_id": "aa28eda239f046869def3a3d850c00bb/round_0001", "source_not_before_ns": 1793349116932546615}
+yolo_vision {"status": "failed", "failed_step": "processing", "reason": "Object of type int64 is not JSON serializable", "task_id": "aa28eda239f046869def3a3d850c00bb", "observation_id": "aa28eda239f046869def3a3d850c00bb/round_0001", "source_not_before_ns": 1793349116932546615}
+任务失败：Object of type int64 is not JSON serializable
+Result: /home/rob/table_clean_ws/.agent_tasks/6cfe8769-efbd-4d28-afbf-6ce0cc2fd3bd/output/result.json

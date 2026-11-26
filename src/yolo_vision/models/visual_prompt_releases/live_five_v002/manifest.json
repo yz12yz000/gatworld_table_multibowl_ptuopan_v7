@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "method": "yoloe_visual_prompt_no_training",
+  "classes": [
+    "bowl",
+    "tray",
+    "cup",
+    "plate",
+    "spoon"
+  ],
+  "profile": {
+    "schema_version": 1,
+    "annotation": "annotations/live_five_current_20261022.json",
+    "classes": [
+      "bowl",
+      "tray",
+      "cup",
+      "plate",
+      "spoon"
+    ],
+    "inference_roi": [
+      330,
+      375,
+      930,
+      595
+    ],
+    "imgsz": 960
+  },
+  "annotation": {
+    "schema_version": 1,
+    "image": "images/live_five_table_20261022.png",
+    "image_size": [
+      1280,
+      800
+    ],
+    "objects": [
+      {
+        "class_id": 0,
+        "bbox_xyxy": [
+          621,
+          470,
+          727,
+          564
+        ]
+      },
+      {
+        "class_id": 0,
+        "bbox_xyxy": [
+          677,
+          432,
+          753,
+          506
+        ]
+      },
+      {
+        "class_id": 0,
+        "bbox_xyxy": [
+          794,
+          423,
+          849,
+          470
+        ]
+      },
+      {
+        "class_id": 1,
+        "bbox_xyxy": [
+          351,
+          391,
+          580,
+          532
+        ]
+      },
+      {
+        "class_id": 2,
+        "bbox_xyxy": [
+          485,
+          409,
+          535,
+          466
+        ]
+      },
+      {
+        "class_id": 3,
+        "bbox_xyxy": [
+          755,
+          458,
+          865,
+          552
+        ]
+      },
+      {
+        "class_id": 6,
+        "bbox_xyxy": [
+          749,
+          491,
+          847,
+          531
+        ]
+      }
+    ]
+  },
+  "ultralytics_version": "8.4.89",
+  "base_model_sha256": "48f24206bc8680d60cbbfa296b0140da849669b9515058b72f5a945142df0654",
+  "reference_sha256": "d6620111ef1036468675778c3d2b4cf5338ef83c4028b62d993e0c1ab99ad511",
+  "annotation_sha256": "edbdb0058c375e6cbd66f3e2d14b0dd6b58ec5d91f8cbea61f2e59713c78cb89",
+  "model_sha256": "28756e3dd188d978bc509145e382cff662cf728c04b04a9774164f28d97353c7",
+  "validation_status": "reference_smoke_only_not_hardware_approved"
+}

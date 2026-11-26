@@ -59,6 +59,7 @@ def decode_state(raw):
 OPEN_POSITION = 680
 OPEN_TOLERANCE = 10
 ALREADY_OPEN_SETTLE_TIME = .4
+READ_COMMAND_DELAY = .1
 COMMAND_QUERY_DELAY = .2
 QUERY_RETRY_INTERVAL = .5
 POLL_INTERVAL = .15
@@ -218,8 +219,12 @@ class DriverClient:
         completion = Completion(command, before, confirmation_time, time.monotonic())
 
         def issue_once():
-            if deadline - time.monotonic() < settle_time + COMMAND_QUERY_DELAY + .5:
+            if deadline - time.monotonic() < settle_time + READ_COMMAND_DELAY + COMMAND_QUERY_DELAY + .5:
                 raise TimeoutError('gripper_insufficient_time_to_confirm_command')
+            # Do not turn the serial bus around immediately after a fragmented
+            # state reply. A field failure sent Close <1 ms after its last byte;
+            # fresh readback remained Open. Keep one write and require feedback.
+            self.pause(READ_COMMAND_DELAY, deadline)
             self.send(command)
             # Give the serial write time to complete before a register read.
             self.pause(COMMAND_QUERY_DELAY, deadline)

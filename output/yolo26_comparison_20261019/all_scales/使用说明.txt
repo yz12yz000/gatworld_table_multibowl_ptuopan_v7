@@ -1,0 +1,16 @@
+YOLO26 N/S/M/L/X 分割模型对比结果
+
+每个模型目录包含三张输入图的结果：
+*_all.jpg：全部类别的检测框、置信度和分割掩膜
+*_bowl.jpg：仅保留 bowl 类别的标注
+*.json：检测类别、置信度、边界框和分割轮廓
+*_masks/000.png 等：逐实例二值掩膜，编号对应 JSON 数组顺序
+
+summary.csv：15 次推理的检测数量、碗数量和推理耗时
+manifest.json：参数、模型来源、权重 SHA256、输入图片 SHA256
+
+参数：imgsz=512，conf=0.1，device=intel:cpu，retina_masks=True，rect=False。
+模型使用 OpenVINO 后端，end2end=False。原默认模型及配置未修改。
+数量是模型预测值，不是真实标注；单次耗时不等同于严谨性能基准。
+
+复现：在工作区运行 bash tools/run_yolo26_comparison.sh

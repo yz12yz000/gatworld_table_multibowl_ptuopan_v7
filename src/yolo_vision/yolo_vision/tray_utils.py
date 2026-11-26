@@ -85,6 +85,11 @@ def validate_tray_config(config, *, require_calibrated=False):
         raise ValueError("invalid_tray:schema_version")
     if type(c.get("calibrated")) is not bool:
         raise ValueError("invalid_tray:calibrated")
+    # Calibration describes measured geometry; motion approval is a separate
+    # field so a newly edited field file cannot silently authorize execution.
+    c.setdefault("motion_approved", False)
+    if type(c["motion_approved"]) is not bool:
+        raise ValueError("invalid_tray:motion_approved")
     # The existing XYZ release interface uses base/tool0, not base_link.
     if c.get("frame_id") != "base":
         raise ValueError("invalid_tray:frame_id:requires_base")
@@ -100,6 +105,13 @@ def validate_tray_config(config, *, require_calibrated=False):
         raise ValueError("invalid_tray:yolo.confidence")
     if type(yolo.get("imgsz")) is not int or yolo["imgsz"] < 32 or yolo["imgsz"] % 32:
         raise ValueError("invalid_tray:yolo.imgsz")
+    c["outer_size_relative_tolerance"] = _number(
+        c.get("outer_size_relative_tolerance", .05), "outer_size_relative_tolerance", positive=True)
+    if c["outer_size_relative_tolerance"] > .10:
+        raise ValueError("invalid_tray:outer_size_relative_tolerance")
+    c.setdefault("source_membership", "footprint")
+    if c["source_membership"] not in ("footprint", "center"):
+        raise ValueError("invalid_tray:source_membership")
     c["tray_size"] = _vector(c.get("tray_size"), 2, "tray_size")
     c["tray_outer_size"] = _vector(c.get("tray_outer_size"), 2, "tray_outer_size")
     if min(c["tray_size"]) <= 0 or min(c["tray_outer_size"]) <= 0:
@@ -123,9 +135,14 @@ def validate_tray_config(config, *, require_calibrated=False):
     c.setdefault("placement_mode", "slots")
     if c["object_geometry"] not in ("legacy", "visual_rim"):
         raise ValueError("invalid_tray:object_geometry")
+    for key, default in (("visual_rim_min_radius", .04), ("visual_rim_max_radius", .15)):
+        c[key] = _number(c.get(key, default), key, positive=True)
+    if not .02 <= c['visual_rim_min_radius'] < c['visual_rim_max_radius'] <= .15:
+        raise ValueError('invalid_tray:visual_rim_radius_range')
     if c["placement_mode"] not in ("slots", "grid"):
         raise ValueError("invalid_tray:placement_mode")
     for key, default, low, high in (("grid_step", .01, .005, .05),
+                                   ("observation_match_tolerance", .025, .001, .08),
                                    ("rim_outer_margin", .004, 0., .015),
                                    ("placement_match_tolerance", c["position_tolerance"], .001, .08)):
         c[key] = _number(c.get(key, default), key, nonnegative=True)
@@ -150,7 +167,7 @@ def validate_tray_config(config, *, require_calibrated=False):
     c["release_xy_offset"] = _vector(c.get("release_xy_offset"), 2, "release_xy_offset")
     if c.get("release_z") is not None:
         c["release_z"] = _number(c["release_z"], "release_z")
-    if type(c.get("empty_confirmations")) is not int or c["empty_confirmations"] < 2:
+    if type(c.get("empty_confirmations")) is not int or c["empty_confirmations"] < 1:
         raise ValueError("invalid_tray:empty_confirmations")
     slots = c.get("slots")
     if not isinstance(slots, list) or (not slots and c["placement_mode"] == "slots"):
@@ -288,8 +305,10 @@ def estimate_object_position(points_camera, camera_to_base, config):
         world = points @ transform[:3, :3].T + transform[:3, 3]
         if config.get("object_geometry") == "visual_rim":
             from .visual_rim import estimate_visual_rim
-            return {**estimate_visual_rim(world, config), "position_valid": True,
-                    "frame_id": config["frame_id"], "position_reason": "visual_rim_circle"}
+            geometry = estimate_visual_rim(world, config)
+            return {**geometry, "position_valid": True,
+                    "frame_id": config["frame_id"], "position_reason":
+                    geometry.get('footprint_method', 'visual_rim_circle')}
         if config.get("known_bowl_radii"):
             from rim_locator.config import RimConfig
             from rim_locator.rim_detection import locate_rim
@@ -317,6 +336,33 @@ def estimate_object_position(points_camera, camera_to_base, config):
         return {**invalid, "position_reason": str(exc)}
 
 
+def estimate_obstacle_position(points_camera, camera_to_base, config):
+    """Conservative observed footprint for non-grasp classes, never a rim pose.
+
+    Uses every valid depth point; no guessed size or missing-depth fallback.
+    Sparse or noisy evidence prevents placement instead of declaring space free.
+    """
+    invalid = dict(position_valid=False, frame_id=config['frame_id'], center_xy=None, radius=None)
+    try:
+        transform = _rigid_matrix(camera_to_base)
+        points = np.asarray(points_camera, dtype=float)
+        if points.ndim != 2 or points.shape[1] != 3:
+            raise ValueError('obstacle_points_shape')
+        valid = points[np.isfinite(points).all(axis=1) & (points[:, 2] > 0)]
+        if len(valid) < 10 or len(valid) / max(1, len(points)) < .7:
+            raise ValueError('insufficient_obstacle_depth')
+        world = valid @ transform[:3, :3].T + transform[:3, 3]
+        import cv2
+        center, _ = cv2.minEnclosingCircle(world[:, :2].astype(np.float32))
+        radius = float(np.max(np.linalg.norm(world[:, :2]-center, axis=1)))
+        if not .001 <= radius <= .30:
+            raise ValueError('inconsistent_obstacle_footprint')
+        return dict(position_valid=True, frame_id=config['frame_id'], center_xy=list(center),
+                    radius=radius+config['position_tolerance'], position_reason='observed_obstacle_footprint')
+    except (ValueError, TypeError) as exc:
+        return dict(invalid, position_reason=str(exc))
+
+
 def _inside_polygon(point, polygon):
     x, y = point
     inside = False
@@ -333,8 +379,13 @@ def _disk_inside_polygon(center, radius, polygon):
                     for a, b in zip(polygon, polygon[1:] + polygon[:1])) >= radius - 1e-9)
 
 
-def classify_object(obj, tray, config):
-    """inside/outside/unknown/out_of_source; boundary overlaps stay unknown."""
+def classify_object(obj, tray, config, *, observed_occupancy=False):
+    """Classify a footprint, or its center when registering observed occupancy.
+
+    Center membership records an obstacle, not successful placement. Keep its
+    full radius for avoidance; new destinations still require the whole disk
+    to fit in enumerate_safe_slots/enumerate_grid_slots.
+    """
     obj = validate_objects([obj], config)[0]
     tray = validate_tray_observation(tray, config)
     if tray["status"] != "ok" or not obj["position_valid"]:
@@ -343,9 +394,10 @@ def classify_object(obj, tray, config):
     local = np.asarray(rotate_xy(offset, -tray["yaw"]))
     half = np.asarray(tray["size"]) / 2
     radius = obj["radius"]
-    if np.all(np.abs(local) + radius <= half):
+    containment_radius = 0. if observed_occupancy else radius
+    if np.all(np.abs(local) + containment_radius <= half):
         if ("observed_polygon_xy" in tray
-                and not _disk_inside_polygon(obj["center_xy"], radius, tray["observed_polygon_xy"])):
+                and not _disk_inside_polygon(obj["center_xy"], containment_radius, tray["observed_polygon_xy"])):
             return "unknown"
         return "inside"
     if np.linalg.norm(np.maximum(np.abs(local) - half, 0)) <= radius:
@@ -354,7 +406,9 @@ def classify_object(obj, tray, config):
     if source is not None:
         distance = min(_segment_distance(obj["center_xy"], a, b)
                        for a, b in zip(source, source[1:] + source[:1]))
-        if distance <= radius:
+        source_radius = (config.get("position_tolerance", .005)
+                         if config.get("source_membership") == "center" else radius)
+        if distance <= source_radius:
             return "unknown"
         if not _inside_polygon(obj["center_xy"], source):
             return "out_of_source"
@@ -383,26 +437,32 @@ def slot_xy(tray, slot, config):
     return (np.asarray(tray["center_xy"]) + rotate_xy(matches[0]["uv"], tray["yaw"])).tolist()
 
 
-def choose_slot(tray, objects, used_slots, config, *, incoming_radius=None, remaining_radii=()):
-    """Return the first safe {id,uv,xy}, or None. Used IDs are never freed here."""
+def enumerate_safe_slots(tray, objects, used_slots, config, *, incoming_radius=None, remaining_radii=()):
+    """Return all safe destination references in deterministic preference order.
+
+    The returned values are references into the current tray observation. They
+    are not world-coordinate commands and must be revalidated when selected.
+    """
     tray = validate_tray_observation(tray, config)
     objects = validate_objects(objects, config)
     if not isinstance(used_slots, (set, list, tuple, frozenset)):
         raise ValueError("invalid_tray:used_slots")
     if config.get("placement_mode") == "grid":
-        from .placement_grid import choose_grid_slot
-        return choose_grid_slot(tray, objects, used_slots, config,
-                                incoming_radius=incoming_radius, remaining_radii=remaining_radii)
+        from .placement_grid import enumerate_grid_slots
+        return enumerate_grid_slots(tray, objects, used_slots, config,
+                                    incoming_radius=incoming_radius,
+                                    remaining_radii=remaining_radii)
     valid_ids = {s["id"] for s in config["slots"]}
     if any(not isinstance(s, str) or s not in valid_ids for s in used_slots):
         raise ValueError("invalid_tray:used_slot_id")
     if tray["status"] != "ok" or any(not obj["position_valid"] for obj in objects):
-        return None
+        return []
     reserved_radius = config["bowl_radius"] + config["position_tolerance"]
     radius = reserved_radius
     if incoming_radius is not None:
         radius = max(radius, _number(incoming_radius, "incoming_radius", positive=True))
     reserved_xy = [np.asarray(slot_xy(tray, key, config)) for key in used_slots]
+    results = []
     for slot in config["slots"]:
         if slot["id"] in used_slots:
             continue
@@ -419,8 +479,16 @@ def choose_slot(tray, objects, used_slots, config, *, incoming_radius=None, rema
         if any(np.linalg.norm(np.asarray(xy) - obj["center_xy"])
                <= radius + obj["radius"] + config["clearance"] for obj in objects):
             continue
-        return {"id": slot["id"], "uv": list(slot["uv"]), "xy": xy}
-    return None
+        results.append({"id": slot["id"], "uv": list(slot["uv"]), "xy": xy})
+    return results
+
+
+def choose_slot(tray, objects, used_slots, config, *, incoming_radius=None, remaining_radii=()):
+    """Return the first safe {id,uv,xy}, or None. Used IDs are never freed here."""
+    slots = enumerate_safe_slots(tray, objects, used_slots, config,
+                                 incoming_radius=incoming_radius,
+                                 remaining_radii=remaining_radii)
+    return slots[0] if slots else None
 
 
 def _refine_boundary(bgr, mask):
@@ -457,7 +525,12 @@ def _refine_boundary(bgr, mask):
 def _mask_plane(mask, xyz, transform, xy_tolerance=.006):
     """Fit a supported plane and pixel-to-base-XY mapping from this frame only."""
     import cv2
-    rows, cols = np.nonzero(mask)
+    outline_rows, outline_cols = np.nonzero(mask)
+    # RGB-D registration mixes tray/bowl/background depths at segmentation
+    # boundaries. Fit only interior surface pixels; keep the original contour
+    # for geometry and require depth support across that original extent.
+    interior = cv2.erode(mask.astype(np.uint8), np.ones((7, 7), np.uint8))
+    rows, cols = np.nonzero(interior)
     points = xyz[rows, cols]
     valid = np.isfinite(points).all(axis=1) & (points[:, 2] > 0)
     if np.count_nonzero(valid) < 80 or np.mean(valid) < .70:
@@ -489,7 +562,7 @@ def _mask_plane(mask, xyz, transform, xy_tolerance=.006):
     if xy_residual > xy_tolerance:
         raise ValueError("tray_inconsistent_depth")
     depth_hull = cv2.convexHull(pixels[inliers].astype(np.float32))
-    mask_hull = cv2.convexHull(np.column_stack((cols, rows)).astype(np.float32))
+    mask_hull = cv2.convexHull(np.column_stack((outline_cols, outline_rows)).astype(np.float32))
     if cv2.contourArea(depth_hull) < .70 * cv2.contourArea(mask_hull):
         raise ValueError("tray_insufficient_depth_extent")
     return mapping, int(np.count_nonzero(inliers)), xy_residual
@@ -507,6 +580,49 @@ def _project_region(polygon, mapping, bounds, name):
             or np.any(pixels > [x1 - 2, y1 - 2])):
         raise ValueError(name + "_outside_detection_view")
     return pixels.tolist()
+
+
+def _depth_supported_outline(hull, raw_mask, visible_mask, occluders, xyz,
+                             transform, mapping, center, yaw, size, xy_tolerance):
+    """Recover refined-away YOLO pixels only with same-frame tray depth.
+
+    Colour refinement can remove the dark rim next to an occupied bowl.
+    Use actual measured surface points, not a filled-in rectangle or an old
+    observation. The fitted rectangle and all final outline gates stay fixed.
+    """
+    import cv2
+    points = xyz[visible_mask]
+    points = points[np.isfinite(points).all(axis=1) & (points[:, 2] > 0)]
+    world = points @ transform[:3, :3].T + transform[:3, 3]
+    step = max(1, math.ceil(len(world) / 4000))
+    world = world[::step]
+    design = np.column_stack((world[:, :2], np.ones(len(world))))
+    keep = np.ones(len(world), dtype=bool)
+    for _ in range(3):
+        coefficients, _, rank, _ = np.linalg.lstsq(design[keep], world[keep, 2], rcond=None)
+        if rank != 3:
+            return hull, 0
+        keep = np.abs(design @ coefficients - world[:, 2]) <= .010
+        if keep.sum() < 80 or keep.mean() < .70:
+            return hull, 0
+    rows, cols = np.nonzero(raw_mask & ~visible_mask & ~occluders)
+    points = xyz[rows, cols]
+    valid = np.isfinite(points).all(axis=1) & (points[:, 2] > 0)
+    if valid.sum() < 80:
+        return hull, 0
+    world = points[valid] @ transform[:3, :3].T + transform[:3, 3]
+    pixels = np.column_stack((cols[valid], rows[valid])).astype(float)
+    projected = cv2.perspectiveTransform(pixels[None], mapping)[0]
+    c, s = math.cos(yaw), math.sin(yaw)
+    local = (world[:, :2] - center) @ np.array([[c, -s], [s, c]])
+    supported = (
+        (np.abs(np.column_stack((world[:, :2], np.ones(len(world)))) @ coefficients
+                - world[:, 2]) <= .010)
+        & (np.linalg.norm(projected - world[:, :2], axis=1) <= xy_tolerance)
+        & np.all(np.abs(local) <= np.asarray(size) / 2, axis=1))
+    if supported.sum() < 80:
+        return hull, 0
+    return cv2.convexHull(np.concatenate((hull[:, 0], world[supported, :2])).astype(np.float32)), int(supported.sum())
 
 
 def detect_tray(bgr, xyz, config, camera_matrix=None, camera_to_base=None,
@@ -586,7 +702,7 @@ def detect_tray(bgr, xyz, config, camera_matrix=None, camera_to_base=None,
         if min(observed_size) <= 0 or observed_size[0] / observed_size[1] < 1.12:
             raise ValueError("tray_yaw_ambiguous")
         outer_size = np.asarray(config["tray_outer_size"])
-        if np.any(np.abs(observed_size - outer_size) > np.maximum(.008, .05 * outer_size)):
+        if np.any(np.abs(observed_size - outer_size) > np.maximum(.008, config.get("outer_size_relative_tolerance", .05) * outer_size)):
             raise ValueError("tray_outer_size_mismatch")
         axis = edges[long_index] / observed_size[0]
         yaw = (math.atan2(axis[1], axis[0]) + math.pi / 2) % math.pi - math.pi / 2
@@ -619,11 +735,18 @@ def detect_tray(bgr, xyz, config, camera_matrix=None, camera_to_base=None,
                 hidden_xy = cv2.perspectiveTransform(pixels[None], mapping)[0]
                 hull = cv2.convexHull(np.concatenate((contour_xy[:, 0], hidden_xy)).astype(np.float32))
                 supported_by_occlusion = True
+        depth_supported_pixels = 0
+        if config.get("refine_boundary", False) and any(
+                abs(cv2.pointPolygonTest(hull, tuple(corner), True)) > corner_tolerance
+                for corner in measured_corners):
+            hull, depth_supported_pixels = _depth_supported_outline(
+                hull, np.asarray(matches[0].mask), mask, occluders, xyz,
+                transform, mapping, center_xy, yaw, outer_size,
+                config.get("depth_xy_tolerance", .006))
         # Corners must be observed, not merely inferred from a large rectangle
         # around a partial contour. Small rounded tray corners remain allowed.
-        if any(abs(cv2.pointPolygonTest(hull, tuple(corner), True)) > corner_tolerance
-               for corner in measured_corners):
-            raise ValueError("tray_outline_incomplete")
+        outline_complete = all(abs(cv2.pointPolygonTest(hull, tuple(corner), True)) <= corner_tolerance
+                               for corner in measured_corners)
         if cv2.contourArea(hull) < .85 * float(np.prod(observed_size)):
             raise ValueError("tray_outline_incomplete")
         result = validate_tray_observation({
@@ -637,6 +760,9 @@ def detect_tray(bgr, xyz, config, camera_matrix=None, camera_to_base=None,
             "observed_polygon_xy": hull[:, 0, :].tolist(),
             "boundary_refined": config.get("refine_boundary", False),
             "outline_supported_by_bowl_occlusion": supported_by_occlusion,
+            "outline_depth_supported_pixels": depth_supported_pixels,
+            "outline_complete": outline_complete,
+            "visible_corner_count": int(visible_corners),
         }, config)
         # A rounded tray need not contain every corner of the nominal inner
         # rectangle. Each actual bowl/placement disk must fit the observed
@@ -648,10 +774,17 @@ def detect_tray(bgr, xyz, config, camera_matrix=None, camera_to_base=None,
             raise ValueError("tray_invalid_detection_view")
         inverse_mapping = np.linalg.inv(mapping)
         inverse_mapping /= inverse_mapping[2] @ np.r_[center_xy, 1.]
+        result["base_xy_to_pixel"] = inverse_mapping.tolist()
         result["tray_outer_polygon_px"] = _project_region(corners, inverse_mapping, bounds, "tray")
         for name, polygon in (("tray", result["polygon_xy"]), ("source", config.get("source_polygon"))):
             if polygon is not None:
                 result[name + "_polygon_px"] = _project_region(polygon, inverse_mapping, bounds, name)
+        if not outline_complete:
+            # Preserve this frame's measured pose and visible support for the
+            # task ledger. It may use it only after anchoring the same tray in
+            # a complete observation. Placement disks still need to fit this
+            # frame's observed hull; no missing corner is filled in.
+            return {**invalid, "reason": "tray_outline_incomplete", "partial_pose": result}
         return result
     except (ValueError, TypeError, AttributeError, IndexError, np.linalg.LinAlgError, cv2.error) as exc:
         return {**invalid, "reason": str(exc)}

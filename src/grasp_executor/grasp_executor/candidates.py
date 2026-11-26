@@ -123,6 +123,11 @@ def run_candidate_group_task(batch, now_ns, interfaces, config, *, on_state=None
             deadline = min(task_deadline, time.monotonic() + 7 * config.planning_timeout)
             selected = False
             for candidate in group["candidates"]:
+                # A clear-table session can carry stable candidate IDs while
+                # disabling combinations that failed before motion.  Disabled
+                # entries stay in the protocol so IDs are never renumbered.
+                if candidate.get("disabled", False):
+                    continue
                 remaining(config.planning_timeout)
                 if time.monotonic() >= deadline:
                     raise TimeoutError("candidate_planning_deadline")

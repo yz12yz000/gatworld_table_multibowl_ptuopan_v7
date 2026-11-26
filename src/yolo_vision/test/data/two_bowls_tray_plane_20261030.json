@@ -1,0 +1,9 @@
+{
+  "source": "debug_output/continuous_table_20261030/two_bowls_depth/observation.npz",
+  "context": "After execution d64cc54f-6fe6-4fe4-9dd2-16397fe9cb1f returned home; both bowls physically in tray",
+  "frame": "camera XYZ with camera-to-base transform",
+  "processing": "Crop to tray mask bounding box with 15 pixel border; masks from same RGB via configured single-scene model",
+  "full_image_xy_residual_p95_before_m": 0.005245325110831412,
+  "full_image_xy_residual_p95_after_m": 0.004407747364130304,
+  "unchanged_depth_xy_tolerance_m": 0.005
+}

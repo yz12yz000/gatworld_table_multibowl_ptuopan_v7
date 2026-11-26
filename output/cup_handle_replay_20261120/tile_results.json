@@ -1,0 +1,585 @@
+[
+  {
+    "name": "reference",
+    "path": "debug_output/table_recognition/20260927_130234/rgb.jpg",
+    "proposals": [
+      {
+        "box": [
+          673.7558784484863,
+          452.47969818115234,
+          695.3630905151367,
+          478.5027618408203
+        ],
+        "score": 0.9249761700630188
+      }
+    ],
+    "eval": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "target": 0,
+          "box_iou": 0.8768946677748244,
+          "score": 0.9249761700630188,
+          "box": [
+            673.7558784484863,
+            452.47969818115234,
+            695.3630905151367,
+            478.5027618408203
+          ]
+        }
+      ]
+    },
+    "diagnostic_low_threshold": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "target": 0,
+          "box_iou": 0.8768946677748244,
+          "score": 0.9249761700630188,
+          "box": [
+            673.7558784484863,
+            452.47969818115234,
+            695.3630905151367,
+            478.5027618408203
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "removed",
+    "path": "debug_output/table_recognition/20260927_130349/rgb.jpg",
+    "proposals": [
+      {
+        "box": [
+          641.9272346496582,
+          394.0901107788086,
+          668.3918380737305,
+          419.7923278808594
+        ],
+        "score": 0.058256831020116806
+      }
+    ],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "two_mugs",
+    "path": "debug_output/table_recognition/20260927_133137/rgb.jpg",
+    "proposals": [
+      {
+        "box": [
+          779.9279174804688,
+          433.62049102783203,
+          802.2740631103516,
+          459.4869384765625
+        ],
+        "score": 0.5746698379516602
+      },
+      {
+        "box": [
+          722.4172210693359,
+          505.3206558227539,
+          746.3773956298828,
+          533.463134765625
+        ],
+        "score": 0.14004898071289062
+      },
+      {
+        "box": [
+          615.0,
+          386.8654098510742,
+          627.6951332092285,
+          416.0197448730469
+        ],
+        "score": 0.05252191051840782
+      }
+    ],
+    "eval": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "matches": [
+        {
+          "target": 0,
+          "box_iou": 0.8919990765695089,
+          "score": 0.5746698379516602,
+          "box": [
+            779.9279174804688,
+            433.62049102783203,
+            802.2740631103516,
+            459.4869384765625
+          ]
+        }
+      ]
+    },
+    "diagnostic_low_threshold": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "matches": [
+        {
+          "target": 0,
+          "box_iou": 0.8919990765695089,
+          "score": 0.5746698379516602,
+          "box": [
+            779.9279174804688,
+            433.62049102783203,
+            802.2740631103516,
+            459.4869384765625
+          ]
+        },
+        {
+          "target": 1,
+          "box_iou": 0.9209568290694016,
+          "score": 0.14004898071289062,
+          "box": [
+            722.4172210693359,
+            505.3206558227539,
+            746.3773956298828,
+            533.463134765625
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "green_cup",
+    "path": "debug_output/cup_radius_20261022/observation/rgb.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "cup_on_tray",
+    "path": "debug_output/live_five_visual_prompts_20261022/validation_capture/frame_001.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "utensils",
+    "path": "visual_prompt_library/images/live_table_20261022.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "bowls_on_tray",
+    "path": "debug_output/white_bowl_20261030/reference/frame_001.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "bowl_and_arm",
+    "path": "debug_output/two_bowls_live_20261028/during_green/frame_001.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "clutter",
+    "path": "image/raw1.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_01",
+    "path": "debug_output/clear_table_execute_request_20261022/after_motion/frame_001.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_02",
+    "path": "debug_output/clear_table_live/20261010_pCnsvN/after_first_place/rgb.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_03",
+    "path": "debug_output/clear_table_live/20261010_pCnsvN/after_measurement/rgb.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_04",
+    "path": "debug_output/clear_table_live/20261010_pCnsvN/bowl12_initial/rgb.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_05",
+    "path": "debug_output/clear_table_live/20261010_pCnsvN/bowl_cup_initial/rgb.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_06",
+    "path": "debug_output/continuous_table_20261030/before_recovery/rgb.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_07",
+    "path": "debug_output/five_zone_20260928/initial_observation_2/rgb.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_08",
+    "path": "debug_output/five_zone_20260928/left_upper_stopped_2/rgb.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_09",
+    "path": "debug_output/live_debug_20261030/after_green_capture_2/rgb.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_10",
+    "path": "debug_output/live_demo_20260927_gjgip1/initial_observation/rgb.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_11",
+    "path": "debug_output/live_new_config_20261115_execute/round_0001/camera_rgb.jpg",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_12",
+    "path": "debug_output/live_new_config_20261115_execute/round_0002/camera_rgb.jpg",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_13",
+    "path": "debug_output/live_new_config_20261115_execute/round_0005/camera_rgb.jpg",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_14",
+    "path": "debug_output/planning_diagnosis_20260923/observation/rgb.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_15",
+    "path": "debug_output/rim_geometry_20260923/frame01/rgb.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_16",
+    "path": "debug_output/table_roi_update_20260928/after/rgb.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_17",
+    "path": "debug_output/yolo_check_20260929_153454/rgb.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_18",
+    "path": "image/full_frame_initial.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  },
+  {
+    "name": "control_19",
+    "path": "image/raw.png",
+    "proposals": [],
+    "eval": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    },
+    "diagnostic_low_threshold": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "matches": []
+    }
+  }
+]

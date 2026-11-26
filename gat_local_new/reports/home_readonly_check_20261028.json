@@ -1,0 +1,43 @@
+{
+  "hardware_motion": false,
+  "joints": {
+    "shoulder_pan_joint": {
+      "current": 4.281515598297119,
+      "home": 5.452189922332764,
+      "error_rad": -1.1706743240356445
+    },
+    "shoulder_lift_joint": {
+      "current": -2.157278677026266,
+      "home": -1.7065321407713832,
+      "error_rad": -0.4507465362548828
+    },
+    "elbow_joint": {
+      "current": 0.4872239271747034,
+      "home": -1.8778775930404663,
+      "error_rad": 2.3651015202151697
+    },
+    "wrist_1_joint": {
+      "current": -0.045558051472045946,
+      "home": -1.1240374010852356,
+      "error_rad": 1.0784793496131897
+    },
+    "wrist_2_joint": {
+      "current": 1.5081645250320435,
+      "home": 1.568919062614441,
+      "error_rad": -0.06075453758239746
+    },
+    "wrist_3_joint": {
+      "current": -2.7721439043628138,
+      "home": 0.7025181651115417,
+      "error_rad": -3.4746620694743555
+    }
+  },
+  "velocities": {
+    "shoulder_lift_joint": 0.0,
+    "elbow_joint": -0.0,
+    "wrist_1_joint": 0.0,
+    "wrist_2_joint": -0.0,
+    "wrist_3_joint": -0.0,
+    "shoulder_pan_joint": 0.0
+  }
+}

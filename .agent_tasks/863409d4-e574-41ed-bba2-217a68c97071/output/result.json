@@ -1,0 +1,166 @@
+{
+  "task_id": "e8b9327c883047a7b8da7f65920a879d",
+  "mode": "plan_only",
+  "hardware_motion_requested": false,
+  "selection": "clear_table",
+  "plan_id": "863409d4-e574-41ed-bba2-217a68c97071",
+  "task_policy": "/home/rob/table_clean_ws/.agent_tasks/863409d4-e574-41ed-bba2-217a68c97071/task_policy.json",
+  "target_zone": null,
+  "release_xyz_base_tool0": null,
+  "return_home_requested": true,
+  "place_zones_config": "/home/rob/table_clean_ws/src/grasp_executor/config/place_zones.json",
+  "tray_config": "/home/rob/table_clean_ws/src/yolo_vision/config/clear_table_live.json",
+  "vision_config_sources": {
+    "base": "/home/rob/table_clean_ws/src/yolo_vision/config/clear_table_vision.json",
+    "override": "/home/rob/table_clean_ws/src/yolo_vision/config/clear_table_vision.json"
+  },
+  "pick_region": [
+    330,
+    375,
+    960,
+    615
+  ],
+  "placement_region_separation_verified": false,
+  "grasp_verified": false,
+  "placement_verified": false,
+  "rounds": [
+    {
+      "task_id": "e8b9327c883047a7b8da7f65920a879d",
+      "observation_id": "e8b9327c883047a7b8da7f65920a879d/round_0001",
+      "namespace": "/place_demo_e8b9327c883047a7b8da7f65920a879d/round_0001",
+      "source_not_before_ns": 1794722517142957523,
+      "task_deadline_monotonic_ns": 10878995469518,
+      "supervisor_pid": 504204,
+      "supervisor_start_ticks": 997742,
+      "mode": "plan_only",
+      "completed_count": 0,
+      "plan_id": "863409d4-e574-41ed-bba2-217a68c97071",
+      "config_snapshots": {
+        "vision": "/home/rob/table_clean_ws/.agent_tasks/863409d4-e574-41ed-bba2-217a68c97071/output/round_0001/effective_vision_config.json",
+        "rim": "/home/rob/table_clean_ws/.agent_tasks/863409d4-e574-41ed-bba2-217a68c97071/output/round_0001/effective_rim_config.json",
+        "grasp": null
+      },
+      "home_check": {
+        "tolerance_rad": 0.01,
+        "expected": {
+          "shoulder_pan_joint": 5.452189922332764,
+          "shoulder_lift_joint": -1.7065321407713832,
+          "elbow_joint": -1.8778775930404663,
+          "wrist_1_joint": -1.1240374010852356,
+          "wrist_2_joint": 1.568919062614441,
+          "wrist_3_joint": 0.7025181651115417
+        },
+        "actual": {
+          "shoulder_lift_joint": -1.8387285671629847,
+          "elbow_joint": -1.5574911832809448,
+          "wrist_1_joint": -1.2950790387443085,
+          "wrist_2_joint": 1.6054234504699707,
+          "wrist_3_joint": -2.4189608732806605,
+          "shoulder_pan_joint": 3.931145668029785
+        },
+        "velocity": {
+          "shoulder_lift_joint": 0.0,
+          "elbow_joint": -0.0,
+          "wrist_1_joint": -0.0,
+          "wrist_2_joint": 0.0,
+          "wrist_3_joint": -0.0,
+          "shoulder_pan_joint": 0.0
+        }
+      },
+      "kind": "failed",
+      "error": "robot_not_stationary_at_home",
+      "statuses": {},
+      "history": [],
+      "detected_count": null,
+      "target_count": 0,
+      "selected_object_ids": [],
+      "preview_batches": [],
+      "intermediate_previews": [],
+      "candidate_attempt_count": 0,
+      "rejected": {
+        "yolo_vision": [],
+        "rim_locator": []
+      },
+      "grasp_pose_overlay_status": "no_selected_pose"
+    }
+  ],
+  "passed": false,
+  "outcome": "failed",
+  "completed_count": 0,
+  "preflight": {
+    "runner_protocol_version": "table-runner-v1",
+    "runner_revision": "table-clean-runner-v3",
+    "workspace_revision": "release:table-clean-v1",
+    "config_digest": "c25245314d64b0972ec9d57857f0c8b67864ba6ed3b47cb439faac9cce7a72b3",
+    "model_digest": "301dae6f92ee30f71c8275075d6d33f6b49d437f5c0c7e733e361226ca990d7b",
+    "policy_hash": "f3a8dcce1a291cc26b6df7dda59047621d840ef8efd3ee5b2c3d77b6aad671eb"
+  },
+  "runner_protocol_version": "table-runner-v1",
+  "runner_revision": "table-clean-runner-v3",
+  "workspace_revision": "release:table-clean-v1",
+  "config_digest": "c25245314d64b0972ec9d57857f0c8b67864ba6ed3b47cb439faac9cce7a72b3",
+  "model_digest": "301dae6f92ee30f71c8275075d6d33f6b49d437f5c0c7e733e361226ca990d7b",
+  "config_snapshots": {
+    "vision": "/home/rob/table_clean_ws/.agent_tasks/863409d4-e574-41ed-bba2-217a68c97071/output/round_0001/effective_vision_config.json",
+    "rim": "/home/rob/table_clean_ws/.agent_tasks/863409d4-e574-41ed-bba2-217a68c97071/output/round_0001/effective_rim_config.json",
+    "grasp": null
+  },
+  "effective_vision_config": "/home/rob/table_clean_ws/.agent_tasks/863409d4-e574-41ed-bba2-217a68c97071/output/round_0001/effective_vision_config.json",
+  "detected_count": null,
+  "target_count": 0,
+  "error": "robot_not_stationary_at_home",
+  "observation_count": 1,
+  "returned_home": false,
+  "reobservations_without_progress": 0,
+  "unresolved_rejections": false,
+  "candidate_attempt_count": 0,
+  "preview_batches": [],
+  "intermediate_previews": [],
+  "task_objects": [],
+  "release_records": [],
+  "pending_verification_count": 0,
+  "verification_retries": 0,
+  "motion_completed_count": 0,
+  "verified_placed_count": 0,
+  "estimated_placed_count": 0,
+  "estimated_placements": [],
+  "used_positions": [],
+  "last_placement": null,
+  "remaining_sources": [],
+  "empty_confirmations": 0,
+  "minimum_object_count": 0,
+  "failed_options": [],
+  "replans_used": 0,
+  "known_inside": [],
+  "unhandled": [],
+  "last_layout": null,
+  "layout_rejections": [],
+  "policy": {
+    "limits": {
+      "deadline_s": 900,
+      "max_observation_rounds": 30,
+      "max_reobservations": 2,
+      "max_replans": 12
+    },
+    "mode": "preview",
+    "model": {
+      "model": "gpt-6-sol",
+      "plan_hash": "f3a8dcce1a291cc26b6df7dda59047621d840ef8efd3ee5b2c3d77b6aad671eb",
+      "provider": "openai"
+    },
+    "plan_id": "863409d4-e574-41ed-bba2-217a68c97071",
+    "priority": {
+      "order": "largest_first",
+      "regions": []
+    },
+    "runner_protocol_version": "table-runner-v1",
+    "schema_version": 1,
+    "selector": {
+      "kind": "all_bowls"
+    },
+    "task_type": "clear_table",
+    "workspace_revision": "release:table-clean-v1"
+  },
+  "stop_reason": "robot_not_stationary_at_home",
+  "grasp_pose_overlay_status": "no_selected_pose"
+}

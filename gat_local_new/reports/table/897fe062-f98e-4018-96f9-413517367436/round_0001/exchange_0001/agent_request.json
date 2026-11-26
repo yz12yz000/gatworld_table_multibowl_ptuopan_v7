@@ -1,0 +1,242 @@
+{
+  "round_protocol_version": "table-round-v3",
+  "exchange_id": 1,
+  "plan_id": "897fe062-f98e-4018-96f9-413517367436",
+  "task_id": "36f1c555f295415690f3ea1434c031e6",
+  "observation_id": "36f1c555f295415690f3ea1434c031e6/round_0001",
+  "phase": "select",
+  "home_confirmed": true,
+  "files": [
+    {
+      "file": "camera_rgb.jpg",
+      "sha256": "b0376ee36f800313047e08925fa9531bb843b692083aa0d0cef4185cf2c93d2a"
+    },
+    {
+      "file": "agent_overlay.jpg",
+      "sha256": "7d46266a7cb92667c5d7d1b0dc25fcca16f66c6e1155820740e2d7582264c910"
+    },
+    {
+      "file": "scene.json",
+      "sha256": "7a7277c13eeeeba532178fd5a2c004b8327545735fac434d40572c698c8809b5"
+    }
+  ],
+  "images": [
+    {
+      "file": "camera_rgb.jpg",
+      "sha256": "b0376ee36f800313047e08925fa9531bb843b692083aa0d0cef4185cf2c93d2a"
+    },
+    {
+      "file": "agent_overlay.jpg",
+      "sha256": "7d46266a7cb92667c5d7d1b0dc25fcca16f66c6e1155820740e2d7582264c910"
+    }
+  ],
+  "scene_sha256": "7a7277c13eeeeba532178fd5a2c004b8327545735fac434d40572c698c8809b5",
+  "rgbd_pair": {
+    "rgb_stamp_ns": 1793354059188912128,
+    "depth_stamp_ns": 1793354059253893888,
+    "rgb_frame_id": "camera_color_optical_frame",
+    "depth_frame_id": "camera_color_optical_frame",
+    "sync_slop_s": 0.1,
+    "width": 1280,
+    "height": 800
+  },
+  "previous_action": {
+    "command_attempted": false,
+    "motion_completed": false,
+    "grasp_verified": false,
+    "returned_home": null,
+    "placement_verified": false,
+    "verified_placed_count": 0
+  },
+  "choices": [
+    {
+      "object_id": 0,
+      "manipulation_class": "bowl",
+      "grasp_method": "rim_pinch",
+      "candidate_count": 8,
+      "radius": 0.08286338470117069,
+      "slots": [
+        {
+          "slot_id": "grid:-0.107137:-0.047137",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.5207146747582634,
+            -0.38082638105020894
+          ],
+          "uv": [
+            -0.10713661529882931,
+            -0.04713661529882932
+          ],
+          "reserved_radius": 0.0878633847011707,
+          "label": "0:S1"
+        },
+        {
+          "slot_id": "grid:0.107137:0.047137",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.29783680601184764,
+            -0.452421876586815
+          ],
+          "uv": [
+            0.10713661529882931,
+            0.04713661529882932
+          ],
+          "reserved_radius": 0.0878633847011707,
+          "label": "0:S2"
+        },
+        {
+          "slot_id": "grid:-0.025509:0.047137",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.39709540221743966,
+            -0.36443031161477074
+          ],
+          "uv": [
+            -0.025508717928292693,
+            0.04713661529882932
+          ],
+          "reserved_radius": 0.0878633847011707,
+          "label": "0:S3"
+        },
+        {
+          "slot_id": "grid:0.045916:-0.047137",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.4061855252902727,
+            -0.4823551098641061
+          ],
+          "uv": [
+            0.045915692270926844,
+            -0.04713661529882932
+          ],
+          "reserved_radius": 0.0878633847011707,
+          "label": "0:S4"
+        },
+        {
+          "slot_id": "grid:-0.107137:0.036662",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.4651261774327268,
+            -0.31811995900323115
+          ],
+          "uv": [
+            -0.10713661529882931,
+            0.03666181189908948
+          ],
+          "reserved_radius": 0.0878633847011707,
+          "label": "0:S5"
+        },
+        {
+          "slot_id": "grid:-0.035712:-0.026187",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.4533706140084836,
+            -0.4125298489849499
+          ],
+          "uv": [
+            -0.035712205099609776,
+            -0.026187008499349622
+          ],
+          "reserved_radius": 0.0878633847011707,
+          "label": "0:S6"
+        }
+      ]
+    },
+    {
+      "object_id": 1,
+      "manipulation_class": "bowl",
+      "grasp_method": "rim_pinch",
+      "candidate_count": 1,
+      "radius": 0.06964454240393336,
+      "slots": [
+        {
+          "slot_id": "grid:-0.120355:-0.060355",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.5393751906657567,
+            -0.38194920313079656
+          ],
+          "uv": [
+            -0.12035545759606664,
+            -0.06035545759606665
+          ],
+          "reserved_radius": 0.07464454240393337,
+          "label": "1:S1"
+        },
+        {
+          "slot_id": "grid:0.120355:0.060355",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.27917629010435446,
+            -0.45129905450622737
+          ],
+          "uv": [
+            0.12035545759606664,
+            0.06035545759606665
+          ],
+          "reserved_radius": 0.07464454240393337,
+          "label": "1:S2"
+        },
+        {
+          "slot_id": "grid:-0.030089:0.060355",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.3917538821313969,
+            -0.35150035815225134
+          ],
+          "uv": [
+            -0.03008886439901666,
+            0.06035545759606665
+          ],
+          "reserved_radius": 0.07464454240393337,
+          "label": "1:S3"
+        },
+        {
+          "slot_id": "grid:0.050148:-0.060355",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.41178725303510855,
+            -0.49505439233196935
+          ],
+          "uv": [
+            0.05014810733169445,
+            -0.06035545759606665
+          ],
+          "reserved_radius": 0.07464454240393337,
+          "label": "1:S4"
+        },
+        {
+          "slot_id": "grid:-0.120355:0.040237",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.4726462295673114,
+            -0.30667581747168754
+          ],
+          "uv": [
+            -0.12035545759606664,
+            0.040236971730711106
+          ],
+          "reserved_radius": 0.07464454240393337,
+          "label": "1:S5"
+        },
+        {
+          "slot_id": "grid:-0.030089:-0.030178",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.4518099471199976,
+            -0.4192464052454495
+          ],
+          "uv": [
+            -0.03008886439901666,
+            -0.030177728798033324
+          ],
+          "reserved_radius": 0.07464454240393337,
+          "label": "1:S6"
+        }
+      ]
+    }
+  ],
+  "previous_error": null,
+  "unhandled": [],
+  "scene_revision": "5db45cff13d507a69092efe0351d4b0beea7ecd873a518f4252369391875f946"
+}

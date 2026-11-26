@@ -1,0 +1,20 @@
+{
+  "schema_version": 3,
+  "plan_id": "d64cc54f-6fe6-4fe4-9dd2-16397fe9cb1f",
+  "task_id": "390130a098cb428a880647d0d4a7c4d9",
+  "observation_id": "390130a098cb428a880647d0d4a7c4d9/round_0001",
+  "scene_revision": "0e78a60d6c3ee4a74292d52e4ed12947fd41502dc438be5282230d9b84d135ff",
+  "exchange_id": 1,
+  "action": "select",
+  "layout": [
+    {
+      "object_id": 1,
+      "slot_id": "grid:0.125269:-0.065269"
+    }
+  ],
+  "selection": {
+    "object_id": 1,
+    "slot_id": "grid:0.125269:-0.065269"
+  },
+  "reason": "仅白碗在托盘外；选托盘空闲端位，与已在托盘中的绿碗保持充分间距，其余区域保留给后续观察。"
+}

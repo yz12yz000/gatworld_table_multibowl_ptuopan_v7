@@ -1,0 +1,13 @@
+{
+  "source": "debug_output/live_debug_20261030/after_green_capture_2/observation.npz",
+  "source_sha256": "77eb284c41df04a8de6d3452720a130ecdf05023a14959ae3521bae8bfe8cc0d",
+  "mask_source": "debug_output/live_debug_20261030/after_green_capture_2/scene_masks.npz",
+  "mask_sha256": "1877a9c5e3bf63a38eb505fa7ea9c8cb40d052f5472bfd7aeecb51ef98bdb454",
+  "crop_xyxy": [
+    320,
+    375,
+    620,
+    550
+  ],
+  "purpose": "Same-frame depth evidence for dark tray rim removed by colour refinement beside an occupied bowl; no hardware motion during capture."
+}

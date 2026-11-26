@@ -1,0 +1,20 @@
+{
+  "schema_version": 3,
+  "plan_id": "897fe062-f98e-4018-96f9-413517367436",
+  "task_id": "36f1c555f295415690f3ea1434c031e6",
+  "observation_id": "36f1c555f295415690f3ea1434c031e6/round_0003",
+  "scene_revision": "beb5aa942e0d88fe6b8909ca9a14ceb69afe2f2383314f30b264c3441f346cb7",
+  "exchange_id": 1,
+  "action": "select",
+  "layout": [
+    {
+      "object_id": 0,
+      "slot_id": "grid:0.097579:0.047851"
+    }
+  ],
+  "selection": {
+    "object_id": 0,
+    "slot_id": "grid:0.097579:0.047851"
+  },
+  "reason": "白碗已在托盘且深度确认，托盘外仅余绿碗#0；按本轮新候选选0:S3，距白碗已观测占用中心约0.243米，大于两者预留半径与间隙之和，分开摆放。"
+}

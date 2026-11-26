@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "method": "yoloe_visual_prompt_no_training",
+  "classes": [
+    "bowl",
+    "tray"
+  ],
+  "profile": {
+    "schema_version": 1,
+    "annotation": "annotations/pattern_table.json",
+    "inference_roi": [
+      220,
+      300,
+      1000,
+      700
+    ],
+    "imgsz": 960
+  },
+  "annotation": {
+    "schema_version": 1,
+    "image": "images/pattern_table.png",
+    "image_size": [
+      1280,
+      800
+    ],
+    "objects": [
+      {
+        "class_id": 0,
+        "bbox_xyxy": [
+          730,
+          435,
+          830,
+          539
+        ]
+      },
+      {
+        "class_id": 0,
+        "bbox_xyxy": [
+          625,
+          437,
+          711,
+          520
+        ]
+      },
+      {
+        "class_id": 1,
+        "bbox_xyxy": [
+          420,
+          413,
+          617,
+          527
+        ]
+      }
+    ]
+  },
+  "ultralytics_version": "8.4.89",
+  "base_model_sha256": "48f24206bc8680d60cbbfa296b0140da849669b9515058b72f5a945142df0654",
+  "reference_sha256": "197759363300f77f2a5409cc0e06e597b6e00b4c3077d7e7760a85796d774fd7",
+  "annotation_sha256": "48de9d64ec5bc03029ed8dc17ea9391b9cb4ae01687b6608195c65e245ed70ef",
+  "model_sha256": "9084633617118d7878ac8212e6369f15fecc199c1b1564619f7b6090832452ab",
+  "validation_status": "reference_smoke_only_not_hardware_approved"
+}

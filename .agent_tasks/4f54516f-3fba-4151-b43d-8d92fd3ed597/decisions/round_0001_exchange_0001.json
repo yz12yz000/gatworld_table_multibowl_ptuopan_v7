@@ -1,0 +1,24 @@
+{
+  "schema_version": 3,
+  "plan_id": "4f54516f-3fba-4151-b43d-8d92fd3ed597",
+  "task_id": "09cb4dccc0ac4afca1c203865b83b394",
+  "observation_id": "09cb4dccc0ac4afca1c203865b83b394/round_0001",
+  "scene_revision": "4ded907b1f98eaf6d634619d813a74baf9e79dac6def249375cedd48fff35117",
+  "exchange_id": 1,
+  "action": "select",
+  "layout": [
+    {
+      "object_id": 0,
+      "slot_id": "grid:-0.110771:-0.050771"
+    },
+    {
+      "object_id": 1,
+      "slot_id": "grid:0.122890:0.062890"
+    }
+  ],
+  "selection": {
+    "object_id": 0,
+    "slot_id": "grid:-0.110771:-0.050771"
+  },
+  "reason": "大碗先放托盘一端，另一只暂留对侧；中心距离约0.24米，大于两只预留半径之和及间隙，返程后重新观察布局。"
+}

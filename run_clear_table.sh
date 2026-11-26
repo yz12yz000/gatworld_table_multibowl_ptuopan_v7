@@ -11,8 +11,8 @@ for arg in "$@"; do
         --help|-h)
             cat <<'EOF'
 用法：
-  ./run_clear_table.sh --offline-demo [--scenario normal|visual|tray_full|missing|unverified] [--output-dir 目录]
-  ./run_clear_table.sh [--tray-config 托盘配置.json] [--output-dir 目录] [运行器参数]
+  ./run_clear_table.sh --offline-demo [--scenario normal|visual|tray_full|missing|unverified] [--task-policy 策略.json] [--output-dir 目录]
+  ./run_clear_table.sh [--tray-config 托盘配置.json] [--task-policy 策略.json] [--output-dir 目录] [运行器参数]
   ./run_clear_table.sh --execute [--tray-config 托盘配置.json] [运行器参数]
 
 --offline-demo：无需相机、机械臂或 ROS 环境，用合成观察和模拟接口演示完整循环。
@@ -21,10 +21,17 @@ for arg in "$@"; do
   所有演示数据和结果均为软件模拟，不能代替现场标定或实机验收。
 默认在线模式：只规划一只托盘外目标，不移动机械臂或驱动夹爪。
 --execute：执行每轮一只抓放，返回后重新观察、确认归位，再处理下一只。
-默认现场配置：src/yolo_vision/config/clear_table_live.json（35×23 cm 内侧托盘）。
+--execute 要求托盘配置显式设置 motion_approved=true；当前灰托盘配置已按用户确认开启。
+Agent 策略执行还必须传 --baseline-policy 预览策略.json --baseline-result 预览结果.json；运动前核对在线预览及配置/模型摘要。
+预览和执行必须使用不同的新输出目录，已有结果不会被覆盖。
+默认现场配置：src/yolo_vision/config/clear_table_live.json（灰托盘内40×28 cm，外42×30 cm）。
 视觉估计碗尺寸，搜索空位，每个抓取候选计算放置 XY，连续两帧确认放置。
-本机附带当前花纹托盘的 YOLOE 视觉参考权重；更换托盘或相机后需重新核验。
-原碗模型不含 tray 类别；纯软件演示无需模型，不验证实际识别效果。
+默认桌面 ROI [330,340,960,615]，同一份 YOLOE live_five_white_bowl_v002 视觉提示模型
+一次分割碗/盘、托盘、杯子、勺子（960输入、confidence=0.25、无分块）。
+plate和cup统一作为bowl，使用同一碗沿定位和抓放方法；勺子仅作占用避让。
+杯子仍须通过原有几何与路径检查，深度不可靠时停止。
+新尺寸已按现场测量更新，释放高度和盘子抓取几何仍需现场验证；识别成功不等于路径预览通过。
+纯软件演示无需模型，不验证实际识别效果；提示库和离线预览见 docs/visual_prompt_scene.md。
 在线模式沿用现有相机、TF、MoveIt、返程位姿和已准备好的机器人环境；本脚本不启动硬件。
 不能混用 --target-zone、手动 --x/--y/--z 或 --legacy-multi。
 EOF

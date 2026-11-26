@@ -1,0 +1,24 @@
+{
+  "schema_version": 3,
+  "plan_id": "e40588e6-6091-4b74-93fa-3fc306973aad",
+  "task_id": "54cba39788b44708a429c97da122a5a2",
+  "observation_id": "54cba39788b44708a429c97da122a5a2/round_0001",
+  "scene_revision": "ddf97768d10d0c9825e858aa460876ccad9c252a4f9c242ef677abc709827761",
+  "exchange_id": 1,
+  "action": "select",
+  "layout": [
+    {
+      "object_id": 0,
+      "slot_id": "grid:-0.108347:-0.048347"
+    },
+    {
+      "object_id": 1,
+      "slot_id": "grid:0.122848:0.062848"
+    }
+  ],
+  "selection": {
+    "object_id": 0,
+    "slot_id": "grid:-0.108347:-0.048347"
+  },
+  "reason": "先放大碗在托盘左端，小碗暂定右端；两槽相距约0.247米，明显超过预留半径之和0.159米及间隙，返程后按真实占用重排。"
+}

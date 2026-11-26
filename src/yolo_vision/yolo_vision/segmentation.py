@@ -66,6 +66,24 @@ def select_targets(result, target_class, image_shape):
     return targets
 
 
+def suppress_scene_duplicates(scene, threshold=.85):
+    """Resolve near-identical masks labelled as multiple classes/instances.
+
+    This is deliberately stricter than ordinary box NMS. A spoon inside a bowl
+    or a bowl inside a tray has small mask IoU and remains a separate instance.
+    Only almost the same pixel region loses its lower-confidence duplicate.
+    """
+    ordered = sorted((item for items in scene.values() for item in items),
+                     key=lambda item: -item.confidence)
+    kept = []
+    for item in ordered:
+        if any(np.count_nonzero(item.mask & other.mask) /
+               max(1, np.count_nonzero(item.mask | other.mask)) >= threshold for other in kept):
+            continue
+        kept.append(item)
+    return {name: [item for item in kept if item.class_name == name] for name in scene}
+
+
 
 class Segmenter:
     def __init__(self, model_path, config, *, require_target=False):
@@ -93,15 +111,61 @@ class Segmenter:
             if not isinstance(metadata, dict):
                 raise ValueError("tray_yolo_model_metadata_invalid")
             _validate_target_metadata(metadata.get("task"), metadata.get("names"), config.target_class)
-        from ultralytics import YOLO
-
         self.config = config
+        scene_classes = getattr(config, 'scene_classes', None)
+        # Frozen YOLOE checkpoints run through the standard segmentation
+        # predictor. YOLOE.predict would reset class-agnostic NMS on every call;
+        # overlapping bowl/tray instances must remain independent classes.
+        from ultralytics import YOLO
         self.model = YOLO(str(path), task="segment")
-        if require_target and not is_openvino:
+        if scene_classes is not None:
+            # No text encoding or prompt changes on the robot: checkpoint/export
+            # must already contain every required visual-prompt class.
+            for name in scene_classes:
+                _validate_target_metadata(self.model.task, self.model.names, name)
+        elif require_target and not is_openvino:
             # For .pt, Ultralytics reads the checkpoint's actual task/classes.
             _validate_target_metadata(self.model.task, self.model.names, config.target_class)
 
+    def predict_scene(self, bgr):
+        """One cropped inference, independent class masks in ORIGINAL pixels.
+
+        The bowl and tray masks can overlap. They must never compete for pixels
+        here: bowl occluders are handled by the existing tray geometry routine.
+        """
+        classes = getattr(self.config, 'scene_classes', None)
+        if not classes or self.config.inference_tile_size:
+            raise ValueError('scene_inference_requires_classes_and_no_tiles')
+        if bgr.ndim != 3 or bgr.shape[2] != 3 or bgr.dtype != np.uint8:
+            raise ValueError('invalid_bgr_image')
+        roi = self.config.inference_roi
+        if roi is None:
+            raise ValueError('scene_inference_requires_table_roi')
+        x0, y0, x1, y1 = roi
+        if x1 > bgr.shape[1] or y1 > bgr.shape[0]:
+            raise ValueError('inference_roi_outside_image')
+        image = np.ascontiguousarray(bgr[y0:y1, x0:x1])
+        predictions = self.model.predict(
+            source=image, conf=min([self.config.confidence, *self.config.class_confidences.values()]), imgsz=self.config.imgsz,
+            device=self.config.device, retina_masks=True, rect=False,
+            agnostic_nms=False, verbose=False, save=False)
+        if len(predictions) != 1:
+            raise ValueError('invalid_inference_result')
+        scene = {}
+        for name in classes:
+            output_name = self.config.class_aliases.get(name, name)
+            restored = scene.setdefault(output_name, [])
+            for target in select_targets(predictions[0], name, image.shape):
+                if target.confidence < self.config.class_confidences.get(name, self.config.confidence):
+                    continue
+                mask = np.zeros(bgr.shape[:2], dtype=bool)
+                mask[y0:y1, x0:x1] = target.mask
+                restored.append(SegmentationResult(mask, output_name, target.confidence))
+        return suppress_scene_duplicates(scene)
+
     def predict_all(self, bgr):
+        if getattr(self.config, 'scene_classes', None) is not None:
+            return self.predict_scene(bgr)[self.config.target_class]
         if bgr.ndim != 3 or bgr.shape[2] != 3 or bgr.dtype != np.uint8:
             raise ValueError("invalid_bgr_image")
         roi = self.config.inference_roi

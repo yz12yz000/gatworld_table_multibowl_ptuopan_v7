@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "method": "yoloe_visual_prompt_no_training",
+  "classes": [
+    "bowl",
+    "tray",
+    "cup",
+    "plate",
+    "spoon"
+  ],
+  "profile": {
+    "schema_version": 1,
+    "annotation": "annotations/live_five_white_bowl_20261030.json",
+    "classes": [
+      "bowl",
+      "tray",
+      "cup",
+      "plate",
+      "spoon"
+    ],
+    "inference_roi": [
+      220,
+      300,
+      1000,
+      700
+    ],
+    "imgsz": 960
+  },
+  "annotation": {
+    "schema_version": 1,
+    "image": "images/live_five_white_bowl_sheet_20261030.png",
+    "image_size": [
+      1280,
+      800
+    ],
+    "objects": [
+      {
+        "class_id": 0,
+        "bbox_xyxy": [
+          644,
+          386,
+          736,
+          467
+        ]
+      },
+      {
+        "class_id": 0,
+        "bbox_xyxy": [
+          710,
+          482,
+          766,
+          536
+        ]
+      },
+      {
+        "class_id": 0,
+        "bbox_xyxy": [
+          801,
+          476,
+          886,
+          558
+        ]
+      },
+      {
+        "class_id": 1,
+        "bbox_xyxy": [
+          351,
+          392,
+          580,
+          533
+        ]
+      },
+      {
+        "class_id": 2,
+        "bbox_xyxy": [
+          590,
+          466,
+          637,
+          525
+        ]
+      },
+      {
+        "class_id": 3,
+        "bbox_xyxy": [
+          747,
+          399,
+          849,
+          478
+        ]
+      },
+      {
+        "class_id": 6,
+        "bbox_xyxy": [
+          626,
+          401,
+          710,
+          449
+        ]
+      },
+      {
+        "class_id": 0,
+        "bbox_xyxy": [
+          633,
+          552,
+          696,
+          610
+        ]
+      }
+    ],
+    "reference_composition": {
+      "method": "reference_sheet_native_resolution_crop_no_synthetic_pixels",
+      "historical_image": "images/live_table_20261022.png",
+      "added_source": "images/white_bowl_20261030.png",
+      "source_crop_xyxy": [
+        382,
+        375,
+        461,
+        447
+      ],
+      "destination_xy": [
+        625,
+        545
+      ],
+      "note": "Reference montage only, not live scene or validation image; existing annotations unchanged."
+    }
+  },
+  "ultralytics_version": "8.4.89",
+  "base_model_sha256": "48f24206bc8680d60cbbfa296b0140da849669b9515058b72f5a945142df0654",
+  "reference_sha256": "07419a37880eee07c56fe5e621ed28da29521e6642bd53d338052097f285fdd1",
+  "annotation_sha256": "fa9807b678ee8445ec15b491411a25eafd1c37956fb1a51e9f3cfebbf3a4a969",
+  "model_sha256": "bb8c59a7b38094b1e7cc55f066e0a7a6f984eef09e0474f70271c2ff823574a0",
+  "validation_status": "reference_smoke_only_not_hardware_approved"
+}

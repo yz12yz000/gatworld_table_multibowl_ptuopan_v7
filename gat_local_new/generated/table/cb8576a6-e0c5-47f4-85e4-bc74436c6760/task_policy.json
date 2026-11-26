@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "plan_id": "cb8576a6-e0c5-47f4-85e4-bc74436c6760",
+  "task_type": "clear_table",
+  "selector": {"kind": "all_bowls"},
+  "priority": {"order": "largest_first", "regions": []},
+  "limits": {"max_observation_rounds": 30, "max_replans": 12, "deadline_s": 900, "max_reobservations": 2},
+  "mode": "preview",
+  "runner_protocol_version": "table-runner-v1",
+  "workspace_revision": "release:table-clean-v1",
+  "model": {"provider": "openai", "model": "gpt-6-sol", "plan_hash": "681843d33379975b242830f7b6af811bea32c09dbe5a8f92dbc8d15f28a06d16"},
+  "reason": "按图识别两只托盘外碗，先白碗后绿碗；每轮为剩余物体安排不冲突布局"
+}

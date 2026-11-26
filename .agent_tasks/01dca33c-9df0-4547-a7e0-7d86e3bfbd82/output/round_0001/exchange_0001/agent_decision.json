@@ -1,0 +1,24 @@
+{
+  "schema_version": 3,
+  "plan_id": "01dca33c-9df0-4547-a7e0-7d86e3bfbd82",
+  "task_id": "221673de527c47c28e858ce71d8376aa",
+  "observation_id": "221673de527c47c28e858ce71d8376aa/round_0001",
+  "scene_revision": "726e035320d43200d0bb21f6e097d0f334bea82553866cdc8483cbec753decaa",
+  "exchange_id": 1,
+  "action": "select",
+  "layout": [
+    {
+      "object_id": 0,
+      "slot_id": "grid:-0.107281:-0.047281"
+    },
+    {
+      "object_id": 1,
+      "slot_id": "grid:0.120492:0.060492"
+    }
+  ],
+  "selection": {
+    "object_id": 0,
+    "slot_id": "grid:-0.107281:-0.047281"
+  },
+  "reason": "先把较大碗安排在托盘一端，另一端为较小碗暂留位置；两位置间距约0.234米，大于预留半径之和及间隙，返程后重新观察安排。"
+}

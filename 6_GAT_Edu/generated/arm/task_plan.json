@@ -1,0 +1,65 @@
+{
+  "task_type": "arm_bowl_place",
+  "raw_user_request": "让机械臂把碗放到右侧",
+  "robot": {
+    "robot_id": "arm-01",
+    "kind": "robot_arm",
+    "ssh": {
+      "user": "rob",
+      "host": "192.168.0.13"
+    }
+  },
+  "source_of_truth": {
+    "arm_config": "config/robots/arm.yaml",
+    "place_zones": "config/robots/arm_place_zones.yaml",
+    "skill": ".opencode/skills/gat-arm-deployment/SKILL.md"
+  },
+  "placement_resolution": {
+    "requested_position": "右侧",
+    "resolved_position": "右侧",
+    "resolution_method": "derived_midpoint_interpolation",
+    "coordinate_frame": "base",
+    "target_kind": "downward_preparation_point",
+    "target_xyz": {
+      "x": -0.785412,
+      "y": 0.121427,
+      "z": 0.176408
+    },
+    "interpolation": {
+      "from": [
+        "右上",
+        "右下"
+      ],
+      "formula": "(A + B) / 2"
+    },
+    "command_precision_decimals": 6
+  },
+  "object_selection_assumption": {
+    "requested_object": "碗",
+    "execution_assumption": "scene_has_only_one_bowl",
+    "operator_confirmation": "若场景中不止一个碗，当前冻结合同未定义额外识别接口，不能声称会精确选择指定目标。"
+  },
+  "safety": {
+    "require_user_confirmation_before_live_run": true,
+    "do_not_assume_feedback": true,
+    "do_not_guess_ros_interfaces": true,
+    "notes": [
+      "The target xyz values are commanded targets only.",
+      "Do not claim precise arrival unless the remote program exposes and uses feedback.",
+      "If interrupted or if the remote command fails, stop and report the real output and exit code."
+    ]
+  },
+  "remote_execution": {
+    "parameterized_program": "/home/rob/robot_grasp_0929demo/run_pipeline_place_execute.sh",
+    "program_arguments": [
+      "--x",
+        "-0.785412",
+        "--y",
+        "0.121427",
+        "--z",
+        "0.176408"
+      ],
+    "program_command": "bash /home/rob/robot_grasp_0929demo/run_pipeline_place_execute.sh --x -0.785412 --y 0.121427 --z 0.176408",
+    "ssh_command": "ssh -tt rob@192.168.0.13 \"bash -lic 'bash /home/rob/robot_grasp_0929demo/run_pipeline_place_execute.sh --x -0.785412 --y 0.121427 --z 0.176408'\""
+  }
+}

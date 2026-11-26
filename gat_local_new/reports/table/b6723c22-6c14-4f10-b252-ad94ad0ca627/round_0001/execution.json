@@ -1,0 +1,18 @@
+{
+  "status": "failed",
+  "task_id": "24e576042c67452db57609045a1f58da",
+  "observation_id": "24e576042c67452db57609045a1f58da/round_0001",
+  "source_stamp_ns": 1793353144375737088,
+  "object_id": 0,
+  "candidate_id": 0,
+  "object_count": 1,
+  "completed_count": 0,
+  "candidate_attempt_count": 1,
+  "candidate_failures": [],
+  "command_attempted": true,
+  "failed_step": "closing_gripper",
+  "reason": "gripper_command_failed:1:gripper_command_not_applied\n",
+  "stop_error": "",
+  "backend": "moveit",
+  "plan_only": false
+}

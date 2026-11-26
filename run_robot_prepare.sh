@@ -6,7 +6,7 @@ if [[ "${1:-}" = --help ]]; then
 启动 UR5e、TF、MoveIt/RViz、夹爪、Gemini2L 和 Mid-360；不启动 Servo/手柄。
 机械臂运动控制器保持 inactive，由另外两个模式脚本选择。
 --check 只检查环境、设备占用和重复节点，不启动硬件。
-可配置：ROBOT_IP、GRIPPER_PORT、GRIPPER_BAUDRATE、START_GRIPPER、
+可配置：ROBOT_IP、GRIPPER_PORT、GRIPPER_BAUDRATE、GRIPPER_CONFIG、START_GRIPPER、
 START_ORBBEC、START_LIVOX、LAUNCH_RVIZ、BASE_OFFSET_X/Y/Z/YAW。
 移动底盘驱动仍由外部提供 odom -> base_footprint；本脚本不启动人工遥控。
 Ctrl+C 停止本脚本启动的硬件进程。详细说明：docs/startup.md
@@ -23,6 +23,7 @@ LAUNCH_RVIZ="$(bool_value "${LAUNCH_RVIZ:-true}")"
 GRIPPER_WS="${GRIPPER_WS:-$ROBOT_USER_HOME/handControl2_ws}"
 # Verified gripper adapter; use its stable identity instead of USB enumeration order.
 GRIPPER_PORT="${GRIPPER_PORT:-/dev/serial/by-id/usb-FTDI_FT232R_USB_UART_00000000-if00-port0}"
+GRIPPER_CONFIG="${GRIPPER_CONFIG:-$ROBOT_WORKSPACE/src/grasp_executor/config/hand_control_runtime.yaml}"
 ORBBEC_WS="${ORBBEC_WS:-$ROBOT_USER_HOME/orbbect_ws}"
 LIVOX_WS="${LIVOX_WS:-$ROBOT_USER_HOME/ws_livox}"
 
@@ -32,6 +33,7 @@ lock_mode
 for package in ur_robot_driver ur_moveit_config mobile_ur_description; do require_package "$package"; done
 absent=(controller_manager move_group robot_state_publisher servo_node logitech_f710_servo_twist grasp_executor world_to_odom_tf base_footprint_to_mobile_base_tf)
 if [[ "$START_GRIPPER" = true ]]; then
+    [[ -f "$GRIPPER_CONFIG" ]] || fail "夹爪配置不存在：$GRIPPER_CONFIG"
     [[ -c "$GRIPPER_PORT" && -r "$GRIPPER_PORT" && -w "$GRIPPER_PORT" ]] || fail "夹爪串口不存在或不可读写：$GRIPPER_PORT"
     command -v fuser >/dev/null || fail '缺少 fuser（psmisc），无法检查夹爪串口占用'
     if fuser "$GRIPPER_PORT" >/dev/null 2>&1; then
@@ -72,8 +74,8 @@ start_owned moveit ros2 launch ur_moveit_config ur_moveit.launch.py \
     description_package:=mobile_ur_description description_file:=ur5e_on_new_base_with_gripper_mobile.urdf.xacro \
     moveit_config_package:=ur_moveit_config moveit_config_file:=mobile_ur.srdf.xacro
 if [[ "$START_GRIPPER" = true ]]; then
-    start_owned gripper bash -c 'set -eo pipefail; source "$1"; exec ros2 launch hand_control hand_control.launch.py port_name:="$2" baudrate:="$3"' \
-        robot-gripper "$GRIPPER_WS/install/setup.bash" "$GRIPPER_PORT" "${GRIPPER_BAUDRATE:-115200}"
+    start_owned gripper bash -c 'set -eo pipefail; source "$1"; exec ros2 launch hand_control hand_control.launch.py port_name:="$2" baudrate:="$3" config_file:="$4"' \
+        robot-gripper "$GRIPPER_WS/install/setup.bash" "$GRIPPER_PORT" "${GRIPPER_BAUDRATE:-115200}" "$GRIPPER_CONFIG"
 fi
 if [[ "$START_ORBBEC" = true ]]; then
     start_owned camera bash -c 'set -eo pipefail; source "$1"; exec ros2 launch "$2"' \

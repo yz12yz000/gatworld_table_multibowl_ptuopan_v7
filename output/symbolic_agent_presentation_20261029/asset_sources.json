@@ -1,0 +1,115 @@
+{
+  "slide_count": 7,
+  "slide_language": "English",
+  "speaker_notes_language": "Chinese",
+  "image_generation": {
+    "mode": "built-in image_gen",
+    "prompts": "image_prompts.json",
+    "assets": [
+      "assets/agent_method_storyboard.png",
+      "assets/symbolic_method_illustration.png"
+    ]
+  },
+  "evidence_images": {
+    "initial_scene.jpg": {
+      "source": "/home/rob/table_clean_ws/debug_output/implement1029_validation/gpt_replay_two_bowls/camera_rgb.jpg",
+      "sha256": "078ec77609ed59be32903658bd11091dcecc36f0ab7c4a1d9ec89c862f0b02d4"
+    },
+    "occupied_tray.jpg": {
+      "source": "/home/rob/table_clean_ws/debug_output/implement1029_validation/gpt_replay_after_green/camera_rgb.jpg",
+      "sha256": "fca2f6deac3bf78641ba1d7e2fd282c5c51419f7abe48f9d2686a91ec09e4527"
+    },
+    "initial_agent_overlay.jpg": {
+      "source": "/home/rob/table_clean_ws/debug_output/implement1029_validation/gpt_replay_two_bowls/agent_overlay.jpg",
+      "sha256": "21089ef50061f372a7da42feddf4c3d781828df67de3bb6f4eb6a6bc0d266818"
+    },
+    "occupied_agent_overlay.jpg": {
+      "source": "/home/rob/table_clean_ws/debug_output/implement1029_validation/gpt_replay_after_green/agent_overlay.jpg",
+      "sha256": "c96a55c1aeaaa41eb3bce4ca1b0bf2bf54490cc35df91aa3eadbef35b0f4d0a1"
+    }
+  },
+  "annotations": [
+    {
+      "slide": 4,
+      "label": "1",
+      "world_xy": [
+        -0.5263875514422343,
+        -0.3781148581581309
+      ],
+      "source_pixel": [
+        531.272655013597,
+        440.43993287013024
+      ],
+      "slide_xy": [
+        2.5827265501359706,
+        3.2243993287013026
+      ]
+    },
+    {
+      "slide": 4,
+      "label": "1",
+      "world_xy": [
+        -0.5263875514422343,
+        -0.3781148581581309
+      ],
+      "source_pixel": [
+        531.272655013597,
+        440.43993287013024
+      ],
+      "slide_xy": [
+        8.79272655013597,
+        3.2243993287013026
+      ]
+    },
+    {
+      "slide": 4,
+      "label": "2",
+      "world_xy": [
+        -0.27665730698987845,
+        -0.4494832766560843
+      ],
+      "source_pixel": [
+        409.06394229495623,
+        478.26677195397843
+      ],
+      "slide_xy": [
+        7.570639422949562,
+        3.6026677195397845
+      ]
+    },
+    {
+      "slide": 5,
+      "label": "S",
+      "world_xy": [
+        -0.36097089478403416,
+        -0.542814797552746
+      ],
+      "source_pixel": [
+        427.0307849115075,
+        431.53397280561273
+      ],
+      "slide_xy": [
+        1.540307849115075,
+        3.1353397280561275
+      ]
+    },
+    {
+      "slide": 5,
+      "label": "A",
+      "world_xy": [
+        -0.2773356504746496,
+        -0.44982726135058027
+      ],
+      "source_pixel": [
+        409.33247983380886,
+        478.0778005880563
+      ],
+      "slide_xy": [
+        7.5733247983380885,
+        3.6007780058805627
+      ]
+    }
+  ],
+  "comparison_source": "/home/rob/table_clean_ws/debug_output/implement1029_validation/symbolic_agent_comparison.json",
+  "pptx": "/home/rob/table_clean_ws/output/symbolic_agent_presentation_20261029/Symbolic_vs_Agent_Tabletop_Planning_EN_CN.pptx"
+}

@@ -30,7 +30,15 @@ load_robot_environment() {
     command -v flock >/dev/null || fail '缺少 flock'
     command -v setsid >/dev/null || fail '缺少 setsid'
     # Same user/domain shares ownership even when invoked from another cwd.
-    ROBOT_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/tmp/robot-startup-$UID}/robot-grasp-${ROS_DOMAIN_ID:-0}"
+    # Some container/session environments expose a read-only XDG directory;
+    # fall back to a private /tmp directory instead of failing before tests
+    # or the runner can report the actual robot state.
+    local runtime_base="${XDG_RUNTIME_DIR:-}"
+    if [[ -z "$runtime_base" || ! -d "$runtime_base" || ! -w "$runtime_base" ]]; then
+        runtime_base="/tmp/robot-startup-$UID"
+        mkdir -p "$runtime_base"
+    fi
+    ROBOT_RUNTIME_DIR="$runtime_base/robot-grasp-${ROS_DOMAIN_ID:-0}"
     mkdir -p "$ROBOT_RUNTIME_DIR"
     chmod 700 "$ROBOT_RUNTIME_DIR"
 }

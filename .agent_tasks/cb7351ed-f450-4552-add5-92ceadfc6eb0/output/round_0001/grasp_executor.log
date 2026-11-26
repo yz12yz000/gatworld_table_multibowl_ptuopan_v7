@@ -1,0 +1,10 @@
+grasp_executor: plan_only=false
+[INFO] [launch]: All log files can be found below /home/rob/.ros/log/2026-10-28-17-55-58-437635-robnuc-555835
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [grasp_executor-1]: process started with pid [556042]
+[grasp_executor-1] [INFO] [1793181359.304441820] [place_demo_64f3edc13c624cb98259834cde3af414.round_0001.grasp_executor]: {"status": "waiting_target", "plan_only": false, "max_target_age": 600.0, "task_id": "64f3edc13c624cb98259834cde3af414", "observation_id": "64f3edc13c624cb98259834cde3af414/round_0001", "backend": "moveit"}
+[grasp_executor-1] [INFO] [1793181359.306930994] [place_demo_64f3edc13c624cb98259834cde3af414.round_0001.grasp_executor]: {"status": "validating", "task_id": "64f3edc13c624cb98259834cde3af414", "observation_id": "64f3edc13c624cb98259834cde3af414/round_0001", "backend": "moveit", "plan_only": false}
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [grasp_executor-1]: sending signal 'SIGINT' to process[grasp_executor-1]
+[grasp_executor-1] [INFO] [1793181364.926628879] [place_demo_64f3edc13c624cb98259834cde3af414.round_0001.grasp_executor]: {"status": "failed", "task_id": "64f3edc13c624cb98259834cde3af414", "observation_id": "64f3edc13c624cb98259834cde3af414/round_0001", "source_stamp_ns": 1793181331831900928, "object_id": 0, "candidate_id": -1, "object_count": 1, "completed_count": 0, "candidate_attempt_count": 0, "candidate_failures": [], "command_attempted": false, "failed_step": "readiness", "reason": "gripper_command_failed:1:gripper_state_feedback_timeout:require_GPP_raw_register_reply\n", "stop_error": "", "backend": "moveit", "plan_only": false}
+[INFO] [grasp_executor-1]: process has finished cleanly [pid 556042]

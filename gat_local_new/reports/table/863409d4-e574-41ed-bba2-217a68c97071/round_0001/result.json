@@ -1,0 +1,59 @@
+{
+  "task_id": "e8b9327c883047a7b8da7f65920a879d",
+  "observation_id": "e8b9327c883047a7b8da7f65920a879d/round_0001",
+  "namespace": "/place_demo_e8b9327c883047a7b8da7f65920a879d/round_0001",
+  "source_not_before_ns": 1794722517142957523,
+  "task_deadline_monotonic_ns": 10878995469518,
+  "supervisor_pid": 504204,
+  "supervisor_start_ticks": 997742,
+  "mode": "plan_only",
+  "completed_count": 0,
+  "plan_id": "863409d4-e574-41ed-bba2-217a68c97071",
+  "config_snapshots": {
+    "vision": "/home/rob/table_clean_ws/.agent_tasks/863409d4-e574-41ed-bba2-217a68c97071/output/round_0001/effective_vision_config.json",
+    "rim": "/home/rob/table_clean_ws/.agent_tasks/863409d4-e574-41ed-bba2-217a68c97071/output/round_0001/effective_rim_config.json",
+    "grasp": null
+  },
+  "home_check": {
+    "tolerance_rad": 0.01,
+    "expected": {
+      "shoulder_pan_joint": 5.452189922332764,
+      "shoulder_lift_joint": -1.7065321407713832,
+      "elbow_joint": -1.8778775930404663,
+      "wrist_1_joint": -1.1240374010852356,
+      "wrist_2_joint": 1.568919062614441,
+      "wrist_3_joint": 0.7025181651115417
+    },
+    "actual": {
+      "shoulder_lift_joint": -1.8387285671629847,
+      "elbow_joint": -1.5574911832809448,
+      "wrist_1_joint": -1.2950790387443085,
+      "wrist_2_joint": 1.6054234504699707,
+      "wrist_3_joint": -2.4189608732806605,
+      "shoulder_pan_joint": 3.931145668029785
+    },
+    "velocity": {
+      "shoulder_lift_joint": 0.0,
+      "elbow_joint": -0.0,
+      "wrist_1_joint": -0.0,
+      "wrist_2_joint": 0.0,
+      "wrist_3_joint": -0.0,
+      "shoulder_pan_joint": 0.0
+    }
+  },
+  "kind": "failed",
+  "error": "robot_not_stationary_at_home",
+  "statuses": {},
+  "history": [],
+  "detected_count": null,
+  "target_count": 0,
+  "selected_object_ids": [],
+  "preview_batches": [],
+  "intermediate_previews": [],
+  "candidate_attempt_count": 0,
+  "rejected": {
+    "yolo_vision": [],
+    "rim_locator": []
+  },
+  "grasp_pose_overlay_status": "no_selected_pose"
+}

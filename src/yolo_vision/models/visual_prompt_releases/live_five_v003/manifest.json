@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "method": "visual_prompts_per_class_no_training_no_averaging",
+  "classes": [
+    "bowl",
+    "tray",
+    "cup",
+    "plate",
+    "spoon"
+  ],
+  "base_model_sha256": "48f24206bc8680d60cbbfa296b0140da849669b9515058b72f5a945142df0654",
+  "class_sources": {
+    "bowl": {
+      "model": "live_five_v001/model.pt",
+      "sha256": "f792d3ec08f59bd9426ec40073ed1cee30291c6df02edda9349ba0b686428a87"
+    },
+    "tray": {
+      "model": "live_five_v001/model.pt",
+      "sha256": "f792d3ec08f59bd9426ec40073ed1cee30291c6df02edda9349ba0b686428a87"
+    },
+    "cup": {
+      "model": "live_five_v001/model.pt",
+      "sha256": "f792d3ec08f59bd9426ec40073ed1cee30291c6df02edda9349ba0b686428a87"
+    },
+    "plate": {
+      "model": "live_five_v002/model.pt",
+      "sha256": "28756e3dd188d978bc509145e382cff662cf728c04b04a9774164f28d97353c7"
+    },
+    "spoon": {
+      "model": "live_five_v001/model.pt",
+      "sha256": "f792d3ec08f59bd9426ec40073ed1cee30291c6df02edda9349ba0b686428a87"
+    }
+  },
+  "model_sha256": "c044f8d290347d019190cca8ff6bfd94486530565de2fdd83e17f1f0176a4f42",
+  "validation_status": "candidate_visual_only"
+}

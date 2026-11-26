@@ -1,0 +1,24 @@
+{
+  "schema_version": 3,
+  "plan_id": "7579946d-f28a-49f2-9bd7-eae8689ff1f9",
+  "task_id": "3de9d57b76404ca59469e2c368192b8f",
+  "observation_id": "3de9d57b76404ca59469e2c368192b8f/round_0001",
+  "scene_revision": "79a981b9534ad67e351025dc08ea7d1be3ec5c674d3b77c081b18ada9648997b",
+  "exchange_id": 1,
+  "action": "select",
+  "layout": [
+    {
+      "object_id": 0,
+      "slot_id": "grid:-0.108257:-0.048257"
+    },
+    {
+      "object_id": 1,
+      "slot_id": "grid:0.123034:0.063034"
+    }
+  ],
+  "selection": {
+    "object_id": 0,
+    "slot_id": "grid:-0.108257:-0.048257"
+  },
+  "reason": "先放大碗在托盘一端，小碗暂定另一端；两位置间距约0.246米，大于预留半径和0.159米及0.005米间隙，返程重看实况。"
+}

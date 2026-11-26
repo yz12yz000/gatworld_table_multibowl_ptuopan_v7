@@ -1,0 +1,334 @@
+{
+  "task_id": "0f32083424ee4e60b3430dc5a1dced49",
+  "timeout": 900,
+  "target_zone": null,
+  "release_xyz_base_tool0": null,
+  "limits": {
+    "max_reobservations": 2,
+    "max_observation_rounds": 30,
+    "max_completed_objects": 20
+  },
+  "vision": {
+    "rgb_topic": "/camera/color/image_raw",
+    "pointcloud_topic": "/camera/depth/points",
+    "depth_image_topic": "/camera/depth/image_raw",
+    "depth_info_topic": "/camera/depth/camera_info",
+    "output_topic": "/yolo_vision/object_cloud",
+    "target_class": "bowl",
+    "confidence": 0.25,
+    "imgsz": 960,
+    "device": "cpu",
+    "model_path": "models/visual_prompt_releases/live_five_white_bowl_v002/model.pt",
+    "sync_queue_size": 20,
+    "sync_slop": 0.1,
+    "input_timeout": 90.0,
+    "min_points": 30,
+    "expected_width": 1280,
+    "expected_height": 800,
+    "publish_debug": true,
+    "max_source_age": 10.0,
+    "inference_roi": [
+      330,
+      375,
+      950,
+      595
+    ],
+    "inference_tile_size": 0,
+    "tile_overlap": 0.5,
+    "tile_mask_iou": 0.5,
+    "tile_single_confidence": 0.25,
+    "tray_config_path": "/home/rob/table_clean_ws/.agent_tasks/9fd45b64-b9f8-4a80-bde5-5cec342c86ae/output/effective_tray_config.json",
+    "scene_classes": [
+      "bowl",
+      "tray",
+      "cup",
+      "plate",
+      "spoon"
+    ],
+    "class_aliases": {
+      "plate": "bowl",
+      "cup": "bowl"
+    },
+    "class_confidences": {
+      "tray": 0.5
+    }
+  },
+  "rim": {
+    "input_topic": "/yolo_vision/object_cloud",
+    "output_topic": "/rim_locator/rim_point",
+    "poses_topic": "/rim_locator/grasp_poses",
+    "candidates_topic": "/rim_locator/grasp_candidates",
+    "target_frame": "base_link",
+    "tool_frame": "grasp_center",
+    "max_grasp_candidates": 8,
+    "candidate_min_separation": 0.004,
+    "top_percentile": 98.0,
+    "rim_height_band": 0.015,
+    "near_side_ratio": 0.1,
+    "min_points": 30,
+    "min_rim_points": 10,
+    "min_local_points": 3,
+    "tf_timeout": 5.0,
+    "input_timeout": 60.0,
+    "publish_debug": true,
+    "adaptive_height_fraction": 0.2,
+    "min_height_band": 0.006,
+    "max_height_band": 0.012,
+    "max_planarity_ratio": 0.35,
+    "orientation_mode": "circle_radial",
+    "wall_radius": 0.025,
+    "wall_depth": 0.03,
+    "max_wall_tilt_deg": 40.0,
+    "min_output_z": -0.1,
+    "max_output_z": 1.5,
+    "filter_disconnected_points": true,
+    "component_voxel_size": 0.008,
+    "min_component_ratio": 0.6,
+    "rim_search_spacing": 0.008,
+    "rim_search_max_candidates": 96,
+    "min_wall_points": 20,
+    "min_wall_span": 0.006,
+    "max_wall_residual": 0.0025,
+    "max_anchor_plane_distance": 0.006,
+    "max_normal_change_deg": 12.0,
+    "max_tool_tilt_deg": 0.0,
+    "outside_finger_axis": "positive_y",
+    "circle_min_radius": 0.03,
+    "circle_max_radius": 0.15,
+    "circle_inlier_distance": 0.004,
+    "circle_min_inlier_ratio": 0.4,
+    "circle_max_residual": 0.0025,
+    "circle_min_coverage_deg": 120.0,
+    "circle_allow_wall_fallback": true,
+    "circle_max_contact_error": 0.002,
+    "circle_max_normal_deviation_deg": 20.0
+  },
+  "grasp": {
+    "input_topic": "/rim_locator/grasp_candidates",
+    "base_frame": "base_link",
+    "grasp_offset": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    "approach_height": 0.1,
+    "fixed_orientation": {
+      "x": 0.0,
+      "y": 1.0,
+      "z": 0.0,
+      "w": 0.0
+    },
+    "motion_timeout": 90.0,
+    "gripper_timeout": 18.0,
+    "stop_timeout": 5.0,
+    "poll_interval": 0.05,
+    "input_timeout": 600.0,
+    "max_target_age": 600.0,
+    "future_tolerance": 0.1,
+    "tool_frame": "grasp_center",
+    "controller_name": "scaled_joint_trajectory_controller",
+    "controller_manager": "/controller_manager",
+    "controller_namespace": "",
+    "controller_tip_frame": "auto",
+    "command_rate": 50.0,
+    "approach_speed": 0.15,
+    "descend_speed": 0.05,
+    "angular_speed": 0.45,
+    "position_tolerance": 0.002,
+    "orientation_tolerance": 0.02,
+    "settle_time": 0.25,
+    "feedback_timeout": 0.5,
+    "max_tracking_error": 0.03,
+    "max_tracking_angle": 0.2,
+    "linear_lateral_tolerance": 0.005,
+    "hand_control_setup": "~/handControl2_ws/install/setup.bash",
+    "execution_journal": "~/.local/state/robot_grasp_ws/executed_targets",
+    "workspace_min": {
+      "x": -1.5,
+      "y": -1.5,
+      "z": -0.1
+    },
+    "workspace_max": {
+      "x": 1.5,
+      "y": 1.5,
+      "z": 1.5
+    },
+    "publish_debug": true,
+    "plan_only": true,
+    "move_group": "ur_manipulator",
+    "planning_link": "tool0",
+    "move_group_node": "/move_group",
+    "planning_pipeline": "",
+    "planner_id": "RRTConnectkConfigDefault",
+    "planning_timeout": 120.0,
+    "allowed_planning_time": 15.0,
+    "ik_attempts": 8,
+    "ik_timeout": 0.25,
+    "max_ik_plans": 3,
+    "velocity_scaling": 0.3,
+    "acceleration_scaling": 0.1,
+    "cartesian_step": 0.005,
+    "jump_threshold": 2.0,
+    "max_joint_step": 0.25,
+    "validation_joint_step": 0.04,
+    "validation_time_step": 0.05,
+    "max_validation_samples": 5000,
+    "max_joint_velocity": 0.9,
+    "max_joint_acceleration": 0.3,
+    "start_joint_tolerance": 0.01,
+    "gripper_settle_time": 3.0,
+    "input_mode": "candidate_groups",
+    "task_preview_topic": "/display_planned_path",
+    "place_ready_position": {
+      "x": 0.27055505287138226,
+      "y": 0.4035942068524364,
+      "z": 0.13517464680738628
+    },
+    "place_ready_orientation": {
+      "x": 0.9998255607644015,
+      "y": 0.01855757965054271,
+      "z": -0.0005452469725220604,
+      "w": -0.002041319524866632
+    },
+    "place_reference_frame": "base",
+    "place_reference_child_frame": "tool0",
+    "place_reference_position": {
+      "x": -0.23773145428860332,
+      "y": -0.4027826140479399,
+      "z": 0.3016637394122519
+    },
+    "place_reference_orientation": {
+      "x": -0.018557579650542774,
+      "y": 0.9998255607644015,
+      "z": -0.0020413195248666326,
+      "w": 0.0005452469725220606
+    },
+    "place_drop_distance": 0.122,
+    "place_dwell_time": 1.0,
+    "place_retreat": true,
+    "return_home_joint_positions": {
+      "shoulder_pan_joint": 5.452189922332764,
+      "shoulder_lift_joint": -1.7065321407713832,
+      "elbow_joint": -1.8778775930404663,
+      "wrist_1_joint": -1.1240374010852356,
+      "wrist_2_joint": 1.568919062614441,
+      "wrist_3_joint": 0.7025181651115417
+    },
+    "return_home_position": {
+      "x": -0.2137685281355386,
+      "y": 0.46895210307968793,
+      "z": 0.14988105686240608
+    },
+    "return_home_orientation": {
+      "x": 0.9998230206654793,
+      "y": 0.01868398617503219,
+      "z": -0.0006278043575966024,
+      "w": -0.002107574353709024
+    },
+    "tray_placement": null
+  },
+  "tray": {
+    "schema_version": 1,
+    "calibrated": true,
+    "motion_approved": true,
+    "calibration_note": "Gray tray dimensions confirmed by user 2026-10-22: inner 40x28 cm, outer 42x30 cm. Current visual-prompt model live_five_white_bowl_v002; plate is task alias bowl. Source polygon and blue release pose inherited from previous calibration, must be checked on the current scene. Motion authorized by user for the current gray-tray setup and original blue release, 2026-10-22; default permission synchronized after explicit request to fix tray_motion_not_approved. Tray observation and placement verification remain mandatory. User requested placement allowance 5 mm and edge-preferred placement on 2026-10-27. Depth XY fit tolerance tightened to 5 mm to match reduced allowance; prior observed placement offsets exceeded this margin.",
+    "frame_id": "base",
+    "detector": "yolo",
+    "tray_size": [
+      0.4,
+      0.28
+    ],
+    "slots": [],
+    "bowl_radius": 0.03,
+    "edge_margin": 0.005,
+    "clearance": 0.005,
+    "position_tolerance": 0.005,
+    "depth_xy_tolerance": 0.005,
+    "refine_boundary": true,
+    "release_z": null,
+    "release_xy_offset": [
+      0.0,
+      0.0
+    ],
+    "source_polygon": [
+      [
+        -0.3699281670363909,
+        -0.6423096727798714
+      ],
+      [
+        -1.13253549155239,
+        0.03447160805996868
+      ],
+      [
+        -0.8925633200264423,
+        0.33707592701863814
+      ],
+      [
+        -0.10606223494926151,
+        -0.37353304433052215
+      ]
+    ],
+    "empty_confirmations": 2,
+    "yolo": {
+      "model_path": "models/visual_prompt_releases/live_five_white_bowl_v002/model.pt",
+      "target_class": "tray",
+      "confidence": 0.5,
+      "imgsz": 960,
+      "device": "cpu"
+    },
+    "tray_outer_size": [
+      0.42,
+      0.3
+    ],
+    "known_bowl_radii": [],
+    "compensate_bowl_xy": true,
+    "object_geometry": "visual_rim",
+    "placement_mode": "grid",
+    "grid_step": 0.01,
+    "rim_outer_margin": 0.004,
+    "placement_match_tolerance": 0.05,
+    "placement_confirmations": 2,
+    "visual_rim_min_radius": 0.03,
+    "visual_rim_max_radius": 0.15,
+    "observation_match_tolerance": 0.025
+  },
+  "task_policy": {
+    "limits": {
+      "deadline_s": 900,
+      "max_observation_rounds": 30,
+      "max_reobservations": 2,
+      "max_replans": 12
+    },
+    "mode": "preview",
+    "model": {
+      "model": "gpt-6-sol",
+      "plan_hash": "d6d824b430bbf15f80096eea4dcdca815d042afa38df458918ddcbc28c8f2777",
+      "provider": "openai"
+    },
+    "plan_id": "9fd45b64-b9f8-4a80-bde5-5cec342c86ae",
+    "priority": {
+      "order": "largest_first",
+      "regions": []
+    },
+    "reason": "复核托盘内已放置的两只碗，仅收纳桌面仍有的支持目标",
+    "runner_protocol_version": "table-runner-v1",
+    "schema_version": 1,
+    "selector": {
+      "kind": "all_bowls"
+    },
+    "task_type": "clear_table",
+    "workspace_revision": "release:table-clean-v1"
+  },
+  "vision_config_sources": {
+    "base": "/home/rob/table_clean_ws/src/yolo_vision/config/clear_table_vision.json",
+    "override": "/home/rob/table_clean_ws/src/yolo_vision/config/clear_table_vision.json"
+  },
+  "preflight": {
+    "runner_protocol_version": "table-runner-v1",
+    "runner_revision": "table-clean-runner-v3",
+    "workspace_revision": "release:table-clean-v1",
+    "config_digest": "d8635e55ab97c5630856c45d4482f4069594b4d505c7bb04768342337db06434",
+    "model_digest": "301dae6f92ee30f71c8275075d6d33f6b49d437f5c0c7e733e361226ca990d7b",
+    "policy_hash": "d6d824b430bbf15f80096eea4dcdca815d042afa38df458918ddcbc28c8f2777"
+  }
+}

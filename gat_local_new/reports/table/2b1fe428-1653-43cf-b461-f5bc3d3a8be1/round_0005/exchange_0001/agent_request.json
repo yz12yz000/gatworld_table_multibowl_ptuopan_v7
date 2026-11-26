@@ -1,0 +1,55 @@
+{
+  "round_protocol_version": "table-round-v3",
+  "exchange_id": 1,
+  "plan_id": "2b1fe428-1653-43cf-b461-f5bc3d3a8be1",
+  "task_id": "ad97df15eb7943d49de6b1d4766404b7",
+  "observation_id": "ad97df15eb7943d49de6b1d4766404b7/round_0005",
+  "phase": "completion_review",
+  "home_confirmed": true,
+  "files": [
+    {
+      "file": "camera_rgb.jpg",
+      "sha256": "5147e7870ac1739a616613989db459d443c87bd4a9e161db72bd23b695022191"
+    },
+    {
+      "file": "agent_overlay.jpg",
+      "sha256": "3c61394e2272222eb2fc8a5de65ac267271122e550dfa48f41a77800f2decf42"
+    },
+    {
+      "file": "scene.json",
+      "sha256": "886327202e837dd0a56656fbfa675a1c0a65add2aea0601e8a3a380f47e77b7b"
+    }
+  ],
+  "images": [
+    {
+      "file": "camera_rgb.jpg",
+      "sha256": "5147e7870ac1739a616613989db459d443c87bd4a9e161db72bd23b695022191"
+    },
+    {
+      "file": "agent_overlay.jpg",
+      "sha256": "3c61394e2272222eb2fc8a5de65ac267271122e550dfa48f41a77800f2decf42"
+    }
+  ],
+  "scene_sha256": "886327202e837dd0a56656fbfa675a1c0a65add2aea0601e8a3a380f47e77b7b",
+  "rgbd_pair": {
+    "rgb_stamp_ns": 1793361248897827072,
+    "depth_stamp_ns": 1793361248962130944,
+    "rgb_frame_id": "camera_color_optical_frame",
+    "depth_frame_id": "camera_color_optical_frame",
+    "sync_slop_s": 0.1,
+    "width": 1280,
+    "height": 800
+  },
+  "previous_action": {
+    "command_attempted": true,
+    "motion_completed": true,
+    "grasp_verified": false,
+    "returned_home": true,
+    "placement_verified": true,
+    "verified_placed_count": 2
+  },
+  "choices": [],
+  "previous_error": null,
+  "unhandled": [],
+  "scene_revision": "4fffdfe67d146495b4d363522f912cb2282a8d086e382f306be29a6a534f8b15"
+}

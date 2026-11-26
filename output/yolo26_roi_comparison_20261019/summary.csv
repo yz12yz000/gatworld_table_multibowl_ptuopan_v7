@@ -1,0 +1,16 @@
+model,image,detections,bowls,classes,inference_ms
+yolo26n-seg,full_frame_initial.png,5,3,"{""spoon"": 1, ""bowl"": 3, ""scissors"": 1}",46.943533001467586
+yolo26n-seg,raw.png,7,3,"{""bowl"": 3, ""bottle"": 1, ""cell phone"": 1, ""dining table"": 1, ""spoon"": 1}",28.307014028541744
+yolo26n-seg,raw1.png,5,2,"{""dining table"": 1, ""bowl"": 2, ""cell phone"": 1, ""bottle"": 1}",19.64963600039482
+yolo26s-seg,full_frame_initial.png,3,0,"{""spoon"": 1, ""cup"": 1, ""sink"": 1}",81.97936799842864
+yolo26s-seg,raw.png,6,2,"{""bowl"": 2, ""laptop"": 1, ""cup"": 1, ""dining table"": 1, ""spoon"": 1}",80.84658300504088
+yolo26s-seg,raw1.png,2,0,"{""spoon"": 1, ""laptop"": 1}",80.45523602049798
+yolo26m-seg,full_frame_initial.png,4,1,"{""scissors"": 1, ""spoon"": 1, ""bowl"": 1, ""bottle"": 1}",233.55658299988136
+yolo26m-seg,raw.png,5,2,"{""spoon"": 1, ""bowl"": 2, ""bottle"": 1, ""laptop"": 1}",239.65274199144915
+yolo26m-seg,raw1.png,5,0,"{""knife"": 1, ""laptop"": 1, ""bottle"": 1, ""spoon"": 2}",237.9705809871666
+yolo26l-seg,full_frame_initial.png,7,2,"{""spoon"": 2, ""bowl"": 2, ""knife"": 1, ""dining table"": 1, ""fork"": 1}",1801.0293010156602
+yolo26l-seg,raw.png,10,4,"{""spoon"": 2, ""bowl"": 4, ""remote"": 1, ""cell phone"": 1, ""dining table"": 1, ""cup"": 1}",303.6349909962155
+yolo26l-seg,raw1.png,7,4,"{""knife"": 1, ""laptop"": 1, ""bowl"": 4, ""spoon"": 1}",299.70656300429255
+yolo26x-seg,full_frame_initial.png,10,4,"{""spoon"": 4, ""bowl"": 4, ""dining table"": 1, ""person"": 1}",647.6277179899625
+yolo26x-seg,raw.png,9,4,"{""spoon"": 3, ""bowl"": 4, ""knife"": 1, ""fork"": 1}",656.1720009776764
+yolo26x-seg,raw1.png,9,4,"{""knife"": 1, ""dining table"": 1, ""spoon"": 3, ""bowl"": 4}",652.1512850304134

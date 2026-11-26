@@ -1,6 +1,7 @@
 """ROS-free policies for bounded, fresh-observation pick/place rounds."""
 from copy import deepcopy
 from dataclasses import dataclass, replace
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -227,9 +228,14 @@ class ClearTableSession:
     A returned arm action reserves a slot, but only a fresh scene verifies it.
     """
 
-    def __init__(self, config):
+    def __init__(self, config, policy=None, agent_mode=False):
         from yolo_vision.tray_utils import validate_tray_config
         self.config = validate_tray_config(config)
+        if policy is not None:
+            from table_agent_protocol import validate_task_policy
+            policy = validate_task_policy(policy)
+        self.policy = deepcopy(policy) if policy is not None else None
+        self.agent_mode = agent_mode
         self.used_positions = set()
         self.last_placement = None
         self.motion_completed_count = 0
@@ -237,6 +243,7 @@ class ClearTableSession:
         self.remaining = []
         self.known_inside = []
         self.minimum_object_count = 0
+        self.unresolved_unknown = False
         self.tray_identity = None
         self.tray_yaw = None
         self.last_stamp = 0
@@ -244,6 +251,168 @@ class ClearTableSession:
         self._decision = None
         self.placement_confirmation_count = 0
         self.placement_confirmation_uv = None
+        self.failed_options = []
+        self._failed_fingerprints = set()
+        self.replans_used = 0
+        self._last_scene = None
+        self._last_options = []
+        self._last_scene_revision = ''
+        self._selection_applied_revision = None
+        self.unhandled = []
+        self.last_layout = None
+        self.layout_rejections = []
+        self.reference_tray = None
+        self.effective_observation = None
+        self.estimated_placements = []
+        self.release_records = []
+        self.task_objects = []
+        self.region_references = {}
+        self.verification_retries = 0
+        self.region_conflict = False
+
+    def pending_records(self):
+        return ([self.last_placement] if self.last_placement else []) + self.estimated_placements
+
+    def can_complete(self):
+        return (not self.remaining and not self.pending_records() and not self.region_conflict and not self.unresolved_unknown
+                and self.motion_completed_count == self.verified_placed_count)
+
+    def _confirm(self, previous, method):
+        record = next((r for r in self.release_records if r['release_id'] == previous.get('release_id')), None)
+        if record is not None and record['state'] == 'verified':
+            return
+        if record is not None:
+            record.update(state='verified', verification_method=method)
+            for obj in self.task_objects:
+                if obj.get('release_id') == record['release_id']:
+                    obj.update(state='verified', verification_method=method)
+        self.verified_placed_count += 1
+        self._remove_source(previous['source'])
+        self.region_references.pop(previous.get('release_id'), None)
+
+    def verify_regions(self, depth, metadata):
+        from placement_verification import compare_regions
+        evidence = []
+        for previous in list(self.pending_records()):
+            reference = self.region_references.get(previous.get('release_id'))
+            if reference is None:
+                continue
+            result = compare_regions(reference, depth, metadata)
+            result['release_id'] = previous['release_id']; evidence.append(result)
+            if result['reason'] == 'source_region_occupied':
+                self.region_conflict = True
+            if result['verified'] and not self.region_conflict:
+                self._confirm(previous, 'region_change')
+                if previous is self.last_placement:
+                    self.last_placement = None
+                else:
+                    self.estimated_placements.remove(previous)
+        return evidence
+
+    def retry(self, budget, now):
+        pending_sources = [r['source']['center_xy'] for r in self.pending_records()]
+        final = bool(pending_sources) and all(any(self._distance(xy, p) <=
+            self.config['observation_match_tolerance'] for p in pending_sources) for xy in self.remaining)
+        if not final:
+            return budget.retry_observation(now, record_failure=False)
+        if now >= budget.deadline or self.verification_retries >= budget.limits.max_reobservations:
+            return False
+        self.verification_retries += 1
+        return True
+
+    def _tracked_tray(self, value):
+        from yolo_vision.tray_utils import validate_tray_observation
+        tray = validate_tray_observation(value, self.config)
+        if tray['status'] == 'ok':
+            self.reference_tray = deepcopy(tray)
+            return tray
+        partial = tray.get('partial_pose')
+        reference = self.reference_tray
+        if (tray.get('reason') != 'tray_outline_incomplete' or not partial
+                or reference is None or not self.known_inside):
+            return tray
+        partial = validate_tray_observation(partial, self.config)
+        if (partial['status'] != 'ok' or partial.get('visible_corner_count', 0) < 2
+                or partial['identity'] != reference['identity']):
+            return tray
+        delta = .5 * math.atan2(math.sin(2*(partial['yaw']-reference['yaw'])),
+                               math.cos(2*(partial['yaw']-reference['yaw'])))
+        displacement = self._distance(partial['center_xy'], reference['center_xy'])
+        displacement += abs(math.sin(delta)) * math.hypot(*partial['size']) / 2
+        if displacement > self.config['observation_match_tolerance']:
+            return tray
+        # Use CURRENT measured pose and CURRENT visible hull, not the old
+        # rectangle. Every new placement disk must still fit that hull.
+        return dict(partial, pose_evidence='current_partial_outline_with_task_reference')
+
+    def _inside_estimates(self, objects, tray):
+        """Associate uncertain 2-D detections only to known tray occupants."""
+        from yolo_vision.tray_utils import _inside_polygon
+        mapping = tray.get('base_xy_to_pixel')
+        polygon = tray.get('tray_polygon_px')
+        if mapping is None or polygon is None:
+            return objects
+        c, s = math.cos(tray['yaw']), math.sin(tray['yaw'])
+        for obj in objects:
+            box = obj.get('pixel_bbox')
+            if obj['position_valid'] or not box or len(box) != 4:
+                continue
+            x0, y0, x1, y1 = box
+            if not _inside_polygon([(x0+x1)/2, (y0+y1)/2], polygon):
+                continue
+            matches = []
+            for record in self.known_inside:
+                u, v = record['uv']
+                xy = [tray['center_xy'][0]+c*u-s*v, tray['center_xy'][1]+s*u+c*v]
+                p = [sum(row[j]*[xy[0], xy[1], 1.][j] for j in range(3)) for row in mapping]
+                if p[2] > 0 and x0 <= p[0]/p[2] <= x1 and y0 <= p[1]/p[2] <= y1:
+                    matches.append((record, xy))
+            if len(matches) == 1:
+                record, xy = matches[0]
+                obj.update(center_xy=xy, radius=record['radius'], position_valid=True,
+                           position_estimated=True, position_reason='tracked_tray_occupancy')
+        return objects
+
+    def _remove_source(self, source):
+        matches = [i for i, xy in enumerate(self.remaining)
+                   if self._distance(xy, source['center_xy']) <= self.config['observation_match_tolerance']]
+        if matches:
+            del self.remaining[min(matches, key=lambda i: self._distance(self.remaining[i], source['center_xy']))]
+
+    def _reconcile_estimates(self, sources, inside, tray):
+        """A late real measurement can verify an earlier provisional landing."""
+        used = set()
+        for previous in list(self.estimated_placements):
+            if any(self._distance(o['center_xy'], previous['source']['center_xy'])
+                   <= self.config['observation_match_tolerance'] for o in sources):
+                return False
+            matches = [o for o in inside if id(o) not in used and not o.get('position_estimated')
+                       and not any(self._distance(self._local(o['center_xy'], tray), old) <= self.config['observation_match_tolerance']
+                                   for old in previous.get('inside_uv', []))
+                       and self._distance(self._local(o['center_xy'], tray), previous['slot']['uv'])
+                       <= self.config['placement_match_tolerance']
+                       and not any(r['state'] == 'verified' and self._distance(self._local(o['center_xy'], tray), r['slot']['uv'])
+                                   <= self.config['placement_match_tolerance'] for r in self.release_records)
+                       and abs(o['radius']-previous['source']['radius'])
+                       <= self.config['observation_match_tolerance']]
+            # A detection shared with another pending landing is ambiguous.
+            if len(matches) == 1:
+                uv_candidate = self._local(matches[0]['center_xy'], tray)
+                if any(other is not previous and self._distance(uv_candidate, other['slot']['uv'])
+                       <= self.config['placement_match_tolerance'] for other in self.pending_records()):
+                    matches = []
+            if len(matches) == 1:
+                used.add(id(matches[0]))
+            uv = self._local(matches[0]['center_xy'], tray) if len(matches) == 1 else None
+            stable = (uv is not None and previous.get('confirmation_uv') is not None
+                      and self._distance(uv, previous['confirmation_uv'])
+                      <= self.config['observation_match_tolerance'])
+            previous['confirmations'] = previous.get('confirmations', 0)+1 if stable else int(uv is not None)
+            previous['confirmation_uv'] = uv
+            if previous['confirmations'] >= self.config['placement_confirmations']:
+                self._confirm(previous, 'object_match')
+                self.estimated_placements.remove(previous)
+        return True
 
     @staticmethod
     def _distance(a, b):
@@ -259,18 +428,232 @@ class ClearTableSession:
         if kind == 'observe_again' and reason != 'confirming_placement':
             self.placement_confirmation_count = 0
             self.placement_confirmation_uv = None
+        if kind == 'observe_again' and reason not in ('confirming_placement', 'confirming_source_empty'):
+            for previous in self.estimated_placements:
+                previous['confirmations'] = 0
+                previous['confirmation_uv'] = None
         value = dict(kind=kind, reason=reason, **details)
         self._decision = deepcopy(value) if kind == 'ready' else None
         return value
 
+    @staticmethod
+    def option_fingerprint(source, candidate, slot):
+        """Identify the same physical option across modest scene re-observations."""
+        def quantized(values, step=.005):
+            return [round(float(value) / step) for value in values]
+        geometry = candidate.get('geometry', {}) if isinstance(candidate, dict) else {}
+        payload = {
+            'source_xy': quantized(source.get('center_xy', ())),
+            'source_radius': round(float(source.get('radius', 0.)) / .005),
+            'candidate_position': quantized(candidate.get('position', ()), .001),
+            'candidate_orientation': quantized(candidate.get('orientation', ()), .002),
+            'slot_uv': quantized(slot.get('uv', ()), .005),
+        }
+        encoded = json.dumps(payload, sort_keys=True, ensure_ascii=False,
+                             separators=(',', ':'), allow_nan=False)
+        return hashlib.sha256(encoded.encode('utf-8')).hexdigest()
+
+    def register_plan_failure(self, decision, result):
+        """Remember pre-motion failures so a fresh frame cannot repeat them forever."""
+        if not isinstance(decision, dict) or decision.get('kind') != 'ready':
+            return
+        if not isinstance(result, dict) or result.get('command_attempted') is True:
+            return
+        failures = result.get('candidate_failures') or []
+        selected = decision.get('selected', {}).get('objects', [])
+        if len(selected) != 1:
+            return
+        candidates = {c.get('candidate_id'): c for c in selected[0].get('candidates', [])}
+        source = decision.get('source', {})
+        slot = decision.get('slot', {})
+        for failure in failures:
+            candidate = candidates.get(failure.get('candidate_id'))
+            if candidate is None or 'timeout' in failure.get('reason', '').lower():
+                continue
+            fingerprint = self.option_fingerprint(source, candidate, slot)
+            if fingerprint in self._failed_fingerprints:
+                continue
+            self._failed_fingerprints.add(fingerprint)
+            self.replans_used += 1
+            self.failed_options.append({
+                'source': deepcopy(source), 'candidate': deepcopy(candidate), 'slot': deepcopy(slot),
+                'fingerprint': fingerprint,
+                'scene_revision': self._last_scene_revision,
+                'object_id': failure.get('object_id'),
+                'candidate_id': failure.get('candidate_id'),
+                'slot_id': slot.get('id'),
+                'stage': failure.get('stage', ''),
+                'reason': failure.get('reason', ''),
+            })
+
+    def option_blocked(self, source, candidate, slot):
+        def close(a, b, tolerance):
+            return len(a) == len(b) and math.sqrt(sum((x-y)**2 for x,y in zip(a,b))) <= tolerance
+        for failure in self.failed_options:
+            prior = failure.get('candidate', {})
+            if not close(source.get('center_xy', []), failure.get('source', {}).get('center_xy', []), .005):
+                continue
+            if not close(candidate.get('position', []), prior.get('position', []), .002):
+                continue
+            a, b = candidate.get('orientation', []), prior.get('orientation', [])
+            if len(a) != 4 or len(b) != 4:
+                continue
+            norm = math.sqrt(sum(x*x for x in a)*sum(x*x for x in b))
+            if norm == 0 or 2*math.acos(min(1., abs(sum(x*y for x,y in zip(a,b)))/norm)) > math.radians(1):
+                continue
+            source_failure = failure.get('stage') == 'approach' and 'ik_failed' in failure.get('reason', '')
+            if source_failure or close(slot.get('uv', []), failure.get('slot', {}).get('uv', []), .005):
+                return True
+        return False
+
+    def list_options(self):
+        """Return current-round references suitable for an external Agent."""
+        return deepcopy(self._last_options)
+
+    def current_scene_revision(self):
+        return self._last_scene_revision
+
+    def apply_selection(self, decision):
+        """Bind one Agent reference to the last fresh scene.
+
+        This method never accepts coordinates. It returns a normal ``ready``
+        decision whose non-selected contacts are disabled without renumbering
+        candidate IDs, so the existing strict candidate protocol remains valid.
+        """
+        from table_agent_protocol import validate_round_decision
+        if self._last_scene is None:
+            raise ValueError('table_agent:no_current_scene')
+        if self._selection_applied_revision == self._last_scene.get('scene_revision'):
+            raise ValueError('table_agent:decision_already_applied')
+        decision = validate_round_decision(
+            decision, task_id=self._last_scene.get('task_id'),
+            plan_id=self._last_scene.get('plan_id'),
+            observation_id=self._last_scene.get('observation_id'),
+            scene_revision=self._last_scene.get('scene_revision'))
+        selection = decision['selection']
+        matches = [option for option in self._last_options
+                   if option['object_id'] == selection['object_id']
+                   and option['candidate_id'] == selection['candidate_id']
+                   and option['slot_id'] == selection['slot_id']]
+        if len(matches) != 1:
+            raise ValueError('table_agent:selection_not_available')
+        option = matches[0]
+        batch = deepcopy(self._last_scene['batch'])
+        groups = [group for group in batch['objects'] if group['object_id'] == option['object_id']]
+        if len(groups) != 1:
+            raise ValueError('table_agent:object_not_available')
+        group = groups[0]
+        group['candidates'] = [dict(candidate,
+                                    disabled=(candidate['candidate_id'] != option['candidate_id']))
+                               for candidate in group['candidates']]
+        batch['objects'], batch['rejected'] = [group], []
+        source = deepcopy(self._last_scene['sources'][option['object_id']])
+        slot = deepcopy(option['slot'])
+        result = self._decision_result(
+            'ready', selected=batch, slot=slot, source=source,
+            inside_uv=deepcopy(self._last_scene['inside_uv']),
+            tray=deepcopy(self._last_scene['tray']), verification=None,
+            agent_selection=selection,
+            scene_revision=self._last_scene.get('scene_revision'))
+        self._selection_applied_revision = self._last_scene.get('scene_revision')
+        return result
+
+    def apply_object_slot(self, selection):
+        """Internal binding after layout validation; retain all available contacts."""
+        if self._last_scene is None or self._selection_applied_revision == self._last_scene_revision:
+            raise ValueError('table_agent:no_scene_or_consumed')
+        matches = [o for o in self._last_options if o['object_id'] == selection['object_id']
+                   and o['slot_id'] == selection['slot_id']]
+        if not matches:
+            raise ValueError('table_agent:selection_not_available')
+        scene = self._last_scene
+        batch = deepcopy(scene['batch'])
+        group = next(g for g in batch['objects'] if g['object_id'] == selection['object_id'])
+        available = {o['candidate_id'] for o in matches}
+        group['candidates'] = [dict(c, disabled=c.get('disabled', False) or c['candidate_id'] not in available)
+                               for c in group['candidates']]
+        batch['objects'], batch['rejected'] = [group], []
+        source = deepcopy(scene['sources'][selection['object_id']])
+        source['source_stamp_ns'] = batch['source_stamp_ns']
+        result = self._decision_result('ready', selected=batch, slot=deepcopy(matches[0]['slot']),
+            source=source, inside_uv=deepcopy(scene['inside_uv']), tray=deepcopy(scene['tray']),
+            verification=None, agent_selection=deepcopy(selection), scene_revision=self._last_scene_revision)
+        self._selection_applied_revision = self._last_scene_revision
+        return result
+
+    def check_layout(self, layout, selection):
+        """Validate this observation's tentative disks without committing occupancy."""
+        from table_round_protocol import validate_layout_references
+        if self._last_scene is None or self._selection_applied_revision == self._last_scene_revision:
+            raise ValueError('table_agent:no_scene_or_consumed')
+        choices = []
+        for option in self._last_options:
+            choices.append(dict(object_id=option['object_id'], slots=[dict(slot_id=option['slot_id'])]))
+        validate_layout_references(layout, selection, choices)
+        placements = []
+        for entry in layout:
+            slot = next(o['slot'] for o in self._last_options
+                        if o['object_id'] == entry['object_id'] and o['slot_id'] == entry['slot_id'])
+            source = self._last_scene['sources'][entry['object_id']]
+            radius = slot.get('reserved_radius', max(source['radius'],
+                self.config['bowl_radius'] + self.config['position_tolerance']))
+            for other, other_slot, other_radius in placements:
+                distance = self._distance(slot['xy'], other_slot['xy'])
+                required = radius + other_radius + self.config['clearance']
+                if distance <= required:
+                    raise ValueError(f"layout_overlap:物体 #{other['object_id']} 与 #{entry['object_id']} "
+                                     f"计划位置太近 ({distance:.4f} m <= {required:.4f} m)")
+            # These include all observed obstacles and full remembered occupancy
+            # radii, even if their uncertainty disk touches the tray boundary.
+            for obstacle in self._last_scene['obstacles']:
+                if self._distance(slot['xy'], obstacle['center_xy']) <= radius + obstacle['radius'] + self.config['clearance']:
+                    raise ValueError(f"layout_occupied:物体 #{entry['object_id']} 的位置覆盖已有占用 #{obstacle['object_id']}")
+            placements.append((entry, slot, radius))
+        return deepcopy(layout)
+
+    def apply_layout(self, layout, selection, reason=''):
+        checked = self.check_layout(layout, selection)
+        result = self.apply_object_slot(selection)
+        self.last_layout = dict(observation_id=self._last_scene['observation_id'],
+                                layout=checked, reason=reason)
+        result['provisional_layout'] = deepcopy(self.last_layout)
+        self._decision = deepcopy(result)
+        return result
+
+    def reject_layout(self, reason, exchange_id):
+        """Use the existing task replan budget; this is not a new observation."""
+        self.replans_used += 1
+        self.layout_rejections.append(dict(observation_id=self._last_scene['observation_id'],
+                                           exchange_id=exchange_id, reason=str(reason)))
+        return self.replans_used <= (self.policy or {}).get('limits', {}).get('max_replans', 12)
+
     def observe(self, vision, batch=None):
         from yolo_vision.tray_utils import (validate_tray_observation, validate_objects,
-                                            classify_object, choose_slot, tray_polygon)
+                                            classify_object, enumerate_safe_slots, tray_polygon)
+        from table_agent_protocol import scene_revision
         stamp = vision.get('source_stamp_ns')
         if type(stamp) is not int or stamp <= self.last_stamp:
             raise ValueError('clear_table_observation_not_fresh')
         self.last_stamp = stamp
-        tray = validate_tray_observation(vision.get('tray'), self.config)
+        vision = deepcopy(vision)
+        self.effective_observation = vision
+        # Invalidate the previous Agent binding as soon as a new frame arrives.
+        # Even a not-found or incomplete frame must never reuse its old scene
+        # revision or make an old selection executable.
+        self._last_scene = None
+        self._last_options = []
+        self.unhandled = []
+        self._selection_applied_revision = None
+        config_hash = scene_revision(self.config)
+        self._last_scene_revision = scene_revision({
+            'config_hash': config_hash,
+            'tray': vision.get('tray'),
+            'objects': vision.get('objects', []),
+            'rejected': vision.get('rejected', []),
+            'obstacles': vision.get('obstacles', []),
+            'batch': batch,
+        })
+        tray = self._tracked_tray(vision.get('tray'))
         if tray['status'] != 'ok':
             self.empty_count = 0
             return self._decision_result('observe_again', tray.get('reason') or 'tray_not_found')
@@ -287,7 +670,15 @@ class ClearTableSession:
                 return self._decision_result('observe_again', 'tray_rotation_too_large')
             tray['yaw'] = self.tray_yaw + delta
             tray['polygon_xy'] = tray_polygon(tray['center_xy'], tray['yaw'], tray['size'])
-        objects = validate_objects(vision.get('objects', []) + vision.get('rejected', []), self.config)
+        vision['tray'] = tray
+        objects = self._inside_estimates(validate_objects(
+            vision.get('objects', []) + vision.get('rejected', []), self.config), tray)
+        resolved = {o['object_id']: o for o in objects}
+        for key in ('objects', 'rejected'):
+            vision[key] = [deepcopy(resolved[o['object_id']]) for o in vision.get(key, [])]
+        scene_obstacles = validate_objects(vision.get('obstacles', []), self.config)
+        if any(not obj['position_valid'] for obj in scene_obstacles):
+            return self._decision_result('observe_again', 'obstacle_position_uncertain')
         if (type(vision.get('detected_count')) is not int or type(vision.get('object_count')) is not int
                 or vision['detected_count'] != len(objects) or vision['object_count'] != len(vision.get('objects', []))):
             raise ValueError('clear_table_observation_count_mismatch')
@@ -307,11 +698,38 @@ class ClearTableSession:
             return self._decision_result('stop', 'tray_identity_changed')
         self.tray_identity = tray['identity']
         self.tray_yaw = tray['yaw']
-        regions = {obj['object_id']: classify_object(obj, tray, self.config) for obj in objects}
+        # Observed tray occupants need center membership, not a fresh admission
+        # check for their full uncertainty disk. The same list feeds placement
+        # confirmation and occupancy memory; their avoidance radii stay intact.
+        regions = {obj['object_id']: classify_object(obj, tray, self.config, observed_occupancy=True)
+                   for obj in objects}
+        for obj in objects:
+            if regions[obj['object_id']] != 'unknown' or not obj['position_valid']:
+                continue
+            uv = self._local(obj['center_xy'], tray)
+            if (all(abs(v) <= size/2 for v, size in zip(uv, tray['size']))
+                    and any(self._distance(uv, record['uv']) <= (
+                        self.config['placement_match_tolerance'] if record.get('estimated')
+                        else self.config['observation_match_tolerance']) for record in self.known_inside)):
+                # A remembered occupant may itself hide its part of the tray
+                # contour. This exception cannot admit a new placement disk.
+                regions[obj['object_id']] = 'inside'
         sources = [obj for obj in objects if regions[obj['object_id']] == 'outside']
         inside = [obj for obj in objects if regions[obj['object_id']] == 'inside']
         uncertain = [obj['object_id'] for obj in objects if regions[obj['object_id']] == 'unknown']
-        tolerance = self.config['position_tolerance']
+        tolerance = self.config['observation_match_tolerance']
+        unmatched_task = list(self.task_objects)
+        for source in sources:
+            matches = [obj for obj in unmatched_task if self._distance(obj['source_position'], source['center_xy']) <= tolerance]
+            if len(matches) == 1:
+                obj = matches[0]; unmatched_task.remove(obj)
+                if obj['state'] != 'not_picked':
+                    self.region_conflict = True
+                    return self._decision_result('stop', 'placed_source_reappeared')
+                obj['source_position'] = list(source['center_xy'])
+            elif not matches:
+                self.task_objects.append(dict(task_object_id=len(self.task_objects)+1,
+                    source_position=list(source['center_xy']), state='not_picked'))
         verification = None
         relevant_count = sum(region != 'out_of_source' for region in regions.values())
         self.minimum_object_count = max(self.minimum_object_count, relevant_count)
@@ -320,15 +738,27 @@ class ClearTableSession:
                 if rejected['reason'] not in GEOMETRY_REASONS | {'output_z_outside_workspace'}:
                     return self._decision_result('stop', 'localization_rejected:' + rejected['reason'])
         unmatched_inside = set(range(len(self.known_inside)))
-        for obj in inside:
+        # Retain observed non-target occupancy inside the tray as well. A
+        # momentary missed cup must not turn its last known position into space.
+        occupied_obstacles = [obj for obj in scene_obstacles
+                              if classify_object(obj, tray, self.config, observed_occupancy=True) == 'inside']
+        for obj in inside + occupied_obstacles:
             uv = self._local(obj['center_xy'], tray)
             matches = [index for index in unmatched_inside
-                       if self._distance(self.known_inside[index]['uv'], uv) <= tolerance]
+                       if self._distance(self.known_inside[index]['uv'], uv) <= (
+                           self.config['placement_match_tolerance']
+                           if self.known_inside[index].get('estimated') else tolerance)]
             if matches:
                 index = min(matches, key=lambda i: self._distance(self.known_inside[i]['uv'], uv))
                 unmatched_inside.remove(index)
                 self.known_inside[index]['uv'] = uv
-                self.known_inside[index]['radius'] = max(self.known_inside[index]['radius'], obj['radius'])
+                record = self.known_inside[index]
+                if not obj.get('position_estimated') and record.get('estimated'):
+                    record['radius'] = obj['radius']
+                    record['estimated'] = False
+                    record['evidence'] = 'observed_depth'
+                else:
+                    record['radius'] = max(record['radius'], obj['radius'])
             else:
                 self.known_inside.append(dict(uv=uv, radius=obj['radius']))
 
@@ -345,14 +775,22 @@ class ClearTableSession:
                 self.remaining.append(list(obj['center_xy']))
 
         if uncertain:
+            self.unresolved_unknown = True
             self.empty_count = 0
             return self._decision_result('observe_again', 'object_position_uncertain', unknown_ids=uncertain)
-        if relevant_count < self.minimum_object_count:
+        if self.unresolved_unknown and relevant_count + len(unmatched_inside) < self.minimum_object_count:
+            return self._decision_result('observe_again', 'observation_objects_missing')
+        self.unresolved_unknown = False
+        if not self._reconcile_estimates(sources, inside, tray):
+            return self._decision_result('stop', 'placed_source_reappeared')
+        if any(not any(self._distance(o['center_xy'], xy) <= tolerance for o in sources)
+               and not any(self._distance(p['source']['center_xy'], xy) <= tolerance for p in self.pending_records())
+               for xy in self.remaining):
             self.empty_count = 0
             return self._decision_result('observe_again', 'observation_objects_missing')
         if self.last_placement is not None:
             previous = self.last_placement
-            now_uv = [self._local(obj['center_xy'], tray) for obj in inside]
+            now_uv = [self._local(obj['center_xy'], tray) for obj in inside + occupied_obstacles]
             # Match old occupancy first, then require a newly observed occupant
             # at the chosen slot. An existing nearby bowl is not placement proof.
             unused = set(range(len(now_uv)))
@@ -360,10 +798,14 @@ class ClearTableSession:
             for old in previous['inside_uv']:
                 matches = [i for i in unused if self._distance(now_uv[i], old) <= tolerance]
                 if not matches:
+                    # Previously observed occupants remain obstacles through a
+                    # missed frame; they need not be rediscovered for each pick.
+                    if any(self._distance(record['uv'], old) <= tolerance for record in self.known_inside):
+                        continue
                     old_present = False
                     break
                 unused.remove(min(matches, key=lambda i: self._distance(now_uv[i], old)))
-            placement_matches = [i for i in unused
+            placement_matches = [i for i in unused if i < len(inside) and not inside[i].get('position_estimated')
                                 if self._distance(now_uv[i], previous['slot']['uv'])
                                 <= self.config['placement_match_tolerance']
                                 and abs(inside[i]['radius'] - previous['source']['radius']) <= tolerance]
@@ -372,30 +814,47 @@ class ClearTableSession:
                                  for obj in sources)
             verification = dict(source_absent=not source_present, new_at_slot=new_at_slot,
                                 previous_occupancy_preserved=old_present)
-            if source_present or not new_at_slot or not old_present:
+            unexpected_source = any(not any(self._distance(o['center_xy'], xy) <= tolerance
+                for xy in previous.get('other_sources', [])) for o in sources)
+            if not source_present and not new_at_slot and old_present and not unexpected_source:
+                # A completed release/return provides a provisional occupied
+                # region. Missing tray depth must not stall unrelated targets.
+                # The reserve remains enlarged until a real observation arrives;
+                # it never increments the visually verified placement count.
+                self.estimated_placements.append(deepcopy(previous))
+                self._remove_source(previous['source'])
+                self.last_placement = None
+                self.placement_confirmation_count = 0
+                self.placement_confirmation_uv = None
+                verification['position_evidence'] = 'returned_release_estimate'
+            elif source_present or not new_at_slot or not old_present:
                 self.empty_count = 0
                 return self._decision_result('observe_again', 'placement_unverified', verification=verification)
-            actual_uv = now_uv[placement_matches[0]]
-            if (self.placement_confirmation_uv is not None
-                    and self._distance(actual_uv, self.placement_confirmation_uv) <= tolerance):
-                self.placement_confirmation_count += 1
-            else:
-                self.placement_confirmation_count = 1
-            self.placement_confirmation_uv = actual_uv
-            verification.update(consecutive_confirmations=self.placement_confirmation_count,
-                                observed_uv=actual_uv,
-                                placement_error=self._distance(actual_uv, previous['slot']['uv']))
-            if self.placement_confirmation_count < self.config['placement_confirmations']:
-                return self._decision_result('observe_again', 'confirming_placement', verification=verification)
-            matches = [i for i, center in enumerate(self.remaining)
-                       if self._distance(center, previous['source']['center_xy']) <= tolerance]
-            if matches:
-                del self.remaining[min(matches, key=lambda i: self._distance(self.remaining[i], previous['source']['center_xy']))]
-            self.verified_placed_count += 1
-            self.last_placement = None
-            self.placement_confirmation_count = 0
-            self.placement_confirmation_uv = None
+            if self.last_placement is not None:
+                actual_uv = now_uv[placement_matches[0]]
+                if (self.placement_confirmation_uv is not None
+                        and self._distance(actual_uv, self.placement_confirmation_uv) <= tolerance):
+                    self.placement_confirmation_count += 1
+                else:
+                    self.placement_confirmation_count = 1
+                self.placement_confirmation_uv = actual_uv
+                verification.update(consecutive_confirmations=self.placement_confirmation_count,
+                                    observed_uv=actual_uv,
+                                    placement_error=self._distance(actual_uv, previous['slot']['uv']))
+                if self.placement_confirmation_count < self.config['placement_confirmations']:
+                    return self._decision_result('observe_again', 'confirming_placement', verification=verification)
+                matches = [i for i, center in enumerate(self.remaining)
+                           if self._distance(center, previous['source']['center_xy']) <= tolerance]
+                if matches:
+                    del self.remaining[min(matches, key=lambda i: self._distance(self.remaining[i], previous['source']['center_xy']))]
+                self._confirm(previous, 'object_match')
+                self.last_placement = None
+                self.placement_confirmation_count = 0
+                self.placement_confirmation_uv = None
 
+        self.unhandled.extend(dict(object_id=o['object_id'], reason='unsupported_manipulation_class',
+                                   detection_class=o.get('detection_class', o.get('class_name')))
+                              for o in scene_obstacles)
         if not sources:
             if self.remaining:
                 self.empty_count = 0
@@ -403,60 +862,171 @@ class ClearTableSession:
             self.empty_count += 1
             if self.empty_count < self.config['empty_confirmations']:
                 return self._decision_result('observe_again', 'confirming_source_empty', verification=verification)
-            return self._decision_result('complete', 'completed' if self.verified_placed_count else 'no_targets',
+            if not self.can_complete():
+                return self._decision_result('observe_again', 'placement_unverified', verification=verification)
+            return self._decision_result('complete', 'completed' if self.motion_completed_count else 'no_targets',
                                          verification=verification)
         self.empty_count = 0
         source_ids = {obj['object_id'] for obj in sources}
         available = [group for group in batch['objects'] if group['object_id'] in source_ids] if batch else []
+        for obj in sources:
+            if not any(g['object_id'] == obj['object_id'] for g in available):
+                rejected = next((r for r in (batch or {}).get('rejected', [])
+                                 if r['object_id'] == obj['object_id']), obj)
+                self.unhandled.append(dict(object_id=obj['object_id'],
+                    reason=rejected.get('reason', rejected.get('position_reason', 'no_grasp_candidates'))))
         if not available:
             return self._decision_result('observe_again', 'source_candidates_exhausted', verification=verification)
         # Keep the existing source ordering, then size its destination using
         # the observed footprint. Grid mode adds future placement uncertainty.
-        group = available[0]
-        if self.config.get('known_bowl_radii') or self.config.get('object_geometry') == 'visual_rim':
+        ordered = list(available)
+        largest_first = (self.policy is None or
+                         self.policy.get('priority', {}).get('order') == 'largest_first')
+        if largest_first and (self.config.get('known_bowl_radii') or self.config.get('object_geometry') == 'visual_rim'):
             # On a tight measured tray, a small bowl must not take the only
             # destination that can hold a larger one. Place the largest first;
             # preserve original distance order for ties and all contact poses.
             radii = {obj['object_id']: obj['radius'] for obj in sources}
-            group = max(available, key=lambda item: radii[item['object_id']])
-        source = next(obj for obj in sources if obj['object_id'] == group['object_id'])
+            ordered.sort(key=lambda item: radii[item['object_id']], reverse=True)
         # Keep initially occupied locations too, even if an unrelated newly
         # detected object happens to mask a temporary count drop elsewhere.
         obstacles = deepcopy(objects)
         next_id = max((obj['object_id'] for obj in objects), default=-1) + 1
+        for obj in scene_obstacles:
+            obstacles.append(dict(obj, object_id=next_id))
+            next_id += 1
         c, s = math.cos(tray['yaw']), math.sin(tray['yaw'])
         for index, record in enumerate(self.known_inside):
             u, v = record['uv']
             obstacles.append(dict(object_id=next_id + index, position_valid=True, frame_id=self.config['frame_id'],
                                   center_xy=[tray['center_xy'][0] + c*u - s*v,
                                              tray['center_xy'][1] + s*u + c*v], radius=record['radius']))
-        slot = choose_slot(tray, obstacles, self.used_positions, self.config,
-                           incoming_radius=source['radius'],
-                           remaining_radii=[o['radius'] for o in sources if o['object_id'] != source['object_id']])
-        if slot is None:
-            return self._decision_result('stop', 'tray_full', verification=verification)
+        # Enumerate safe slots and skip only combinations that have already
+        # failed before motion. A rejected contact never reserves a slot. If
+        # one object has no remaining option, try the next source object.
+        selected_group, selected_source, slot, usable = None, None, None, None
+        options = []
+        saw_slot = False
+        max_replans = (self.policy or {}).get('limits', {}).get('max_replans')
+        if max_replans is not None and self.replans_used > max_replans:
+            return self._decision_result('stop', 'replan_budget_exhausted', verification=verification)
+        for group_index, group in enumerate(ordered):
+            source = next(obj for obj in sources if obj['object_id'] == group['object_id'])
+            source = deepcopy(source)
+            source['source_stamp_ns'] = stamp
+            slots = enumerate_safe_slots(
+                tray, obstacles, self.used_positions, self.config,
+                incoming_radius=source['radius'],
+                remaining_radii=[o['radius'] for o in sources if o['object_id'] != source['object_id']])
+            if not slots and group_index == 0 and not self.agent_mode:
+                # A physically oversized first target is a capacity failure;
+                # do not silently reorder it behind a smaller bowl. Reordering
+                # is reserved for a concrete pre-motion option failure.
+                return self._decision_result('stop', 'tray_full', verification=verification)
+            if self.agent_mode:
+                from yolo_vision.placement_grid import distributed_slots
+                from table_round_protocol import MAX_SLOTS_PER_OBJECT
+                slots = distributed_slots([s for s in (slots or []) if any(
+                    not c.get('disabled', False) and not self.option_blocked(source, c, s)
+                    for c in group['candidates'])], MAX_SLOTS_PER_OBJECT)
+                if not slots:
+                    self.unhandled.append(dict(object_id=source['object_id'], reason='no_available_placement_candidate'))
+            saw_slot = saw_slot or bool(slots)
+            for option_slot in slots:
+                for option_candidate in group['candidates']:
+                    if not option_candidate.get('disabled', False) and not self.option_blocked(source, option_candidate, option_slot):
+                        options.append(dict(object_id=group['object_id'],
+                                            candidate_id=option_candidate['candidate_id'],
+                                            slot_id=option_slot['id'], slot=deepcopy(option_slot)))
+            for candidate_slot in (slots if selected_group is None else []):
+                candidates = [candidate for candidate in group['candidates']
+                              if not candidate.get('disabled', False) and not self.option_blocked(source, candidate, candidate_slot)]
+                if candidates:
+                    selected_group, selected_source, slot, usable = group, source, candidate_slot, candidates
+                    break
+            if selected_group is not None and not self.agent_mode:
+                break
+        if selected_group is None:
+            if max_replans is not None and self.replans_used > max_replans:
+                return self._decision_result('stop', 'replan_budget_exhausted', verification=verification)
+            return self._decision_result('stop' if not saw_slot else 'observe_again',
+                                         ('no_available_placement_candidates' if self.agent_mode else 'tray_full')
+                                         if not saw_slot else 'all_options_exhausted',
+                                         verification=verification)
         # Locator/runner already supplies distance ordering; don't reorder contacts.
         selected = deepcopy(batch)
-        selected['objects'], selected['rejected'] = [deepcopy(group)], []
-        return self._decision_result('ready', selected=selected, slot=slot, source=source,
+        selected['objects'] = [deepcopy(selected_group)]
+        usable_ids = {candidate['candidate_id'] for candidate in usable}
+        selected['objects'][0]['candidates'] = [
+            dict(candidate, disabled=(candidate['candidate_id'] not in usable_ids))
+            if candidate['candidate_id'] not in usable_ids else candidate
+            for candidate in selected['objects'][0]['candidates']]
+        selected['rejected'] = []
+        self._last_scene_revision = scene_revision({
+            'config_hash': config_hash, 'tray': tray, 'objects': objects,
+            'obstacles': scene_obstacles, 'batch': batch})
+        self._last_scene = dict(
+            task_id=vision.get('task_id', ''), plan_id=(self.policy or {}).get('plan_id', ''),
+            observation_id=vision.get('observation_id', ''), scene_revision=self._last_scene_revision,
+            config_hash=config_hash,
+            batch=deepcopy(batch), sources={obj['object_id']: deepcopy(obj) for obj in sources},
+            inside_uv=[list(record['uv']) for record in self.known_inside],
+            obstacles=deepcopy(obstacles),
+            tray=deepcopy(tray))
+        self._last_options = options
+        self._selection_applied_revision = None
+        return self._decision_result('ready', selected=selected, slot=slot, source=selected_source,
                                      inside_uv=[list(record['uv']) for record in self.known_inside],
-                                     tray=tray, verification=verification)
+                                     tray=tray, verification=verification,
+                                     scene_revision=self._last_scene_revision)
 
-    def record_motion(self, decision):
+    def record_motion(self, decision, region_reference=None):
         """Record a successfully returned single-object action; never call for preview."""
         if decision.get('kind') != 'ready' or self._decision != decision or self.last_placement is not None:
             raise ValueError('invalid_clear_table_motion_commit')
         self.used_positions.add(decision['slot']['id'])
         self.last_placement = deepcopy({key: decision[key] for key in ('source', 'slot', 'inside_uv')})
+        self.last_placement['other_sources'] = [list(xy) for xy in self.remaining
+            if self._distance(xy, decision['source']['center_xy']) > self.config['observation_match_tolerance']]
+        self.known_inside.append(dict(uv=list(decision['slot']['uv']),
+            radius=decision['source']['radius'] + self.config['placement_match_tolerance'],
+            estimated=True, evidence='completed_release_and_return'))
         self.motion_completed_count += 1
+        release_id = self.motion_completed_count
+        self.last_placement['release_id'] = release_id
+        for obj in self.task_objects:
+            if obj['state'] == 'not_picked' and self._distance(obj['source_position'], decision['source']['center_xy']) <= self.config['observation_match_tolerance']:
+                obj.update(state='pending_verification', release_id=release_id)
+                break
+        self.release_records.append(dict(release_id=release_id, state='pending_verification',
+            source=deepcopy(decision['source']), slot=deepcopy(decision['slot'])))
+        # An intervening placement must not be credited to an older reference.
+        for key, old in list(self.region_references.items()):
+            if self._distance(old['regions'][1]['center'], decision['slot']['xy']) < (
+                    old['regions'][1]['radius'] + decision['source']['radius'] + .05):
+                del self.region_references[key]
+        if region_reference is not None:
+            self.release_records[-1]['reference_observation_id'] = region_reference['metadata'].get('observation_id')
+            self.release_records[-1]['reference_stamp_ns'] = region_reference['metadata']['source_stamp_ns']
+            self.region_references[release_id] = region_reference
         self._decision = None
 
     def summary(self):
-        return dict(motion_completed_count=self.motion_completed_count,
+        return dict(task_objects=deepcopy(self.task_objects), release_records=deepcopy(self.release_records),
+                    pending_verification_count=len(self.pending_records()),
+                    verification_retries=self.verification_retries,
+                    motion_completed_count=self.motion_completed_count,
                     verified_placed_count=self.verified_placed_count,
+                    estimated_placed_count=len(self.estimated_placements),
+                    estimated_placements=deepcopy(self.estimated_placements),
                     used_positions=sorted(self.used_positions), last_placement=deepcopy(self.last_placement),
                     remaining_sources=deepcopy(self.remaining), empty_confirmations=self.empty_count,
-                    minimum_object_count=self.minimum_object_count)
+                    minimum_object_count=self.minimum_object_count,
+                    failed_options=deepcopy(self.failed_options),
+                    replans_used=self.replans_used,
+                    known_inside=deepcopy(self.known_inside), unhandled=deepcopy(self.unhandled),
+                    last_layout=deepcopy(self.last_layout), layout_rejections=deepcopy(self.layout_rejections),
+                    policy=deepcopy(self.policy))
 
 
 def visual_tray_grasp_config(decision, blue, tray_config):
@@ -465,7 +1035,9 @@ def visual_tray_grasp_config(decision, blue, tray_config):
             or blue.place_reference_frame != 'base' or blue.place_reference_child_frame != 'tool0'):
         raise ValueError('coordinate_mode_frame_mismatch')
     source, selected = decision['source'], decision['selected']
-    if (source.get('position_reason') != 'visual_rim_circle' or not source.get('position_valid')
+    if (source.get('position_reason') not in (
+            'visual_rim_circle', 'concentric_body_sections_and_observed_upper_extent')
+            or source.get('position_estimated') or not source.get('position_valid')
             or source.get('frame_id') != 'base' or len(selected['objects']) != 1
             or selected['objects'][0]['object_id'] != source['object_id']):
         raise ValueError('visual_tray_requires_observed_geometry')
@@ -484,9 +1056,10 @@ def visual_tray_grasp_config(decision, blue, tray_config):
 def tray_release_config(slot, tray_config, blue, *, source=None, candidate=None):
     """Change destination XY (and optional existing Z override), not orientation.
 
-    Measured-bowl mode preserves the held rim-to-centre vector for the selected
-    ORIGINAL grasp candidate. The caller must send only that candidate: changing
-    the contact after this calculation would invalidate the release correction.
+    Measured-bowl mode keeps the source geometry in ``tray_placement`` so the
+    executor can preserve the held rim-to-centre vector for each candidate.
+    The legacy ``candidate=`` argument remains supported for callers that need
+    the old precomputed release pose.
     """
     z = tray_config['release_z']
     if z is None:
@@ -495,11 +1068,24 @@ def tray_release_config(slot, tray_config, blue, *, source=None, candidate=None)
     if tray_config.get('compensate_bowl_xy'):
         import numpy as np
         from rim_locator.rim_detection import transform_points
-        if (not source or not candidate or source.get('frame_id') != 'base'
+        if (not source or source.get('frame_id') != 'base'
                 or source.get('position_reason') != 'measured_rim_circle'
                 or not source.get('position_valid')
                 or source.get('measured_radius') not in tray_config['known_bowl_radii']):
             raise ValueError('bowl_xy_compensation_requires_measured_source_and_contact')
+        # Keep the placement geometry attached to the observation instead of
+        # baking the first contact into the release pose.  The executor can
+        # then recompute the held centre for every contact it validates.
+        if candidate is None:
+            stamp = source.get('source_stamp_ns')
+            if type(stamp) is not int or stamp <= 0:
+                raise ValueError('bowl_xy_compensation_requires_source_stamp')
+            target = [a + b for a, b in zip(slot['xy'], tray_config['release_xy_offset'])]
+            return replace(blue, tray_placement=dict(
+                object_id=source['object_id'], source_stamp_ns=stamp,
+                center=dict(x=-source['center_xy'][0], y=-source['center_xy'][1], z=source['center_z']),
+                target_xy=dict(x=-target[0], y=-target[1]),
+                rim_radius=source['measured_radius'], contact_tolerance=.015))
         center = np.array([-source['center_xy'][0], -source['center_xy'][1], source['center_z']])
         contact = np.array(candidate['position']) + [blue.grasp_offset[k] for k in 'xyz']
         if not np.isfinite(center).all() or not np.isfinite(contact).all():

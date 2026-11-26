@@ -1,0 +1,172 @@
+[INFO] [launch]: All log files can be found below /home/rob/.ros/log/2026-10-28-18-00-44-110640-robnuc-570761
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [dashboard_client-2]: process started with pid [570825]
+[INFO] [controller_stopper_node-4]: process started with pid [570829]
+[INFO] [ur_ros2_control_node-1]: process started with pid [570823]
+[INFO] [robot_state_helper-3]: process started with pid [570827]
+[INFO] [urscript_interface-5]: process started with pid [570831]
+[INFO] [robot_state_publisher-6]: process started with pid [570833]
+[INFO] [trajectory_until_node-7]: process started with pid [570835]
+[INFO] [spawner-8]: process started with pid [570837]
+[INFO] [spawner-9]: process started with pid [570839]
+[controller_stopper_node-4] [0m[INFO] [1793181644.519828031] [Controller stopper]: Waiting for switch controller service to come up on controller_manager/switch_controller[0m
+[dashboard_client-2] [0m[INFO] [1793181644.526229598] [UR_Client_Library:]: DashboardClient created for host 192.168.10.102[0m
+[dashboard_client-2] [0m[INFO] [1793181644.526442611] [UR_Client_Library:]: Starting primary client pipeline[0m
+[robot_state_helper-3] [INFO] [1793181644.542764210] [UR_Client_Library:]: Starting primary client pipeline
+[robot_state_publisher-6] [WARN] [1793181644.550596640] [kdl_parser]: The root link mobile_base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-6] [INFO] [1793181644.550721733] [robot_state_publisher]: got segment arm_mount_link
+[robot_state_publisher-6] [INFO] [1793181644.550765957] [robot_state_publisher]: got segment base
+[robot_state_publisher-6] [INFO] [1793181644.550774952] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-6] [INFO] [1793181644.550782047] [robot_state_publisher]: got segment base_link_inertia
+[robot_state_publisher-6] [INFO] [1793181644.550788685] [robot_state_publisher]: got segment camera_link
+[robot_state_publisher-6] [INFO] [1793181644.550795052] [robot_state_publisher]: got segment flange
+[robot_state_publisher-6] [INFO] [1793181644.550801736] [robot_state_publisher]: got segment forearm_link
+[robot_state_publisher-6] [INFO] [1793181644.550808787] [robot_state_publisher]: got segment ft_frame
+[robot_state_publisher-6] [INFO] [1793181644.550816057] [robot_state_publisher]: got segment grasp_center
+[robot_state_publisher-6] [INFO] [1793181644.550823018] [robot_state_publisher]: got segment gripper_base_link
+[robot_state_publisher-6] [INFO] [1793181644.550829952] [robot_state_publisher]: got segment mobile_base_link
+[robot_state_publisher-6] [INFO] [1793181644.550837011] [robot_state_publisher]: got segment shoulder_link
+[robot_state_publisher-6] [INFO] [1793181644.550844077] [robot_state_publisher]: got segment tool0
+[robot_state_publisher-6] [INFO] [1793181644.550850945] [robot_state_publisher]: got segment upper_arm_link
+[robot_state_publisher-6] [INFO] [1793181644.550857942] [robot_state_publisher]: got segment wrist_1_link
+[robot_state_publisher-6] [INFO] [1793181644.550864711] [robot_state_publisher]: got segment wrist_2_link
+[robot_state_publisher-6] [INFO] [1793181644.550871601] [robot_state_publisher]: got segment wrist_3_link
+[ur_ros2_control_node-1] [WARN] [1793181644.553463724] [controller_manager]: [Deprecated] Passing the robot description parameter directly to the control_manager node is deprecated. Use '~/robot_description' topic from 'robot_state_publisher' instead.
+[ur_ros2_control_node-1] text not specified in the tf_prefix tag
+[ur_ros2_control_node-1] [INFO] [1793181644.553801872] [resource_manager]: Loading hardware 'ur5e' 
+[ur_ros2_control_node-1] [INFO] [1793181644.561447295] [resource_manager]: Initialize hardware 'ur5e' 
+[ur_ros2_control_node-1] [INFO] [1793181644.561561929] [resource_manager]: Successful initialization of hardware 'ur5e'
+[ur_ros2_control_node-1] [INFO] [1793181644.561870239] [resource_manager]: 'configure' hardware 'ur5e' 
+[ur_ros2_control_node-1] [INFO] [1793181644.561885192] [URPositionHardwareInterface]: Starting ...please wait...
+[ur_ros2_control_node-1] [INFO] [1793181644.561900723] [URPositionHardwareInterface]: Initializing driver...
+[ur_ros2_control_node-1] [WARN] [1793181644.562497700] [UR_Client_Library:]: Your system/user seems not to be setup for FIFO scheduling. We recommend using a lowlatency kernel with FIFO scheduling. See https://docs.universal-robots.com/Universal_Robots_ROS_Documentation/doc/ur_client_library/doc/real_time.html for details.
+[ur_ros2_control_node-1] [INFO] [1793181644.569714251] [UR_Client_Library:]: Negotiated RTDE protocol version to 2.
+[ur_ros2_control_node-1] [INFO] [1793181644.570039083] [UR_Client_Library:]: Setting up RTDE communication with frequency 500.000000
+[dashboard_client-2] [0m[INFO] [1793181644.577672405] [UR_Client_Library:]: Connected: Universal Robots Dashboard Server
+[dashboard_client-2] [0m
+[dashboard_client-2] [0m[INFO] [1793181644.642369104] [UR_Client_Library:]: Logging an ErrorCodeMessage from the UR Controller Box: C210A0[0m
+[spawner-9] [INFO] [1793181644.859642198] [spawner_scaled_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
+[spawner-8] [INFO] [1793181644.860719013] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[ur_ros2_control_node-1] [INFO] [1793181645.640565057] [UR_Client_Library:]: Starting primary client pipeline
+[ur_ros2_control_node-1] [INFO] [1793181646.004465488] [URPositionHardwareInterface]: Calibration checksum: 'calib_12788084448423163542'.
+[ur_ros2_control_node-1] [INFO] [1793181646.004506554] [URPositionHardwareInterface]: Calibration checked successfully.
+[ur_ros2_control_node-1] [INFO] [1793181646.004536648] [URPositionHardwareInterface]: System successfully started!
+[ur_ros2_control_node-1] [INFO] [1793181646.004552428] [resource_manager]: Successful 'configure' of hardware 'ur5e'
+[ur_ros2_control_node-1] [INFO] [1793181646.004583777] [resource_manager]: 'activate' hardware 'ur5e' 
+[ur_ros2_control_node-1] [INFO] [1793181646.004587580] [URPositionHardwareInterface]: Activating HW interface
+[ur_ros2_control_node-1] [INFO] [1793181646.004590705] [resource_manager]: Successful 'activate' of hardware 'ur5e'
+[controller_stopper_node-4] [0m[INFO] [1793181646.007331596] [Controller stopper]: Service available[0m
+[controller_stopper_node-4] [0m[INFO] [1793181646.007388731] [Controller stopper]: Waiting for list controllers service to come up on controller_manager/list_controllers[0m
+[controller_stopper_node-4] [0m[INFO] [1793181646.007737898] [Controller stopper]: Service available[0m
+[ur_ros2_control_node-1] [WARN] [1793181646.008089507] [controller_manager]: Could not enable FIFO RT scheduling policy
+[ur_ros2_control_node-1] [WARN] [1793181646.008217696] [UR_Client_Library:]: Your system/user seems not to be setup for FIFO scheduling. We recommend using a lowlatency kernel with FIFO scheduling. See https://docs.universal-robots.com/Universal_Robots_ROS_Documentation/doc/ur_client_library/doc/real_time.html for details.
+[ur_ros2_control_node-1] [INFO] [1793181646.112755226] [controller_manager]: Loading controller 'scaled_joint_trajectory_controller'
+[ur_ros2_control_node-1] [INFO] [1793181646.127688348] [scaled_joint_trajectory_controller]: Using scaling state from the hardware from interface speed_scaling/speed_scaling_factor.
+[ur_ros2_control_node-1] [WARN] [1793181646.129963701] [scaled_joint_trajectory_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
+[ur_ros2_control_node-1] [INFO] [1793181646.130466386] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[spawner-9] [INFO] [1793181646.131209776] [spawner_scaled_joint_trajectory_controller]: [94mLoaded [1mscaled_joint_trajectory_controller[0m
+[ur_ros2_control_node-1] [INFO] [1793181646.138662437] [controller_manager]: Configuring controller 'scaled_joint_trajectory_controller'
+[ur_ros2_control_node-1] [INFO] [1793181646.138869091] [scaled_joint_trajectory_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[ur_ros2_control_node-1] [INFO] [1793181646.138894188] [scaled_joint_trajectory_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[ur_ros2_control_node-1] [INFO] [1793181646.138924545] [scaled_joint_trajectory_controller]: Using 'splines' interpolation method.
+[spawner-8] [INFO] [1793181646.139450550] [spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_state_broadcaster[0m
+[ur_ros2_control_node-1] [INFO] [1793181646.140073586] [scaled_joint_trajectory_controller]: Controller state will be published at 100.00 Hz.
+[ur_ros2_control_node-1] [INFO] [1793181646.142480883] [scaled_joint_trajectory_controller]: Action status changes will be monitored at 20.00 Hz.
+[ur_ros2_control_node-1] [INFO] [1793181646.146551162] [controller_manager]: Configuring controller 'joint_state_broadcaster'
+[ur_ros2_control_node-1] [INFO] [1793181646.146608315] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[ur_ros2_control_node-1] [INFO] [1793181646.149299907] [controller_manager]: Loading controller 'joint_trajectory_controller'
+[ur_ros2_control_node-1] [WARN] [1793181646.155555644] [joint_trajectory_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
+[spawner-9] [INFO] [1793181646.157486682] [spawner_scaled_joint_trajectory_controller]: [94mLoaded [1mjoint_trajectory_controller[0m
+[ur_ros2_control_node-1] [INFO] [1793181646.160652985] [controller_manager]: Configuring controller 'joint_trajectory_controller'
+[ur_ros2_control_node-1] [INFO] [1793181646.160783702] [joint_trajectory_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[ur_ros2_control_node-1] [INFO] [1793181646.160799026] [joint_trajectory_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[ur_ros2_control_node-1] [INFO] [1793181646.160811217] [joint_trajectory_controller]: Using 'splines' interpolation method.
+[ur_ros2_control_node-1] [INFO] [1793181646.161012355] [joint_trajectory_controller]: Controller state will be published at 100.00 Hz.
+[spawner-8] [INFO] [1793181646.161212141] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mjoint_state_broadcaster[0m
+[ur_ros2_control_node-1] [INFO] [1793181646.162363551] [joint_trajectory_controller]: Action status changes will be monitored at 20.00 Hz.
+[ur_ros2_control_node-1] [INFO] [1793181646.167946356] [controller_manager]: Loading controller 'io_and_status_controller'
+[ur_ros2_control_node-1] [INFO] [1793181646.172551659] [controller_manager]: Loading controller 'forward_velocity_controller'
+[spawner-8] [INFO] [1793181646.173172679] [spawner_joint_state_broadcaster]: [94mLoaded [1mio_and_status_controller[0m
+[ur_ros2_control_node-1] [INFO] [1793181646.178481450] [controller_manager]: Configuring controller 'io_and_status_controller'
+[spawner-9] [INFO] [1793181646.179092174] [spawner_scaled_joint_trajectory_controller]: [94mLoaded [1mforward_velocity_controller[0m
+[ur_ros2_control_node-1] [INFO] [1793181646.180457307] [controller_manager]: Configuring controller 'forward_velocity_controller'
+[ur_ros2_control_node-1] [INFO] [1793181646.180749053] [forward_velocity_controller]: configure successful
+[spawner-8] [INFO] [1793181646.189600143] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mio_and_status_controller[0m
+[robot_state_helper-3] [INFO] [1793181646.190614971] [robot_state_helper]: The robot is currently in mode RUNNING.
+[robot_state_helper-3] [INFO] [1793181646.190701025] [robot_state_helper]: The robot is currently in safety mode NORMAL.
+[ur_ros2_control_node-1] [INFO] [1793181646.191893333] [controller_manager]: Loading controller 'forward_position_controller'
+[ur_ros2_control_node-1] [INFO] [1793181646.198646840] [controller_manager]: Loading controller 'speed_scaling_state_broadcaster'
+[spawner-9] [INFO] [1793181646.199190856] [spawner_scaled_joint_trajectory_controller]: [94mLoaded [1mforward_position_controller[0m
+[ur_ros2_control_node-1] [INFO] [1793181646.204511047] [speed_scaling_state_broadcaster]: Loading UR SpeedScalingStateBroadcaster with tf_prefix: 
+[ur_ros2_control_node-1] [INFO] [1793181646.206503340] [controller_manager]: Configuring controller 'forward_position_controller'
+[ur_ros2_control_node-1] [INFO] [1793181646.206879593] [forward_position_controller]: configure successful
+[spawner-8] [INFO] [1793181646.207043892] [spawner_joint_state_broadcaster]: [94mLoaded [1mspeed_scaling_state_broadcaster[0m
+[ur_ros2_control_node-1] [INFO] [1793181646.208508043] [controller_manager]: Configuring controller 'speed_scaling_state_broadcaster'
+[ur_ros2_control_node-1] [INFO] [1793181646.208546377] [speed_scaling_state_broadcaster]: Publisher rate set to : 100.0 Hz
+[ur_ros2_control_node-1] [INFO] [1793181646.214606340] [controller_manager]: Loading controller 'force_mode_controller'
+[spawner-8] [INFO] [1793181646.215105760] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mspeed_scaling_state_broadcaster[0m
+[spawner-9] [INFO] [1793181646.221045175] [spawner_scaled_joint_trajectory_controller]: [94mLoaded [1mforce_mode_controller[0m
+[ur_ros2_control_node-1] [INFO] [1793181646.221244059] [controller_manager]: Configuring controller 'force_mode_controller'
+[ur_ros2_control_node-1] [INFO] [1793181646.224741280] [controller_manager]: Loading controller 'force_torque_sensor_broadcaster'
+[spawner-8] [INFO] [1793181646.233113641] [spawner_joint_state_broadcaster]: [94mLoaded [1mforce_torque_sensor_broadcaster[0m
+[ur_ros2_control_node-1] [INFO] [1793181646.234359800] [controller_manager]: Configuring controller 'force_torque_sensor_broadcaster'
+[ur_ros2_control_node-1] [INFO] [1793181646.236467518] [controller_manager]: Loading controller 'passthrough_trajectory_controller'
+[spawner-9] [INFO] [1793181646.241166888] [spawner_scaled_joint_trajectory_controller]: [94mLoaded [1mpassthrough_trajectory_controller[0m
+[ur_ros2_control_node-1] [INFO] [1793181646.244610429] [controller_manager]: Configuring controller 'passthrough_trajectory_controller'
+[spawner-8] [INFO] [1793181646.245157130] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mforce_torque_sensor_broadcaster[0m
+[ur_ros2_control_node-1] [INFO] [1793181646.249465375] [controller_manager]: Loading controller 'tcp_pose_broadcaster'
+[ur_ros2_control_node-1] [INFO] [1793181646.256715310] [controller_manager]: Loading controller 'freedrive_mode_controller'
+[spawner-8] [INFO] [1793181646.258437804] [spawner_joint_state_broadcaster]: [94mLoaded [1mtcp_pose_broadcaster[0m
+[ur_ros2_control_node-1] [INFO] [1793181646.271996433] [controller_manager]: Configuring controller 'tcp_pose_broadcaster'
+[spawner-9] [INFO] [1793181646.272383227] [spawner_scaled_joint_trajectory_controller]: [94mLoaded [1mfreedrive_mode_controller[0m
+[ur_ros2_control_node-1] [INFO] [1793181646.274532508] [controller_manager]: Configuring controller 'freedrive_mode_controller'
+[spawner-8] [INFO] [1793181646.280872583] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mtcp_pose_broadcaster[0m
+[ur_ros2_control_node-1] [INFO] [1793181646.282246851] [controller_manager]: Loading controller 'tool_contact_controller'
+[spawner-9] [INFO] [1793181646.295204931] [spawner_scaled_joint_trajectory_controller]: [94mLoaded [1mtool_contact_controller[0m
+[ur_ros2_control_node-1] [INFO] [1793181646.295216903] [controller_manager]: Loading controller 'ur_configuration_controller'
+[ur_ros2_control_node-1] [INFO] [1793181646.302735976] [controller_manager]: Configuring controller 'tool_contact_controller'
+[spawner-8] [INFO] [1793181646.303333276] [spawner_joint_state_broadcaster]: [94mLoaded [1mur_configuration_controller[0m
+[ur_ros2_control_node-1] [INFO] [1793181646.310620496] [controller_manager]: Configuring controller 'ur_configuration_controller'
+[spawner-8] [INFO] [1793181646.316829557] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mur_configuration_controller[0m
+[INFO] [spawner-9]: process has finished cleanly [pid 570839]
+[INFO] [spawner-8]: process has finished cleanly [pid 570837]
+[ur_ros2_control_node-1] [INFO] [1793181743.094779101] [UR_Client_Library:]: Robot requested program
+[ur_ros2_control_node-1] [INFO] [1793181743.094868852] [UR_Client_Library:]: Sent program to robot
+[ur_ros2_control_node-1] [INFO] [1793181743.479537323] [UR_Client_Library:]: Robot connected to reverse interface. Ready to receive control commands.
+[ur_ros2_control_node-1] [INFO] [1793181909.787567987] [scaled_joint_trajectory_controller]: Received new action goal
+[ur_ros2_control_node-1] [INFO] [1793181909.787634196] [scaled_joint_trajectory_controller]: Accepted new action goal
+[ur_ros2_control_node-1] [INFO] [1793181928.908239027] [scaled_joint_trajectory_controller]: Goal reached, success!
+[ur_ros2_control_node-1] [INFO] [1793181935.328838177] [scaled_joint_trajectory_controller]: Received new action goal
+[ur_ros2_control_node-1] [INFO] [1793181935.328879750] [scaled_joint_trajectory_controller]: Accepted new action goal
+[ur_ros2_control_node-1] [INFO] [1793181939.102219799] [scaled_joint_trajectory_controller]: Goal reached, success!
+[ur_ros2_control_node-1] [INFO] [1793181945.150461793] [scaled_joint_trajectory_controller]: Received new action goal
+[ur_ros2_control_node-1] [INFO] [1793181945.150515730] [scaled_joint_trajectory_controller]: Accepted new action goal
+[ur_ros2_control_node-1] [INFO] [1793181949.034247995] [scaled_joint_trajectory_controller]: Goal reached, success!
+[ur_ros2_control_node-1] [INFO] [1793181950.043062491] [scaled_joint_trajectory_controller]: Received new action goal
+[ur_ros2_control_node-1] [INFO] [1793181950.043108959] [scaled_joint_trajectory_controller]: Accepted new action goal
+[ur_ros2_control_node-1] [INFO] [1793181956.750241881] [scaled_joint_trajectory_controller]: Goal reached, success!
+[ur_ros2_control_node-1] [INFO] [1793181957.258975370] [scaled_joint_trajectory_controller]: Received new action goal
+[ur_ros2_control_node-1] [INFO] [1793181957.259584073] [scaled_joint_trajectory_controller]: Accepted new action goal
+[ur_ros2_control_node-1] [INFO] [1793181962.128217292] [scaled_joint_trajectory_controller]: Goal reached, success!
+[ur_ros2_control_node-1] [INFO] [1793181969.212817461] [scaled_joint_trajectory_controller]: Received new action goal
+[ur_ros2_control_node-1] [INFO] [1793181969.212857961] [scaled_joint_trajectory_controller]: Accepted new action goal
+[ur_ros2_control_node-1] [INFO] [1793181974.076230348] [scaled_joint_trajectory_controller]: Goal reached, success!
+[ur_ros2_control_node-1] [INFO] [1793181975.399451182] [scaled_joint_trajectory_controller]: Received new action goal
+[ur_ros2_control_node-1] [INFO] [1793181975.399503611] [scaled_joint_trajectory_controller]: Accepted new action goal
+[ur_ros2_control_node-1] [INFO] [1793181987.016251540] [scaled_joint_trajectory_controller]: Goal reached, success!
+[ur_ros2_control_node-1] [ERROR] [1793182227.189078159] [UR_Client_Library:]: Sending data through socket failed.
+[ERROR] [ur_ros2_control_node-1]: process has died [pid 570823, exit code -13, cmd '/home/rob/ur_ros2_ws/install/ur_robot_driver/lib/ur_robot_driver/ur_ros2_control_node --ros-args --params-file /tmp/launch_params_jfkyvmhv --params-file /home/rob/ur_ros2_ws/install/ur_robot_driver/share/ur_robot_driver/config/ur5e_update_rate.yaml --params-file /tmp/launch_params_of0admj_'].
+[controller_stopper_node-4] [0m[INFO] [1793182321.549953402] [rclcpp]: signal_handler(signum=2)[0m
+[dashboard_client-2] [0m[INFO] [1793182321.550610143] [rclcpp]: signal_handler(signum=2)[0m
+[robot_state_publisher-6] [INFO] [1793182321.549939586] [rclcpp]: signal_handler(signum=2)
+[robot_state_helper-3] [INFO] [1793182321.549950216] [rclcpp]: signal_handler(signum=2)
+[urscript_interface-5] [INFO] [1793182321.549945149] [rclcpp]: signal_handler(signum=2)
+[trajectory_until_node-7] [INFO] [1793182321.549945890] [rclcpp]: signal_handler(signum=2)
+[robot_state_helper-3] [INFO] [1793182321.571382238] [UR_Client_Library:]: Stopping primary client pipeline
+[dashboard_client-2] [0m[INFO] [1793182321.605973752] [UR_Client_Library:]: Stopping primary client pipeline[0m
+[INFO] [trajectory_until_node-7]: process has finished cleanly [pid 570835]
+[INFO] [robot_state_publisher-6]: process has finished cleanly [pid 570833]
+[INFO] [urscript_interface-5]: process has finished cleanly [pid 570831]
+[INFO] [controller_stopper_node-4]: process has finished cleanly [pid 570829]
+[INFO] [robot_state_helper-3]: process has finished cleanly [pid 570827]
+[INFO] [dashboard_client-2]: process has finished cleanly [pid 570825]

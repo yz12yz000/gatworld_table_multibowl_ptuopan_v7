@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "calibrated": false,
+  "motion_approved": false,
   "calibration_note": "SAMPLE ONLY: supply a YOLO segmentation model with the tray class; measure outer long/short dimensions and concentric usable interior, slots, bowl clearance, source polygon and release offset. Validate original release height before setting calibrated=true. uv is metres from tray centre; +u follows the detected long axis. Use one rectangular tray with distinct side lengths and gradual movement between observations.",
   "frame_id": "base",
   "detector": "yolo",

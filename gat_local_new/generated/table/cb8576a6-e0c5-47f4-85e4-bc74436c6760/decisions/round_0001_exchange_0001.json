@@ -1,0 +1,24 @@
+{
+  "schema_version": 3,
+  "plan_id": "cb8576a6-e0c5-47f4-85e4-bc74436c6760",
+  "task_id": "8311d10ee5cf4a2da33399feba2793e0",
+  "observation_id": "8311d10ee5cf4a2da33399feba2793e0/round_0001",
+  "scene_revision": "3654ff8b987922e217825513923f25016aede73d00ed8382449595c5e7b0af4f",
+  "exchange_id": 1,
+  "action": "select",
+  "layout": [
+    {
+      "object_id": 1,
+      "slot_id": "grid:-0.121107:-0.061107"
+    },
+    {
+      "object_id": 0,
+      "slot_id": "grid:0.107685:0.047685"
+    }
+  ],
+  "selection": {
+    "object_id": 1,
+    "slot_id": "grid:-0.121107:-0.061107"
+  },
+  "reason": "原图中#1为白碗，按指定顺序先放；白碗1:S1与绿碗0:S2分居托盘两端，中心距约0.253米，超过预留半径之和约0.161米并留足间隙；绿碗位置只是本轮暂定，下轮重新观察调整。"
+}

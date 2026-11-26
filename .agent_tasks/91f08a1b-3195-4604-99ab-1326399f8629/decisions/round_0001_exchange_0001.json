@@ -1,0 +1,10 @@
+{
+  "schema_version": 3,
+  "plan_id": "91f08a1b-3195-4604-99ab-1326399f8629",
+  "task_id": "5f3e5d6573e946bb8cc26a15a0f1235f",
+  "observation_id": "5f3e5d6573e946bb8cc26a15a0f1235f/round_0001",
+  "scene_revision": "f2c677245e104ed5bcb3f785012d71d072a2b3960bcfde4e58c4bc4724ed23fd",
+  "exchange_id": 1,
+  "action": "reobserve",
+  "reason": "托盘外仍有编号0的碗，但抓取姿态因半径超范围未生成；重新观察确认。"
+}

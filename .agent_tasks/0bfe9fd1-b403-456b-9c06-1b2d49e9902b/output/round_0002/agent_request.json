@@ -1,0 +1,99 @@
+{
+  "round_protocol_version": "table-round-v2",
+  "plan_id": "0bfe9fd1-b403-456b-9c06-1b2d49e9902b",
+  "task_id": "aa74b5beb9f8417aa8cc56bef875973d",
+  "observation_id": "aa74b5beb9f8417aa8cc56bef875973d/round_0002",
+  "phase": "select",
+  "home_confirmed": true,
+  "files": [
+    {
+      "file": "camera_rgb.jpg",
+      "sha256": "e747af879c6553304bb79312b5c05fdd4527e49209aebc006d46cbfb51846f62"
+    },
+    {
+      "file": "agent_overlay.jpg",
+      "sha256": "23c62078e2c31a0431b86aa1ae92dc1ce78c61ef381f36ac5d12a07f3e458e27"
+    },
+    {
+      "file": "scene.json",
+      "sha256": "9a6bf036fbe4db473889597d0e4d7ae0e12b5fb45dacfd8cc5fb3c7f8d0d46d6"
+    }
+  ],
+  "images": [
+    {
+      "file": "camera_rgb.jpg",
+      "sha256": "e747af879c6553304bb79312b5c05fdd4527e49209aebc006d46cbfb51846f62"
+    },
+    {
+      "file": "agent_overlay.jpg",
+      "sha256": "23c62078e2c31a0431b86aa1ae92dc1ce78c61ef381f36ac5d12a07f3e458e27"
+    }
+  ],
+  "scene_sha256": "9a6bf036fbe4db473889597d0e4d7ae0e12b5fb45dacfd8cc5fb3c7f8d0d46d6",
+  "rgbd_pair": {
+    "rgb_stamp_ns": 1793181813672910080,
+    "depth_stamp_ns": 1793181813737186048,
+    "rgb_frame_id": "camera_color_optical_frame",
+    "depth_frame_id": "camera_color_optical_frame",
+    "sync_slop_s": 0.1,
+    "width": 1280,
+    "height": 800
+  },
+  "previous_action": {
+    "command_attempted": false,
+    "motion_completed": false,
+    "grasp_verified": false,
+    "returned_home": null,
+    "placement_verified": false,
+    "verified_placed_count": 0
+  },
+  "choices": [
+    {
+      "object_id": 0,
+      "manipulation_class": "bowl",
+      "grasp_method": "rim_pinch",
+      "candidate_count": 8,
+      "slots": [
+        {
+          "slot_id": "grid:-0.110530:-0.050530",
+          "planning_status": "geometry_only",
+          "label": "0:S1"
+        },
+        {
+          "slot_id": "grid:-0.110530:0.050530",
+          "planning_status": "geometry_only",
+          "label": "0:S2"
+        },
+        {
+          "slot_id": "grid:0.110530:-0.050530",
+          "planning_status": "geometry_only",
+          "label": "0:S3"
+        }
+      ]
+    },
+    {
+      "object_id": 1,
+      "manipulation_class": "bowl",
+      "grasp_method": "rim_pinch",
+      "candidate_count": 8,
+      "slots": [
+        {
+          "slot_id": "grid:-0.129188:-0.069188",
+          "planning_status": "geometry_only",
+          "label": "1:S1"
+        },
+        {
+          "slot_id": "grid:-0.129188:0.069188",
+          "planning_status": "geometry_only",
+          "label": "1:S2"
+        },
+        {
+          "slot_id": "grid:0.129188:-0.069188",
+          "planning_status": "geometry_only",
+          "label": "1:S3"
+        }
+      ]
+    }
+  ],
+  "scene_revision": "e4cac4e782ed06277515e444d64968c3dcbd1fb2085325ab4c792e995220ea7f"
+}

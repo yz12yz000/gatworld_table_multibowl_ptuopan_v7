@@ -1,6 +1,7 @@
 """Metric tray localization and conservative occupancy, entirely synthetic."""
 
 from copy import deepcopy
+import json
 import math
 from pathlib import Path
 from types import SimpleNamespace
@@ -83,6 +84,7 @@ def test_bowl_occlusion_uses_visible_tray_plane_and_supported_hidden_corner(conf
     with_bowl = detect_tray(image, xyz, config, matrix, transform, detections=detections,
                             occluder_masks=[occluder])
     assert with_bowl['status'] == 'ok', with_bowl
+    json.dumps(with_bowl)  # The result crosses the ROS JSON status interface.
     assert with_bowl['outline_supported_by_bowl_occlusion']
     assert with_bowl['center_xy'] == pytest.approx([.4, .2], abs=.003)
     # A missing corner without an observed bowl must still fail.
@@ -119,7 +121,7 @@ def test_configuration_normalizes_without_mutating_input(config):
     ("detector", "other"), ("bowl_radius", float("nan")), ("clearance", -1),
     ("position_tolerance", float("inf")), ("edge_margin", True),
     ("release_z", float("nan")), ("release_xy_offset", [0, float("inf")]),
-    ("empty_confirmations", 1), ("tray_size", [1, -1]),
+    ("empty_confirmations", 0), ("tray_size", [1, -1]),
     ("source_polygon", [[0, 0], [1, 0], [0, 0]]),
     ("source_polygon", [[0, 0], [1, 1], [1, 0], [0, 1]]),
 ])
@@ -517,3 +519,22 @@ def test_depth_in_only_the_mask_center_cannot_define_extent(visible_config):
     result = detect_tray(image, xyz, visible_config, camera_to_base=transform, detections=detections)
     assert result['status'] == 'invalid'
     assert 'depth' in result['reason']
+
+
+def test_center_source_membership_preserves_boundary_uncertainty(config):
+    config['source_polygon'] = [[-.6,-.2],[-.2,-.2],[-.2,.2],[-.6,.2]]
+    tray = scene(config)
+    obj = bowl(1, [-.55, 0], radius=.08)
+    assert classify_object(obj, tray, config) == 'unknown'
+    config['source_membership'] = 'center'
+    config['position_tolerance'] = .005
+    assert classify_object(obj, tray, config) == 'outside'
+    assert classify_object(bowl(1, [-.599,0], radius=.08), tray, config) == 'unknown'
+    assert classify_object(bowl(1, [-.7,0], radius=.08), tray, config) == 'out_of_source'
+
+
+@pytest.mark.parametrize('value', [0, -.1, .11, float('nan')])
+def test_outer_size_tolerance_rejects_unbounded_values(config, value):
+    config['outer_size_relative_tolerance'] = value
+    with pytest.raises(ValueError, match='outer_size_relative_tolerance'):
+        validate_tray_config(config)

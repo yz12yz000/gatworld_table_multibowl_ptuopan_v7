@@ -1,0 +1,32 @@
+{
+  "task_id": "f4b456381bf6448fa049cafe1e1a6193",
+  "observation_id": "f4b456381bf6448fa049cafe1e1a6193/round_0001",
+  "namespace": "/place_demo_f4b456381bf6448fa049cafe1e1a6193/round_0001",
+  "source_not_before_ns": 1793179748161283893,
+  "task_deadline_monotonic_ns": 11964656191098,
+  "supervisor_pid": 471275,
+  "supervisor_start_ticks": 1106269,
+  "mode": "plan_only",
+  "completed_count": 0,
+  "plan_id": "8d3ba515-a337-4d23-aa3c-028b32e9829c",
+  "config_snapshots": {
+    "vision": "/home/rob/table_clean_ws/.agent_tasks/8d3ba515-a337-4d23-aa3c-028b32e9829c/output/round_0001/effective_vision_config.json",
+    "rim": "/home/rob/table_clean_ws/.agent_tasks/8d3ba515-a337-4d23-aa3c-028b32e9829c/output/round_0001/effective_rim_config.json",
+    "grasp": null
+  },
+  "kind": "failed",
+  "error": "robot_not_stationary_at_home",
+  "statuses": {},
+  "history": [],
+  "detected_count": null,
+  "target_count": 0,
+  "selected_object_ids": [],
+  "preview_batches": [],
+  "intermediate_previews": [],
+  "candidate_attempt_count": 0,
+  "rejected": {
+    "yolo_vision": [],
+    "rim_locator": []
+  },
+  "grasp_pose_overlay_status": "no_selected_pose"
+}

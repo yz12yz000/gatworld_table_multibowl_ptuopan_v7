@@ -1,0 +1,149 @@
+{
+  "round_protocol_version": "table-round-v3",
+  "exchange_id": 1,
+  "plan_id": "23e7fd57-a1ae-43e0-8348-6a1f3b2e0b53",
+  "task_id": "97553e07e1d44a72b6afa149efca922b",
+  "observation_id": "97553e07e1d44a72b6afa149efca922b/round_0003",
+  "phase": "select",
+  "home_confirmed": true,
+  "files": [
+    {
+      "file": "camera_rgb.jpg",
+      "sha256": "235ce409a520377290c28bb77d5531a89d4020b772da578fdbcbf778164c9e0b"
+    },
+    {
+      "file": "agent_overlay.jpg",
+      "sha256": "b8c7be972f58dc7a0b21cac44f86b89455c9521dacd0a98877145b0e975c5299"
+    },
+    {
+      "file": "scene.json",
+      "sha256": "07f62a56a2aa0f7d333aad060dab0ca4fb71d64b900b085a9a3f98fd5a2a6579"
+    }
+  ],
+  "images": [
+    {
+      "file": "camera_rgb.jpg",
+      "sha256": "235ce409a520377290c28bb77d5531a89d4020b772da578fdbcbf778164c9e0b"
+    },
+    {
+      "file": "agent_overlay.jpg",
+      "sha256": "b8c7be972f58dc7a0b21cac44f86b89455c9521dacd0a98877145b0e975c5299"
+    }
+  ],
+  "scene_sha256": "07f62a56a2aa0f7d333aad060dab0ca4fb71d64b900b085a9a3f98fd5a2a6579",
+  "rgbd_pair": {
+    "rgb_stamp_ns": 1793350250845787904,
+    "depth_stamp_ns": 1793350250843356928,
+    "rgb_frame_id": "camera_color_optical_frame",
+    "depth_frame_id": "camera_color_optical_frame",
+    "sync_slop_s": 0.1,
+    "width": 1280,
+    "height": 800
+  },
+  "previous_action": {
+    "command_attempted": true,
+    "motion_completed": true,
+    "grasp_verified": false,
+    "returned_home": true,
+    "placement_verified": true,
+    "verified_placed_count": 1
+  },
+  "choices": [
+    {
+      "object_id": 1,
+      "manipulation_class": "bowl",
+      "grasp_method": "rim_pinch",
+      "candidate_count": 8,
+      "radius": 0.07318992569970813,
+      "slots": [
+        {
+          "slot_id": "grid:0.116810:-0.056810",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.35912518226564183,
+            -0.5355379874145823
+          ],
+          "uv": [
+            0.11681007430029187,
+            -0.056810074300291884
+          ],
+          "reserved_radius": 0.07818992569970813,
+          "label": "1:S1"
+        },
+        {
+          "slot_id": "grid:0.000000:0.056810",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.3703687048055414,
+            -0.3729719552093481
+          ],
+          "uv": [
+            0.0,
+            0.056810074300291884
+          ],
+          "reserved_radius": 0.07818992569970813,
+          "label": "1:S2"
+        },
+        {
+          "slot_id": "grid:0.116810:0.056810",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.2833394571683201,
+            -0.4508853912376668
+          ],
+          "uv": [
+            0.11681007430029187,
+            0.056810074300291884
+          ],
+          "reserved_radius": 0.07818992569970813,
+          "label": "1:S3"
+        },
+        {
+          "slot_id": "grid:0.055866:-0.005165",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.37008368938786007,
+            -0.45640904624429235
+          ],
+          "uv": [
+            0.05586568770883525,
+            -0.0051645522091174415
+          ],
+          "reserved_radius": 0.07818992569970813,
+          "label": "1:S4"
+        },
+        {
+          "slot_id": "grid:0.116810:0.000000",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.32123231971698096,
+            -0.4932116893261245
+          ],
+          "uv": [
+            0.11681007430029187,
+            0.0
+          ],
+          "reserved_radius": 0.07818992569970813,
+          "label": "1:S5"
+        },
+        {
+          "slot_id": "grid:0.055866:0.056810",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.32874602115295726,
+            -0.41023490287506575
+          ],
+          "uv": [
+            0.05586568770883525,
+            0.056810074300291884
+          ],
+          "reserved_radius": 0.07818992569970813,
+          "label": "1:S6"
+        }
+      ]
+    }
+  ],
+  "previous_error": null,
+  "unhandled": [],
+  "scene_revision": "01f6dcf5663540232a0f693c4b05ce0de2a1a11295c8d7b039b27a092ca35a13"
+}

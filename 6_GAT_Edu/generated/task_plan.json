@@ -1,0 +1,59 @@
+{
+  "original_task": "move backward 1m, and then spin around once, turn right 90 degrees",
+  "task_type": "ros2_open_loop_motion",
+  "topic": "/cmd_vel",
+  "message_type": "geometry_msgs/msg/Twist",
+  "publish_rate_hz": 10.0,
+  "defaults": {
+    "linear_speed_mps": 0.2,
+    "angular_speed_radps": 1.0
+  },
+  "actions": [
+    {
+      "sequence": 1,
+      "type": "move_linear",
+      "description": "向后退 1 米",
+      "linear_x_mps": -0.2,
+      "angular_z_radps": 0.0,
+      "distance_m": 1.0,
+      "duration_s": 7.0,
+      "compensation_s": 2.0,
+      "planning_rule": "linear_duration = |distance| / |linear_speed| + 2.0"
+    },
+    {
+      "sequence": 2,
+      "type": "rotate_in_place",
+      "description": "原地左转 1 圈",
+      "linear_x_mps": 0.0,
+      "angular_z_radps": 1.0,
+      "angle_deg": 360.0,
+      "angle_rad": 6.283185307179586,
+      "duration_s": 10.283185307179586,
+      "compensation_s": 4.0,
+      "planning_rule": "full_rotation_duration = 2π / |angular_speed| + 4.0"
+    },
+    {
+      "sequence": 3,
+      "type": "rotate_in_place",
+      "description": "原地右转 90 度",
+      "linear_x_mps": 0.0,
+      "angular_z_radps": -1.0,
+      "angle_deg": 90.0,
+      "angle_rad": 1.5707963267948966,
+      "duration_s": 2.6707963267948966,
+      "compensation_s": 1.1,
+      "planning_rule": "turn_duration = |angle| / |angular_speed| + 1.1"
+    }
+  ],
+  "estimated_total_duration_s": 19.953981633974485,
+  "execution_notes": {
+    "control_mode": "open_loop_time_based",
+    "action_execution_pattern": "Each action continuously publishes Twist at fixed frequency for the full planned duration.",
+    "safety_stop": "Publish zero Twist before each action, after each action, and on normal exit, exception, SIGINT, SIGTERM.",
+    "limitations": [
+      "This task uses time-based open-loop control without odometry or closed-loop feedback.",
+      "Program completion only means the motion sequence finished; actual displacement and heading may deviate from the target."
+    ],
+    "precision_note_zh": "本任务使用基于时间的开环控制，没有里程计或闭环反馈；程序执行结束仅代表动作序列完成，不代表实际位移和转角精确达到目标。"
+  }
+}

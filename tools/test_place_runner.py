@@ -12,7 +12,7 @@ import test_live_place_pipeline as runner
 
 def run_fake(monkeypatch, tmp_path, scenes, execute=False, extra=(), new_run=False,
              overlay=None, busy=(), stale_callbacks=False, cleanup_failure=False,
-             single_zone=None, release_xyz=None, controller_failure=None, clear_table=None):
+             single_zone=None, release_xyz=None, controller_failure=None, clear_table=None, v2_images=False):
     clock, subscriptions, processes, commands, selected = [1.], {}, [], [], []
     root = Path(runner.__file__).resolve().parents[1]
     override = tmp_path / 'vision.json'
@@ -53,6 +53,28 @@ def run_fake(monkeypatch, tmp_path, scenes, execute=False, extra=(), new_run=Fal
     def send_status(state, name, value, **details):
         payload = {'status': value, 'task_id': state['task_id'],
                    'observation_id': state['observation_id'], **details}
+        if v2_images and name == 'yolo_vision' and value in ('success', 'no_targets', 'failed'):
+            stamp = payload['source_stamp_ns']
+            payload['rgbd_pair'] = dict(rgb_stamp_ns=stamp, depth_stamp_ns=stamp,
+                rgb_frame_id='camera', depth_frame_id='camera', width=200, height=200, sync_slop_s=.1)
+            if 'tray' in payload:
+                payload['tray'] = dict(payload['tray'], base_xy_to_pixel=[[100,0,50],[0,100,50],[0,0,1]],
+                    tray_polygon_px=[[0,0],[199,0],[199,199],[0,199]])
+            subscriptions[state['namespace'] + '/yolo_vision/camera_rgb'](NS(
+                header=NS(stamp=NS(sec=stamp//10**9, nanosec=stamp%10**9), frame_id='camera'),
+                width=200, height=200, step=600, encoding='rgb8', data=bytes(120000)))
+        snapshot = state['scene'].get('depth_snapshot')
+        if snapshot is not None and name == 'yolo_vision' and value in ('success', 'no_targets', 'failed'):
+            import numpy as np
+            depth = np.asarray(snapshot['depth'], dtype='<f4')
+            stamp = payload['source_stamp_ns']
+            payload.update(deepcopy(snapshot['metadata']), region_depth_available=True, source_stamp_ns=stamp)
+            payload['rgbd_pair'] = dict(rgb_stamp_ns=stamp, depth_stamp_ns=stamp,
+                rgb_frame_id='camera', depth_frame_id='camera', width=depth.shape[1], height=depth.shape[0])
+            subscriptions[state['namespace']+'/yolo_vision/camera_depth'](NS(
+                header=NS(stamp=NS(sec=stamp//10**9,nanosec=stamp%10**9),frame_id='camera'),
+                encoding='32FC1',width=depth.shape[1],height=depth.shape[0],step=depth.shape[1]*4,
+                is_bigendian=False,data=depth.tobytes()))
         subscriptions[state['namespace'] + '/' + name + '/status'](NS(data=json.dumps(payload)))
 
     def batch_for(state):
@@ -157,6 +179,10 @@ def run_fake(monkeypatch, tmp_path, scenes, execute=False, extra=(), new_run=Fal
 
     def spin(node, timeout_sec):
         clock[0] += max(.05, timeout_sec)
+        if v2_images and '/joint_states' in subscriptions:
+            home = json.loads((root/'src/grasp_executor/config/place_zones.json').read_text())['return_home']['joint_positions']
+            subscriptions['/joint_states'](NS(name=list(home), position=list(home.values()), velocity=[0.]*len(home),
+                header=NS(stamp=NS(sec=ros_now()//10**9, nanosec=ros_now()%10**9))))
         for state in list(states.values()):
             if not state.get('vision_started') or state['observed']:
                 continue

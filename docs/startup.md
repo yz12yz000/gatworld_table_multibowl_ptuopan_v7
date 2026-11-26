@@ -1,6 +1,6 @@
 # 当前启动顺序与控制模式
 
-在 `/home/rob/robot_grasp_0929demo` 根目录运行命令。完整抓放使用 MoveIt OMPL、Cartesian 路径和 `scaled_joint_trajectory_controller`，每次只处理一只碗。参数与结果说明见 [完整抓放说明](../New_run/README.md)。
+在 `/home/rob/table_clean_ws` 根目录运行命令。完整抓放使用 MoveIt OMPL、Cartesian 路径和 `scaled_joint_trajectory_controller`，每次只处理一只碗。参数与结果说明见 [完整抓放说明](../New_run/README.md)。
 
 ## 构建
 
@@ -11,7 +11,7 @@
 终端 A：
 
 ```bash
-cd /home/rob/robot_grasp_0929demo
+cd /home/rob/table_clean_ws
 ./run_robot_prepare.sh --check
 ./run_robot_prepare.sh
 ```
@@ -82,11 +82,39 @@ UR5e 的[厂家标称 reach 为 850 mm](https://www.universal-robots.com/manuals
 终端 B：
 
 ```bash
-cd /home/rob/robot_grasp_0929demo
+cd /home/rob/table_clean_ws
 ./run_grasp_position_control.sh --check
 ```
 
 检查控制器、MoveIt、机器人运行状态、实时六关节反馈及静止状态。`--check` 不切换控制器、不发送轨迹。真实 place 入口会在获得合法目标后准备位置控制器；也可单独执行 `./run_grasp_position_control.sh` 进行模式切换，此命令不发送抓取轨迹。
+
+## 本机 Agent 收桌面
+
+保持硬件准备终端运行，在示教器启动 External Control，并通过上面的
+`./run_grasp_position_control.sh --check` 后，另开终端：
+
+```bash
+cd /home/rob/table_clean_ws/gat_local_new
+./start.sh
+```
+
+在 OpenCode 对话框输入：
+
+```text
+/table 收拾桌面
+```
+
+`start.sh` 只启动 OpenCode；`/table` 才启动在线任务。Agent 读取每轮原图和编号图，
+通过本机 `run_clear_table.sh` 调用现有视觉、几何和抓放程序。每轮执行一件，返程后
+重新观察并确认放置，再继续下一件。本项目沿用用户 2026-10-30 的收桌授权，自动
+预览，通过后执行；只想看规划时明确输入“只预览”。已完成释放返程的盘内物体
+若暂时漏检，保留预计落点和保守占用，后续放置避开该区域；报告区分估计与视觉确认。
+预览与执行使用不同 UUID，结果保存在
+`gat_local_new/reports/table/<UUID>/result.json`。
+
+在线预览通过只说明路径可规划；实际执行还要求示教器程序运行。如果结果为
+`controller_preparation_failed`，查看同一任务的 `controller_error_detail`，
+其中 `External Control 未运行` 应通过示教器启动程序解决。
 
 ## 单碗预览和执行
 

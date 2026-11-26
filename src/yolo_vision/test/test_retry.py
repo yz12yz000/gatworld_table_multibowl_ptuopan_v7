@@ -129,6 +129,7 @@ def test_partial_insufficient_depth_keeps_other_instance(monkeypatch):
     assert node.state == 'success'
     assert node.reports[-1]['objects'][0]['object_id'] == 1
     assert node.reports[-1]['rejected'] == [{'object_id': 0, 'reason': 'insufficient_pointcloud',
+                                           'pixel_bbox': [0, 0, 1, 2], 'manipulation_class': 'bowl',
                                            'mask_pixels': 6, 'valid_depth_points': 0,
                                            'valid_depth_ratio': 0.0}]
 
@@ -178,3 +179,22 @@ def test_bad_second_mask_does_not_publish_partial_batch(monkeypatch):
     node.on_pair(*pair())
     assert node.state == 'failed' and node.reports[-1]['reason'] == 'mask_must_be_boolean'
     assert not node.messages
+
+
+def test_frozen_depth_is_published_before_detector_failure(monkeypatch):
+    from dataclasses import replace
+    node = FakeNode(monkeypatch, [ValueError('detector_failure')])
+    node.tray_config = {'frame_id':'base'}
+    monkeypatch.setattr(vision.VisionNode, 'camera_to_base', lambda *args: np.eye(4))
+    monkeypatch.setattr(vision, 'projection_metadata', lambda *args: {'k':[1,0,0,0,1,0,0,0,1]})
+    depths, images = [], []
+    node.depth_pub = NS(publish=depths.append)
+    node.rgb_pub = NS(publish=images.append)
+    node.bridge.cv2_to_imgmsg = lambda data, encoding: NS(array=data.copy(),encoding=encoding)
+    node.on_pair(*pair())
+    assert node.state == 'failed'
+    assert len(depths)==len(images)==1
+    assert depths[0].encoding=='32FC1'
+    assert np.array_equal(depths[0].array,node.xyz[:,:,2])
+    assert node.snapshot_meta['region_depth_available']
+    assert node.snapshot_meta['rgbd_pair']['depth_stamp_ns']==99_000_000_042

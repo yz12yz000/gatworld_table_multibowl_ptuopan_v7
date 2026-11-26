@@ -1,0 +1,32 @@
+{
+  "status": "PROVISIONAL_ESTIMATE_NOT_FOR_MOTION",
+  "transform_direction": "lidar_to_camera",
+  "parent_frame": "laser_link",
+  "child_frame": "camera_color_optical_frame",
+  "units": "meters",
+  "assumptions": {
+    "lidar_frame_axes": "x_forward_y_left_z_up",
+    "lidar_pose": "not_rotated_relative_to_robot",
+    "vertical_separation_m": 0.65,
+    "camera_pitch_down_deg": 15.0,
+    "camera_optical_frame": "x_right_y_down_z_forward"
+  },
+  "translation_m": [0.0, 0.627852, 0.168219],
+  "rotation_matrix": [
+    [0.0, -1.0, 0.0],
+    [-0.258819, 0.0, -0.965926],
+    [0.965926, 0.0, -0.258819]
+  ],
+  "matrix_4x4": [
+    [0.0, -1.0, 0.0, 0.0],
+    [-0.258819, 0.0, -0.965926, 0.627852],
+    [0.965926, 0.0, -0.258819, 0.168219],
+    [0.0, 0.0, 0.0, 1.0]
+  ],
+  "warnings": [
+    "This is an engineering estimate, not a measured calibration.",
+    "Verify the lidar frame axes, transform direction, camera optical frame, pitch sign, and translation vector.",
+    "Use for offline RGB/LaserScan association only; do not use to authorize arm motion or suction.",
+    "Camera intrinsics and camera_to_robot/robot_to_position transforms are still required."
+  ]
+}

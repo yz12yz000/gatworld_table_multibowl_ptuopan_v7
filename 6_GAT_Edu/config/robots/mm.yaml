@@ -1,0 +1,66 @@
+# GAT-MM mobile-manipulator calibration contract.
+# Fill and verify these values before enabling real grasp motion.
+robot:
+  ssh_user: pi
+  ssh_host: 192.168.0.10
+  remote_directory: /home/pi/gat_mm
+
+interfaces:
+  base_cmd_vel_topic: /cmd_vel
+  base_cmd_vel_type: geometry_msgs/msg/Twist
+  arm_position_topic: /position
+  arm_position_type: geometry_msgs/msg/Point
+  suction_topic: /suction_cup
+  suction_type: std_msgs/msg/Bool
+  rgb_topic: /camera/image_raw
+  lidar_topic: /scan
+
+frames:
+  # Replace with the frame ids published by this robot.
+  lidar_frame: TODO_LIDAR_FRAME
+  camera_frame: TODO_CAMERA_FRAME
+  robot_base_frame: TODO_BASE_FRAME
+  arm_base_frame: TODO_ARM_BASE_FRAME
+  end_effector_frame: TODO_END_EFFECTOR_FRAME
+
+units:
+  # Confirm whether /position uses millimeters or meters before motion.
+  arm_position: TODO_CONFIRM_MM_OR_M
+  lidar_range: m
+
+calibration:
+  # Homogeneous transform from lidar coordinates into camera coordinates.
+  # Initial physical description: lidar about 0.65 m below camera. The camera
+  # optical axis now points downward by approximately 15 degrees relative to
+  # the previous camera pose. This observation is not a calibrated transform.
+  lidar_to_camera:
+    status: PROVISIONAL_ESTIMATE_NOT_FOR_MOTION
+    assumptions:
+      lidar_frame_axes: x_forward_y_left_z_up
+      lidar_pose: not_rotated_relative_to_robot
+      vertical_separation_m: 0.65
+      camera_pitch_down_deg: 15.0
+    translation_m: [0.0, 0.627852, 0.168219]
+    frame_convention: ros_camera_optical_frame
+    observed_camera_pitch_down_deg: 15.0
+    rotation_rpy_rad: TODO_VERIFY_SIGN_AND_AXIS
+    matrix_4x4:
+      - [0.0, -1.0, 0.0, 0.0]
+      - [-0.258819, 0.0, -0.965926, 0.627852]
+      - [0.965926, 0.0, -0.258819, 0.168219]
+
+  # Transform from camera coordinates into the robot/arm coordinate convention.
+  camera_to_robot:
+    status: TODO_UNCALIBRATED
+    matrix_4x4: TODO_FILL_AFTER_CALIBRATION
+
+  # Optional measured mapping from robot/arm coordinates to /position values.
+  robot_to_position:
+    status: TODO_UNCONFIRMED
+    matrix_4x4: TODO_FILL_AFTER_CALIBRATION
+
+grasp_safety:
+  max_visual_compensation_steps: 3
+  max_position_step: TODO_CONFIRM_SAFE_STEP
+  require_visual_confirmation_before_suction: true
+  require_visual_confirmation_after_lift: true

@@ -24,7 +24,8 @@ from .pointcloud import extract_object_points, make_cloud, read_xyz, read_aligne
 from .segmentation import Segmenter, TraySegmentationConfig
 from .sensor_input import SerializedSensor, raw_subscriber
 from .diagnostics import detection_debug, projection_metadata
-from .tray_utils import detect_tray, estimate_object_position, load_tray_config
+from .tray_utils import (detect_tray, estimate_object_position, estimate_obstacle_position,
+                         load_tray_config)
 
 
 def retained_qos():
@@ -66,11 +67,28 @@ class VisionNode(Node):
                 self.tf_listener = TransformListener(self.tf_buffer, self)
             self.publisher = self.create_publisher(PointCloud2, self.config.output_topic, retained_qos())
             self.bridge = CvBridge()
+            self.rgb_pub = self.create_publisher(Image, "~/camera_rgb", retained_qos())
+            self.depth_pub = self.create_publisher(Image, "~/camera_depth", retained_qos())
             if self.config.publish_debug:
                 self.mask_pub = self.create_publisher(Image, "~/mask", retained_qos())
                 self.overlay_pub = self.create_publisher(Image, "~/overlay", retained_qos())
             self.tray_segmenter = None
-            if self.tray_config is not None:
+            if self.config.scene_classes is not None:
+                if (self.tray_config is None or
+                        self.tray_config['yolo']['target_class'] not in self.config.scene_classes
+                        or self.tray_config['yolo']['target_class'] == self.config.target_class
+                        or self.tray_config['yolo']['target_class'] in self.config.class_aliases):
+                    raise ValueError('scene_inference_requires_distinct_bowl_and_tray_classes')
+                # One checkpoint and one model instance for the complete table.
+                if resolve_model_path(TraySegmentationConfig(**self.tray_config['yolo']), share).resolve() != resolve_model_path(self.config, share).resolve():
+                    raise ValueError('scene_tray_model_must_match_vision_model')
+                tray_class = self.tray_config['yolo']['target_class']
+                tray_threshold = self.config.class_confidences.get(tray_class, self.config.confidence)
+                if (self.tray_config['yolo']['confidence'] != tray_threshold
+                        or any(self.tray_config['yolo'][name] != getattr(self.config, name)
+                               for name in ('imgsz', 'device'))):
+                    raise ValueError('scene_tray_inference_settings_must_match_vision')
+            elif self.tray_config is not None:
                 tray_model_config = TraySegmentationConfig(**self.tray_config['yolo'])
                 self.tray_segmenter = Segmenter(
                     resolve_model_path(tray_model_config, share), tray_model_config,
@@ -104,7 +122,7 @@ class VisionNode(Node):
 
     def report(self, status, **details):
         self.state = status
-        payload = json.dumps({"status": status, **details,
+        payload = json.dumps({"status": status, **getattr(self, "snapshot_meta", {}), **details,
                               "task_id": self.task_id,
                               "observation_id": self.observation_id,
                               "source_not_before_ns": self.source_not_before_ns}, ensure_ascii=False)
@@ -232,7 +250,26 @@ class VisionNode(Node):
             if isinstance(cloud, SerializedSensor):
                 cloud = cloud.decode()
             bgr = self.bridge.imgmsg_to_cv2(image, desired_encoding="bgr8")
-            results = self.segmenter.predict_all(bgr)
+            xyz = (read_aligned_depth_xyz(cloud, camera_info) if self.config.depth_image_topic
+                   else read_xyz(cloud))
+            if tray_config is not None and getattr(self, 'depth_pub', None) is not None:
+                self.snapshot_meta = dict(source_stamp_ns=stamps[1], region_depth_available=True,
+                    camera_projection=projection_metadata(xyz, image.header, cloud.header, camera_info),
+                    camera_to_base_matrix=camera_to_base.tolist(),
+                    rgbd_pair=dict(rgb_stamp_ns=stamps[0], depth_stamp_ns=stamps[1],
+                        rgb_frame_id=image.header.frame_id, depth_frame_id=cloud.header.frame_id,
+                        width=int(bgr.shape[1]), height=int(bgr.shape[0]), sync_slop_s=self.config.sync_slop))
+                frozen = self.bridge.cv2_to_imgmsg(xyz[:, :, 2].astype(np.float32), encoding='32FC1')
+                frozen.header = cloud.header
+                self.depth_pub.publish(frozen)
+                raw = self.bridge.cv2_to_imgmsg(bgr, encoding='bgr8'); raw.header = image.header
+                self.rgb_pub.publish(raw)
+            scene = None
+            if self.config.scene_classes is not None:
+                scene = self.segmenter.predict_scene(bgr)
+                results = scene[self.config.target_class]
+            else:
+                results = self.segmenter.predict_all(bgr)
             if self.deadline_expired():
                 raise TimeoutError("input_timeout")
             xyz = (read_aligned_depth_xyz(cloud, camera_info) if self.config.depth_image_topic
@@ -241,9 +278,10 @@ class VisionNode(Node):
             if tray_config is not None:
                 if self.deadline_expired():
                     raise TimeoutError("input_timeout")
-                # Keep tray instances out of the bowl cloud and infer them on
-                # the SAME frozen RGB frame, including when there are no bowls.
-                tray_results = self.tray_segmenter.predict_all(bgr)
+                # Shared mode reuses the SAME model result, even with no bowls.
+                # Tray pixels never enter the grasp cloud.
+                tray_results = (scene[tray_config['yolo']['target_class']] if scene is not None
+                                else self.tray_segmenter.predict_all(bgr))
                 if self.deadline_expired():
                     raise TimeoutError("input_timeout")
                 # read_aligned_depth_xyz already validates CameraInfo frame,
@@ -251,10 +289,44 @@ class VisionNode(Node):
                 # Organized clouds carry the same calibrated pixel/XYZ mapping.
                 camera_matrix = (np.asarray(camera_info.k, dtype=float).reshape(3, 3)
                                  if camera_info is not None else None)
+                occluders = ([item.mask for name, items in scene.items()
+                              if name != tray_config['yolo']['target_class'] for item in items]
+                             if scene is not None else [result.mask for result in results])
                 tray_details['tray'] = detect_tray(
                     bgr, xyz, tray_config, camera_matrix=camera_matrix,
                     camera_to_base=camera_to_base, inference_roi=self.config.inference_roi,
-                    detections=tray_results, occluder_masks=[result.mask for result in results])
+                    detections=tray_results, occluder_masks=occluders)
+                if scene is not None:
+                    obstacles = []
+                    for name, items in scene.items():
+                        if name in (self.config.target_class, tray_config['yolo']['target_class']):
+                            continue
+                        for item in items:
+                            obstacles.append(dict(object_id=len(obstacles), class_name=name,
+                                confidence=item.confidence,
+                                **estimate_obstacle_position(xyz[item.mask], camera_to_base, tray_config)))
+                    tray_details['obstacles'] = obstacles
+                    tray_details['perception'] = {
+                        'mode': 'single_yoloe_scene', 'model_inferences': 1,
+                        'roi': self.config.inference_roi,
+                        'class_counts': {name: len(items) for name, items in scene.items()}}
+            # Publish the exact frozen RGB used for this segmentation, including empty scenes.
+            if getattr(self, 'rgb_pub', None) is not None:
+                raw_message = self.bridge.cv2_to_imgmsg(bgr, encoding="bgr8")
+                raw_message.header = image.header
+                self.rgb_pub.publish(raw_message)
+            tray_details['rgbd_pair'] = {
+                'rgb_stamp_ns': stamps[0], 'depth_stamp_ns': stamps[1],
+                'rgb_frame_id': image.header.frame_id, 'depth_frame_id': cloud.header.frame_id,
+                'sync_slop_s': self.config.sync_slop,
+                'width': int(bgr.shape[1]), 'height': int(bgr.shape[0])}
+            if tray_config is not None:
+                tray_details['camera_to_base_matrix'] = camera_to_base.tolist()
+            try:
+                tray_details['camera_projection'] = projection_metadata(
+                    xyz, image.header, cloud.header, camera_info)
+            except Exception as exc:
+                tray_details['camera_projection_error'] = str(exc)
             if not results:
                 if self.deadline_expired():
                     raise TimeoutError("input_timeout")
@@ -273,7 +345,11 @@ class VisionNode(Node):
                 occupied |= result.mask
                 mask_pixels = int(mask.sum())
                 valid_count = int((mask & np.isfinite(xyz).all(axis=2) & (xyz[:, :, 2] > 0)).sum())
-                depth_details = dict(mask_pixels=mask_pixels, valid_depth_points=valid_count,
+                pixels_y, pixels_x = np.nonzero(result.mask)
+                bbox = ([int(pixels_x.min()), int(pixels_y.min()), int(pixels_x.max()), int(pixels_y.max())]
+                        if len(pixels_x) else None)
+                depth_details = dict(pixel_bbox=bbox, manipulation_class=self.config.target_class,
+                                     mask_pixels=mask_pixels, valid_depth_points=valid_count,
                                      valid_depth_ratio=valid_count/max(1, mask_pixels))
                 if tray_config is not None:
                     depth_details.update(estimate_object_position(xyz[mask], camera_to_base, tray_config))
@@ -288,9 +364,33 @@ class VisionNode(Node):
                 all_ids.append(np.full(len(points), object_id, dtype=np.uint32))
                 accepted.append({"object_id": object_id, "point_count": len(points),
                                  "confidence": result.confidence, **depth_details})
-            projection_details = {}
             if self.config.publish_debug:
                 combined_mask, overlay = detection_debug(bgr, results, xyz)
+                if scene is not None:
+                    # Preserve bowl IDs in the mask image; draw trays only on
+                    # the RGB overlay so grasp diagnostics remain compatible.
+                    import cv2
+                    for target in tray_results:
+                        contours, _ = cv2.findContours(target.mask.astype(np.uint8), cv2.RETR_EXTERNAL,
+                                                       cv2.CHAIN_APPROX_SIMPLE)
+                        cv2.drawContours(overlay, contours, -1, (255, 200, 0), 2)
+                        yy, xx = np.nonzero(target.mask)
+                        if len(xx):
+                            cv2.putText(overlay, f'tray {target.confidence:.2f}',
+                                        (int(xx.min()), max(14, int(yy.min())-5)),
+                                        cv2.FONT_HERSHEY_SIMPLEX, .45, (255, 200, 0), 1)
+                    for name, items in scene.items():
+                        if name in (self.config.target_class, tray_config['yolo']['target_class']):
+                            continue
+                        for item in items:
+                            contours, _ = cv2.findContours(item.mask.astype(np.uint8), cv2.RETR_EXTERNAL,
+                                                           cv2.CHAIN_APPROX_SIMPLE)
+                            cv2.drawContours(overlay, contours, -1, (220, 80, 220), 2)
+                            yy, xx = np.nonzero(item.mask)
+                            if len(xx):
+                                cv2.putText(overlay, f'{name} {item.confidence:.2f}',
+                                            (int(xx.min()), max(14, int(yy.min())-5)),
+                                            cv2.FONT_HERSHEY_SIMPLEX, .45, (220, 80, 220), 1)
                 mask_message = self.bridge.cv2_to_imgmsg(combined_mask, encoding="mono8")
                 mask_message.header = image.header
                 overlay_message = self.bridge.cv2_to_imgmsg(overlay, encoding="bgr8")
@@ -299,11 +399,6 @@ class VisionNode(Node):
                     raise TimeoutError("input_timeout")
                 self.mask_pub.publish(mask_message)
                 self.overlay_pub.publish(overlay_message)
-                try:
-                    projection_details['camera_projection'] = projection_metadata(
-                        xyz, image.header, cloud.header, camera_info)
-                except Exception as exc:
-                    projection_details['camera_projection_error'] = str(exc)
             if self.deadline_expired():
                 raise TimeoutError("input_timeout")
             if not all_points:
@@ -315,7 +410,6 @@ class VisionNode(Node):
             self.publisher.publish(output)
             self.report("success", detected_count=len(results), object_count=len(accepted), objects=accepted,
                         class_name=self.config.target_class, rejected=rejected,
-                        **projection_details,
                         **tray_details,
                         source_stamp_ns=cloud.header.stamp.sec*1_000_000_000+cloud.header.stamp.nanosec,
                         rgb_depth_delta_s=abs((image.header.stamp.sec-cloud.header.stamp.sec) +

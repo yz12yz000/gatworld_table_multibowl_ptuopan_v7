@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "plan_id": "719c2802-79f9-49f6-985f-1ce0f8d71386",
+  "protocol_version": "arm-runner-v1",
+  "task_type": "arm_bowl_place",
+  "raw_user_request": "让机械臂把碗放到右侧",
+  "robot": {
+    "robot_id": "arm-01",
+    "kind": "robot_arm",
+    "ssh": {
+      "user": "rob",
+      "host": "192.168.0.13"
+    }
+  },
+  "target": {
+    "object": "bowl",
+    "position": "右侧"
+  },
+  "source": {
+    "arm_config": "config/robots/arm.yaml",
+    "place_zones": "config/robots/arm_place_zones.yaml",
+    "skill": ".opencode/skills/gat-arm-deployment/SKILL.md",
+    "arm_config_sha256": "218a55336aebce0902c29e2ad1915c2526de93d90aa279dc9e97f76385dd907b",
+    "place_zones_sha256": "c01270571b2eef226962d866854f6d4c786847f83da6a9935e9b2023c2c442bc",
+    "skill_sha256": "6f3d9941b930b093ab145f4aa8d5362826b24aee92b691e3d2641d9adc9c7ec2"
+  },
+  "source_of_truth": {
+    "arm_config": "config/robots/arm.yaml",
+    "place_zones": "config/robots/arm_place_zones.yaml",
+    "skill": ".opencode/skills/gat-arm-deployment/SKILL.md"
+  },
+  "placement_resolution": {
+    "requested_position": "右侧",
+    "resolved_position": "右侧",
+    "resolution_method": "derived_midpoint_interpolation",
+    "interpolation": {
+      "from": [
+        "右上",
+        "右下"
+      ],
+      "formula": "(A + B) / 2"
+    },
+    "coordinate_frame": "base",
+    "target_kind": "release_position_base_tool0",
+    "target_xyz": {
+      "x": -0.785412,
+      "y": 0.121427,
+      "z": 0.176408
+    },
+    "command_precision_decimals": 6
+  },
+  "object_selection_assumption": {
+    "requested_object": "碗",
+    "execution_assumption": "scene_has_only_one_bowl"
+  },
+  "safety": {
+    "require_user_confirmation_before_live_run": true,
+    "do_not_assume_feedback": true,
+    "do_not_guess_ros_interfaces": true
+  },
+  "remote_execution": {
+    "parameterized_program": "/home/rob/table_clean_ws/run_pipeline_place_execute.sh",
+    "program_arguments": [
+      "--x",
+      "-0.785412",
+      "--y",
+      "0.121427",
+      "--z",
+      "0.176408"
+    ],
+    "program_command": "bash /home/rob/table_clean_ws/run_pipeline_place_execute.sh --x -0.785412 --y 0.121427 --z 0.176408",
+    "ssh_command": "ssh -tt rob@192.168.0.13 \"bash -lic 'bash /home/rob/table_clean_ws/run_pipeline_place_execute.sh --x -0.785412 --y 0.121427 --z 0.176408'\""
+  },
+  "preflight": {
+    "protocol_version": "arm-runner-v1",
+    "arm_config_sha256": "218a55336aebce0902c29e2ad1915c2526de93d90aa279dc9e97f76385dd907b",
+    "place_zones_sha256": "c01270571b2eef226962d866854f6d4c786847f83da6a9935e9b2023c2c442bc"
+  },
+  "mode": "preview",
+  "limits": {
+    "max_attempts": 1,
+    "deadline_s": 900
+  },
+  "execution_status": "awaiting_confirmation",
+  "model": {
+    "provider": "openai",
+    "model": "selected-model",
+    "plan_hash": "ef5d53dcf1933b89a8b66b359c911ac2c60493e60e730fabef6dc9c14c8a295c"
+  }
+}

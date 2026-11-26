@@ -1,0 +1,47 @@
+{
+  "case_name": "turn_forward_back_success",
+  "original_task": "机器人转一圈，再向前走1米，再后退1米",
+  "why_this_case_is_reference": [
+    "验证了组合动作串行执行模式",
+    "验证了旋转、前进、后退三类动作都使用持续发布模式",
+    "验证了每一段动作都独立开始、独立结束并执行安全停车",
+    "验证了直线位移通过速度与时间计算 duration 的模式"
+  ],
+  "plan": {
+    "publish_rate_hz": 10.0,
+    "actions": [
+      {
+        "type": "rotate_in_place",
+        "description": "原地转 1 圈",
+        "linear_x_mps": 0.0,
+        "angular_z_radps": 1.0,
+        "duration_s": 10.283185307179586,
+        "compensation_s": 4.0
+      },
+      {
+        "type": "move_linear",
+        "description": "向前走 1 米",
+        "linear_x_mps": 0.2,
+        "angular_z_radps": 0.0,
+        "duration_s": 7.0,
+        "compensation_s": 2.0
+      },
+      {
+        "type": "move_linear",
+        "description": "向后退 1 米",
+        "linear_x_mps": -0.2,
+        "angular_z_radps": 0.0,
+        "duration_s": 7.0,
+        "compensation_s": 2.0
+      }
+    ]
+  },
+  "implementation_pattern": {
+    "required_loop": "每个动作都必须在 duration 时间窗内循环 publish Twist，而不是发一次后等待",
+    "safety_pattern": "每段动作前后、异常、退出、SIGINT 路径都必须 stop_robot()"
+  },
+  "result": {
+    "exit_code": 0,
+    "status": "success"
+  }
+}

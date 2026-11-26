@@ -1,0 +1,32 @@
+{
+  "case_name": "turn_circle_success",
+  "original_task": "让机器人转一圈",
+  "why_this_case_is_reference": [
+    "正确使用 /cmd_vel 和 geometry_msgs/msg/Twist",
+    "动作在整个持续时间内按 10 Hz 固定频率持续发布速度指令",
+    "没有使用单次 publish 后直接 sleep 的错误模式",
+    "动作前后以及退出路径都执行了 zero-Twist 安全停车",
+    "转一圈时长正确使用 2π / angular_speed + 4.0 s 开环补偿"
+  ],
+  "plan": {
+    "publish_rate_hz": 10.0,
+    "actions": [
+      {
+        "type": "rotate_in_place",
+        "description": "原地转 1 圈",
+        "linear_x_mps": 0.0,
+        "angular_z_radps": 1.0,
+        "duration_s": 10.283185307179586,
+        "compensation_s": 4.0
+      }
+    ]
+  },
+  "implementation_pattern": {
+    "required_loop": "while rclpy.ok() and time.monotonic() < end_time: publish_twist(...); spin_once(...); sleep(publish_period)",
+    "forbidden_pattern": "publish_twist(...); sleep(duration)"
+  },
+  "result": {
+    "exit_code": 0,
+    "status": "success"
+  }
+}

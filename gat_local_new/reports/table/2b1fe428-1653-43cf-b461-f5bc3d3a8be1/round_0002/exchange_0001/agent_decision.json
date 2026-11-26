@@ -1,0 +1,20 @@
+{
+  "schema_version": 3,
+  "plan_id": "2b1fe428-1653-43cf-b461-f5bc3d3a8be1",
+  "task_id": "ad97df15eb7943d49de6b1d4766404b7",
+  "observation_id": "ad97df15eb7943d49de6b1d4766404b7/round_0002",
+  "scene_revision": "9c648ce1349469e4f508a9033ec66e08e0ffe4df0c9ee15ae4482503d9cd4023",
+  "exchange_id": 1,
+  "action": "select",
+  "layout": [
+    {
+      "object_id": 1,
+      "slot_id": "grid:0.123120:0.052600"
+    }
+  ],
+  "selection": {
+    "object_id": 1,
+    "slot_id": "grid:0.123120:0.052600"
+  },
+  "reason": "图上仅剩托盘外白碗；选择远离托盘内绿碗保守占位的一端，约0.25米间隔，保留净距。"
+}

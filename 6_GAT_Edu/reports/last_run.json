@@ -1,0 +1,102 @@
+{
+  "robot": {
+    "ssh_user": "rob",
+    "ssh_host": "192.168.0.12",
+    "remote_dir": "/home/rob/gat_edu"
+  },
+  "original_task": "move backward 1m, and then spin around once, turn right 90 degrees",
+  "control_topic": "/cmd_vel",
+  "message_type": "geometry_msgs/msg/Twist",
+  "local_checks": {
+    "py_compile_command": "python -m py_compile generated/robot_task.py",
+    "py_compile_status": "passed"
+  },
+  "deployment": {
+    "confirmation": "confirmed",
+    "upload_commands": [
+      "scp generated/robot_task.py rob@192.168.0.12:/home/rob/gat_edu/robot_task.py",
+      "scp generated/task_plan.json rob@192.168.0.12:/home/rob/gat_edu/task_plan.json"
+    ],
+    "upload_results": [
+      {
+        "file": "generated/robot_task.py",
+        "status": "success",
+        "exit_code": 0,
+        "output": [
+          "EXIT_CODE=0"
+        ]
+      },
+      {
+        "file": "generated/task_plan.json",
+        "status": "success",
+        "exit_code": 0,
+        "output": [
+          "EXIT_CODE=0"
+        ]
+      }
+    ],
+    "launch_command": "ssh -tt rob@192.168.0.12 \"bash -lic 'cd /home/rob/gat_edu && python3 robot_task.py'\"",
+    "launch_status": "completed",
+    "remote_exit_code": 0,
+    "remote_status": "success",
+    "remote_output": [
+      "[INFO] [1790670079.095251816] [robot_task]: RobotTask node started, publishing to /cmd_vel",
+      "[INFO] [1790670079.397054089] [robot_task]: 开始动作: 向后退 1 米 | linear.x=-0.20 m/s | angular.z=0.00 rad/s | duration=7.00 s",
+      "[INFO] [1790670087.032074293] [robot_task]: 完成动作: 向后退 1 米",
+      "[INFO] [1790670087.032407792] [robot_task]: 开始动作: 原地左转 1 圈 | linear.x=0.00 m/s | angular.z=1.00 rad/s | duration=10.28 s",
+      "[INFO] [1790670097.983643828] [robot_task]: 完成动作: 原地左转 1 圈",
+      "[INFO] [1790670097.983979876] [robot_task]: 开始动作: 原地右转 90 度 | linear.x=0.00 m/s | angular.z=-1.00 rad/s | duration=2.67 s",
+      "[INFO] [1790670101.300243635] [robot_task]: 完成动作: 原地右转 90 度",
+      "[INFO] [1790670101.602000234] [robot_task]: All actions completed. Robot stopped safely.",
+      "Connection to 192.168.0.12 closed.",
+      "EXIT_CODE=0"
+    ],
+    "notes": [
+      "已按固定流程先上传本次新生成的两个文件，再通过指定 ssh -tt 命令启动。",
+      "远端命令已执行完成，退出码为 0。",
+      "本任务采用基于时间的开环控制，无里程计反馈；程序结束不代表实际位移或转角精确达到目标。"
+    ]
+  },
+  "task_plan": {
+    "publish_rate_hz": 10.0,
+    "actions": [
+      {
+        "sequence": 1,
+        "type": "move_linear",
+        "description": "向后退 1 米",
+        "distance_m": 1.0,
+        "linear_x_mps": -0.2,
+        "angular_z_radps": 0.0,
+        "duration_s": 7.0,
+        "compensation_s": 2.0,
+        "control_mode": "time_based_open_loop"
+      },
+      {
+        "sequence": 2,
+        "type": "rotate_in_place",
+        "description": "原地左转 1 圈",
+        "angle_deg": 360.0,
+        "angle_rad": 6.283185307179586,
+        "linear_x_mps": 0.0,
+        "angular_z_radps": 1.0,
+        "duration_s": 10.283185307179586,
+        "compensation_s": 4.0,
+        "control_mode": "time_based_open_loop"
+      },
+      {
+        "sequence": 3,
+        "type": "rotate_in_place",
+        "description": "原地右转 90 度",
+        "angle_deg": 90.0,
+        "angle_rad": 1.5707963267948966,
+        "linear_x_mps": 0.0,
+        "angular_z_radps": -1.0,
+        "duration_s": 2.6707963267948966,
+        "compensation_s": 1.1,
+        "control_mode": "time_based_open_loop"
+      }
+    ],
+    "estimated_total_duration_s": 19.953981633974485,
+    "precision_note": "基于时间的开环控制，无里程计或闭环反馈；程序结束不代表实际位移或转角精确达到目标。"
+  }
+}

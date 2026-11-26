@@ -1,0 +1,149 @@
+{
+  "round_protocol_version": "table-round-v3",
+  "exchange_id": 1,
+  "plan_id": "d64cc54f-6fe6-4fe4-9dd2-16397fe9cb1f",
+  "task_id": "390130a098cb428a880647d0d4a7c4d9",
+  "observation_id": "390130a098cb428a880647d0d4a7c4d9/round_0001",
+  "phase": "select",
+  "home_confirmed": true,
+  "files": [
+    {
+      "file": "camera_rgb.jpg",
+      "sha256": "a3f609bff799e85bce24caca752d9708939c58f474b7fbd363b4d40b0257d121"
+    },
+    {
+      "file": "agent_overlay.jpg",
+      "sha256": "cf0f7fe05e8f275bd50f409683d13cd92ea1060b82ca9df8cefe5345cf52ae73"
+    },
+    {
+      "file": "scene.json",
+      "sha256": "970c6746660f2f8347762e23f3930e8f423362ca1e3b3c6a6d6444f944dbd43c"
+    }
+  ],
+  "images": [
+    {
+      "file": "camera_rgb.jpg",
+      "sha256": "a3f609bff799e85bce24caca752d9708939c58f474b7fbd363b4d40b0257d121"
+    },
+    {
+      "file": "agent_overlay.jpg",
+      "sha256": "cf0f7fe05e8f275bd50f409683d13cd92ea1060b82ca9df8cefe5345cf52ae73"
+    }
+  ],
+  "scene_sha256": "970c6746660f2f8347762e23f3930e8f423362ca1e3b3c6a6d6444f944dbd43c",
+  "rgbd_pair": {
+    "rgb_stamp_ns": 1793351397533434880,
+    "depth_stamp_ns": 1793351397597775872,
+    "rgb_frame_id": "camera_color_optical_frame",
+    "depth_frame_id": "camera_color_optical_frame",
+    "sync_slop_s": 0.1,
+    "width": 1280,
+    "height": 800
+  },
+  "previous_action": {
+    "command_attempted": false,
+    "motion_completed": false,
+    "grasp_verified": false,
+    "returned_home": null,
+    "placement_verified": false,
+    "verified_placed_count": 0
+  },
+  "choices": [
+    {
+      "object_id": 1,
+      "manipulation_class": "bowl",
+      "grasp_method": "rim_pinch",
+      "candidate_count": 8,
+      "radius": 0.06473098086251505,
+      "slots": [
+        {
+          "slot_id": "grid:0.125269:-0.065269",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.3590538968002433,
+            -0.5482157571816473
+          ],
+          "uv": [
+            0.12526901913748495,
+            -0.06526901913748495
+          ],
+          "reserved_radius": 0.06973098086251506,
+          "label": "1:S1"
+        },
+        {
+          "slot_id": "grid:0.000000:0.065269",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.3653377999052123,
+            -0.3674036470946499
+          ],
+          "uv": [
+            0.0,
+            0.06526901913748495
+          ],
+          "reserved_radius": 0.06973098086251506,
+          "label": "1:S2"
+        },
+        {
+          "slot_id": "grid:0.125269:0.065269",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.2719958511715199,
+            -0.45094769393381323
+          ],
+          "uv": [
+            0.12526901913748495,
+            0.06526901913748495
+          ],
+          "reserved_radius": 0.06973098086251506,
+          "label": "1:S3"
+        },
+        {
+          "slot_id": "grid:0.025054:-0.065269",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.4337274557871972,
+            -0.48138051971031653
+          ],
+          "uv": [
+            0.025053803827496973,
+            -0.06526901913748495
+          ],
+          "reserved_radius": 0.06973098086251506,
+          "label": "1:S4"
+        },
+        {
+          "slot_id": "grid:0.075161:0.000000",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.35286165347935855,
+            -0.4661641068220649
+          ],
+          "uv": [
+            0.07516141148249095,
+            0.0
+          ],
+          "reserved_radius": 0.06973098086251506,
+          "label": "1:S5"
+        },
+        {
+          "slot_id": "grid:0.065140:0.065269",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.3167999865636923,
+            -0.41084655145101484
+          ],
+          "uv": [
+            0.06513988995149217,
+            0.06526901913748495
+          ],
+          "reserved_radius": 0.06973098086251506,
+          "label": "1:S6"
+        }
+      ]
+    }
+  ],
+  "previous_error": null,
+  "unhandled": [],
+  "scene_revision": "0e78a60d6c3ee4a74292d52e4ed12947fd41502dc438be5282230d9b84d135ff"
+}

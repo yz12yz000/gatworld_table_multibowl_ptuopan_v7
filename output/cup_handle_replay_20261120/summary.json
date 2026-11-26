@@ -1,0 +1,1219 @@
+{
+  "evaluation": "Exploratory historical replay; geometry rules and low threshold informed by positive scenes.",
+  "box_match_iou": 0.5,
+  "reference_count": 1,
+  "hardware_motion": false,
+  "groups": {
+    "aperture": {
+      "reference": {
+        "frames": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "negative": {
+        "frames": 26,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "other_positive": {
+        "frames": 1,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "tiles_025": {
+      "reference": {
+        "frames": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "negative": {
+        "frames": 26,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "other_positive": {
+        "frames": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 1
+      }
+    },
+    "tiles_010": {
+      "reference": {
+        "frames": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "negative": {
+        "frames": 26,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "other_positive": {
+        "frames": 1,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "both_010": {
+      "reference": {
+        "frames": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "negative": {
+        "frames": 26,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "other_positive": {
+        "frames": 1,
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "whole_roi_025": {
+      "reference": {
+        "frames": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "negative": {
+        "frames": 7,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "other_positive": {
+        "frames": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2
+      }
+    },
+    "edge_template": {
+      "reference": {
+        "frames": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "negative": {
+        "frames": 7,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      },
+      "other_positive": {
+        "frames": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 2
+      }
+    }
+  },
+  "by_frame": [
+    {
+      "path": "debug_output/table_recognition/20260927_130234/rgb.jpg",
+      "group": "reference",
+      "tests": {
+        "aperture": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "matches": [
+            {
+              "target": 0,
+              "box_iou": 0.815193704144034,
+              "score": 0.6,
+              "box": [
+                671.32,
+                454.06,
+                694.68,
+                476.94
+              ]
+            }
+          ]
+        },
+        "tiles_025": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "matches": [
+            {
+              "target": 0,
+              "box_iou": 0.8768946677748244,
+              "score": 0.9249761700630188,
+              "box": [
+                673.7558784484863,
+                452.47969818115234,
+                695.3630905151367,
+                478.5027618408203
+              ]
+            }
+          ]
+        },
+        "tiles_010": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "matches": [
+            {
+              "target": 0,
+              "box_iou": 0.8768946677748244,
+              "score": 0.9249761700630188,
+              "box": [
+                673.7558784484863,
+                452.47969818115234,
+                695.3630905151367,
+                478.5027618408203
+              ]
+            }
+          ]
+        },
+        "both_010": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "matches": [
+            {
+              "target": 0,
+              "box_iou": 0.8768946677748244,
+              "score": 0.9249761700630188,
+              "box": [
+                673.7558784484863,
+                452.47969818115234,
+                695.3630905151367,
+                478.5027618408203
+              ]
+            }
+          ]
+        },
+        "whole_roi_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "matches": []
+        },
+        "edge_template": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "matches": [
+            {
+              "target": 0,
+              "box_iou": 1.0,
+              "score": 0.8711822032928467,
+              "box": [
+                672,
+                452,
+                695,
+                479
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "path": "debug_output/table_recognition/20260927_130349/rgb.jpg",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "whole_roi_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "edge_template": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/table_recognition/20260927_133137/rgb.jpg",
+      "group": "other_positive",
+      "tests": {
+        "aperture": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "matches": [
+            {
+              "target": 1,
+              "box_iou": 0.7323389561870257,
+              "score": 0.8,
+              "box": [
+                718.4,
+                504.73,
+                747.6,
+                533.77
+              ]
+            },
+            {
+              "target": 0,
+              "box_iou": 0.8238405864160989,
+              "score": 0.4,
+              "box": [
+                777.13,
+                433.99,
+                804.87,
+                459.51
+              ]
+            }
+          ]
+        },
+        "tiles_025": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "matches": [
+            {
+              "target": 0,
+              "box_iou": 0.8919990765695089,
+              "score": 0.5746698379516602,
+              "box": [
+                779.9279174804688,
+                433.62049102783203,
+                802.2740631103516,
+                459.4869384765625
+              ]
+            }
+          ]
+        },
+        "tiles_010": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "matches": [
+            {
+              "target": 0,
+              "box_iou": 0.8919990765695089,
+              "score": 0.5746698379516602,
+              "box": [
+                779.9279174804688,
+                433.62049102783203,
+                802.2740631103516,
+                459.4869384765625
+              ]
+            },
+            {
+              "target": 1,
+              "box_iou": 0.9209568290694016,
+              "score": 0.14004898071289062,
+              "box": [
+                722.4172210693359,
+                505.3206558227539,
+                746.3773956298828,
+                533.463134765625
+              ]
+            }
+          ]
+        },
+        "both_010": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "matches": [
+            {
+              "target": 0,
+              "box_iou": 0.8919990765695089,
+              "score": 0.5746698379516602,
+              "box": [
+                779.9279174804688,
+                433.62049102783203,
+                802.2740631103516,
+                459.4869384765625
+              ]
+            },
+            {
+              "target": 1,
+              "box_iou": 0.9209568290694016,
+              "score": 0.14004898071289062,
+              "box": [
+                722.4172210693359,
+                505.3206558227539,
+                746.3773956298828,
+                533.463134765625
+              ]
+            }
+          ]
+        },
+        "whole_roi_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "matches": []
+        },
+        "edge_template": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/cup_radius_20261022/observation/rgb.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "whole_roi_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "edge_template": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/live_five_visual_prompts_20261022/validation_capture/frame_001.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "whole_roi_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "edge_template": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "visual_prompt_library/images/live_table_20261022.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "whole_roi_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "edge_template": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/white_bowl_20261030/reference/frame_001.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "whole_roi_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "edge_template": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/two_bowls_live_20261028/during_green/frame_001.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "whole_roi_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "edge_template": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "image/raw1.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "whole_roi_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "edge_template": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/clear_table_execute_request_20261022/after_motion/frame_001.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/clear_table_live/20261010_pCnsvN/after_first_place/rgb.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/clear_table_live/20261010_pCnsvN/after_measurement/rgb.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/clear_table_live/20261010_pCnsvN/bowl12_initial/rgb.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/clear_table_live/20261010_pCnsvN/bowl_cup_initial/rgb.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/continuous_table_20261030/before_recovery/rgb.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/five_zone_20260928/initial_observation_2/rgb.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/five_zone_20260928/left_upper_stopped_2/rgb.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/live_debug_20261030/after_green_capture_2/rgb.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/live_demo_20260927_gjgip1/initial_observation/rgb.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/live_new_config_20261115_execute/round_0001/camera_rgb.jpg",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/live_new_config_20261115_execute/round_0002/camera_rgb.jpg",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/live_new_config_20261115_execute/round_0005/camera_rgb.jpg",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/planning_diagnosis_20260923/observation/rgb.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/rim_geometry_20260923/frame01/rgb.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/table_roi_update_20260928/after/rgb.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "debug_output/yolo_check_20260929_153454/rgb.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "image/full_frame_initial.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    },
+    {
+      "path": "image/raw.png",
+      "group": "negative",
+      "tests": {
+        "aperture": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_025": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "tiles_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        },
+        "both_010": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "matches": []
+        }
+      }
+    }
+  ]
+}

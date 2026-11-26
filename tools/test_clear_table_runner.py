@@ -17,7 +17,7 @@ def snapshot(table, number):
                 physical=vision['objects'], tray=vision['tray'])
 
 
-def test_compensated_round_sends_only_the_unchanged_bound_contact(monkeypatch, tmp_path):
+def test_compensated_round_keeps_contacts_for_candidate_specific_recompute(monkeypatch, tmp_path):
     config = synthetic_config()
     config.update(known_bowl_radii=[.075], compensate_bowl_xy=True)
     table = SyntheticTable(config, 'normal')
@@ -30,7 +30,8 @@ def test_compensated_round_sends_only_the_unchanged_bound_contact(monkeypatch, t
     assert code == 0, result
     assert len(selected) == 1
     candidates = selected[0]['objects'][0]['candidates']
-    assert len(candidates) == 1 and candidates[0]['candidate_id'] == 0
+    assert len(candidates) == 2
+    assert [candidate['candidate_id'] for candidate in candidates] == [0, 1]
     assert candidates[0]['orientation'] == [0., 1., 0., 0.]
     assert candidates[0]['position'] in scene['positions']
     assert not result['rounds'][0]['statuses']['grasp_executor']['command_attempted']
@@ -93,6 +94,8 @@ def test_clear_table_preview_selects_only_one_without_claiming_or_occupying(monk
     assert result['motion_completed_count'] == result['verified_placed_count'] == 0
     assert result['used_positions'] == [] and result['last_placement'] is None
     assert not any('position_control' in command[0] for command in commands)
+    verification = json.loads((tmp_path / 'output' / 'round_0001' / 'verification.json').read_text())
+    assert verification['passed'] and verification['command_attempted'] is False
 
 
 def test_successful_clear_table_needs_no_failure_retries(monkeypatch, tmp_path):
@@ -140,7 +143,7 @@ def test_post_action_uncertainty_stops_before_second_pick(monkeypatch, tmp_path)
     config = synthetic_config()
     scene = snapshot(SyntheticTable(config, 'unverified'), 1)
     code, result, _, selected = run_fake(monkeypatch, tmp_path, [scene], True, clear_table=config)
-    assert code == 1 and result['outcome'] == 'partial' and result['error'] == 'placement_unverified'
+    assert code == 1 and result['outcome'] == 'partial' and result['error'] == 'placed_source_reappeared'
     assert len(selected) == result['motion_completed_count'] == 1
     assert result['verified_placed_count'] == 0 and result['last_placement'] is not None
 

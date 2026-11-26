@@ -3,7 +3,7 @@ import math
 import numpy as np
 
 
-def choose_grid_slot(tray, objects, used_slots, config, *, incoming_radius, remaining_radii):
+def enumerate_grid_slots(tray, objects, used_slots, config, *, incoming_radius, remaining_radii):
     from .tray_utils import _disk_inside_polygon, _number
     if any(not isinstance(key, str) or not key.startswith('grid:') for key in used_slots):
         raise ValueError('invalid_tray:used_grid_slot')
@@ -39,19 +39,60 @@ def choose_grid_slot(tray, objects, used_slots, config, *, incoming_radius, rema
     uv, xy = candidates(radius)
     if not len(uv):
         return None
+    # Distance from the reserved disk to the limiting boundary: both the
+    # measured usable rectangle and the actual visible outline constrain it.
+    # Vectorize polygon distances so edge ranking adds bounded, small cost.
+    edge_gaps = np.min(half - np.abs(uv), axis=1) - radius
+    polygon = tray.get('observed_polygon_xy')
+    if polygon is not None:
+        vertices = np.asarray(polygon, dtype=float)
+        for a, b in zip(vertices, np.roll(vertices, -1, axis=0)):
+            delta = b-a
+            projection = np.clip((xy-a) @ delta / np.dot(delta, delta), 0., 1.)
+            distances = np.linalg.norm(xy-(a+projection[:, None]*delta), axis=1)-radius
+            edge_gaps = np.minimum(edge_gaps, distances)
     # Leave as many feasible positions as possible for the largest remaining
     # bowl. This is a bounded heuristic, not a promise of globally optimal packing.
     future = candidates(remaining[0])[1] if remaining else np.empty((0, 2))
-    best = None
-    for local, world in zip(uv, xy):
+    results = []
+    for local, world, edge_gap in zip(uv, xy, edge_gaps):
         key = 'grid:' + ':'.join(f'{v:.6f}' for v in local)
         if key in used_slots:
             continue
         free = int(np.sum(np.linalg.norm(future - world, axis=1)
                           > radius + remaining[0] + config['clearance'])) if remaining else 0
-        # Prefer an end of the long axis, with clearance on the narrow axis.
-        score = (free, abs(float(local[0])), -abs(float(local[1])), -float(local[0]))
-        if best is None or score > best[0]:
-            best = score, dict(id=key, uv=local.tolist(), xy=world.tolist(),
-                              reserved_radius=radius, remaining_candidate_count=free)
-    return best[1] if best else None
+        # Leave room for the next bowl first; then approach an allowed edge.
+        # At equal edge clearance, prefer corners rather than the narrow-axis
+        # centre. Quantization prevents float noise from choosing arbitrary sides.
+        score = (free, -round(float(edge_gap), 6), round(float(local @ local), 8),
+                 abs(float(local[0])), -float(local[0]), -float(local[1]))
+        results.append((score, dict(id=key, uv=local.tolist(), xy=world.tolist(),
+                                    reserved_radius=radius, remaining_candidate_count=free,
+                                    boundary_clearance=float(edge_gap))))
+    results.sort(key=lambda item: item[0], reverse=True)
+    return [item[1] for item in results]
+
+
+def choose_grid_slot(tray, objects, used_slots, config, *, incoming_radius, remaining_radii):
+    slots = enumerate_grid_slots(tray, objects, used_slots, config,
+                                 incoming_radius=incoming_radius,
+                                 remaining_radii=remaining_radii)
+    return slots[0] if slots else None
+
+
+def distributed_slots(slots, limit):
+    """Keep the local preference, then spread the bounded Agent menu spatially.
+
+    Only sampling changes. Every entry already passed the original geometry
+    checks; the legacy automatic runner continues using the original ordering.
+    """
+    remaining = list(slots or [])
+    if not remaining or limit < 1:
+        return []
+    selected = [remaining.pop(0)]
+    while remaining and len(selected) < limit:
+        index = max(range(len(remaining)), key=lambda i: min(
+            sum((a-b)**2 for a, b in zip(remaining[i]['uv'], chosen['uv']))
+            for chosen in selected))
+        selected.append(remaining.pop(index))
+    return selected

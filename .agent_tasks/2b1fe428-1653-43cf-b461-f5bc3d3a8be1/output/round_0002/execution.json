@@ -1,0 +1,21 @@
+{
+  "status": "success",
+  "task_id": "ad97df15eb7943d49de6b1d4766404b7",
+  "observation_id": "ad97df15eb7943d49de6b1d4766404b7/round_0002",
+  "source_stamp_ns": 1793361078203128064,
+  "object_id": 1,
+  "candidate_id": 0,
+  "object_count": 1,
+  "completed_count": 1,
+  "candidate_attempt_count": 1,
+  "candidate_failures": [],
+  "command_attempted": true,
+  "failed_step": "",
+  "reason": "",
+  "stop_error": "",
+  "backend": "moveit",
+  "plan_only": false,
+  "grasp_verified": false,
+  "placement_verified": false,
+  "gripper_feedback": "target_state_confirmed"
+}

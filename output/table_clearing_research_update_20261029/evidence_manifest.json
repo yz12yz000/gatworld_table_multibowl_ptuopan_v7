@@ -1,0 +1,280 @@
+{
+  "scope": "This session: 2026-10-18 through 2026-10-28",
+  "assets": [
+    {
+      "file": "assets/hero.png",
+      "source": "/home/rob/table_clean_ws/debug_output/live_five_visual_prompts_20261022/capture/frame_001.png",
+      "source_sha256": "d6620111ef1036468675778c3d2b4cf5338ef83c4028b62d993e0c1ab99ad511",
+      "display_crop_xyxy": [
+        0,
+        240,
+        1010,
+        800
+      ],
+      "conceptual": false,
+      "processing": "Display crop only; no semantic changes",
+      "sha256": "e14cd3b83c9b01fc39659d68a8599517b7e8e6ba422a9bba9dbe26827a576190"
+    },
+    {
+      "file": "assets/roles_display.png",
+      "source": "/home/rob/table_clean_ws/output/table_clearing_research_update_20261029/assets/concept_responsibilities.png",
+      "source_sha256": "05c92b762151d98b128d620fd6644f9b3710236c50b50581c3a1e2e0105ccfb4",
+      "display_crop_xyxy": [
+        0,
+        130,
+        1672,
+        790
+      ],
+      "conceptual": true,
+      "processing": "Display crop only; no semantic changes",
+      "sha256": "28e49de921035d636a44745666c3a4e1ae4a995e826e9a6a6aaccf94baf03153"
+    },
+    {
+      "file": "assets/role_agent.png",
+      "source": "/home/rob/table_clean_ws/output/table_clearing_research_update_20261029/assets/concept_responsibilities.png",
+      "source_sha256": "05c92b762151d98b128d620fd6644f9b3710236c50b50581c3a1e2e0105ccfb4",
+      "display_crop_xyxy": [
+        0,
+        310,
+        550,
+        790
+      ],
+      "conceptual": true,
+      "processing": "Display crop only; no semantic changes",
+      "sha256": "81c0c94e075db5ac9ea02a4e4fa9e68f6fe1c2a0eece36cbe0c95f574f74295f"
+    },
+    {
+      "file": "assets/role_symbolic.png",
+      "source": "/home/rob/table_clean_ws/output/table_clearing_research_update_20261029/assets/concept_responsibilities.png",
+      "source_sha256": "05c92b762151d98b128d620fd6644f9b3710236c50b50581c3a1e2e0105ccfb4",
+      "display_crop_xyxy": [
+        560,
+        330,
+        1110,
+        790
+      ],
+      "conceptual": true,
+      "processing": "Display crop only; no semantic changes",
+      "sha256": "02dbb5f531dfbd8fcf769a2185eec6c75831a43fddb9ad6dd4eb28b387ed0bde"
+    },
+    {
+      "file": "assets/role_executor.png",
+      "source": "/home/rob/table_clean_ws/output/table_clearing_research_update_20261029/assets/concept_responsibilities.png",
+      "source_sha256": "05c92b762151d98b128d620fd6644f9b3710236c50b50581c3a1e2e0105ccfb4",
+      "display_crop_xyxy": [
+        1120,
+        140,
+        1672,
+        790
+      ],
+      "conceptual": true,
+      "processing": "Display crop only; no semantic changes",
+      "sha256": "e6e8c0267bfe2e50d4318ad056563dcb67efd9599f36c984714868c8daf80505"
+    },
+    {
+      "file": "assets/features_display.png",
+      "source": "/home/rob/table_clean_ws/output/table_clearing_research_update_20261029/assets/concept_visual_prompts.png",
+      "source_sha256": "3cadf59129076a6f265763a8e440a3f30bcb4a068bb9aad1109db6ff2ae9c353",
+      "display_crop_xyxy": [
+        430,
+        175,
+        925,
+        815
+      ],
+      "conceptual": true,
+      "processing": "Display crop only; no semantic changes",
+      "sha256": "923d05a73e23fd3999c0d05db3da1e89067c001bc469b266923cc54597485039"
+    },
+    {
+      "file": "assets/reference_scene.png",
+      "source": "/home/rob/table_clean_ws/visual_prompt_library/images/live_table_20261022.png",
+      "source_sha256": "9f65858ea99060c708863977f07f34e2098aeb27ecb417113f18061fe8cf2d72",
+      "display_crop_xyxy": [
+        330,
+        375,
+        930,
+        595
+      ],
+      "conceptual": false,
+      "processing": "Display crop only; no semantic changes",
+      "sha256": "7c2268702d7cc95872ba0a10ecfceaadcedd5450f8e4015e985628a7c970609c"
+    },
+    {
+      "file": "assets/live_joint.png",
+      "source": "/home/rob/table_clean_ws/debug_output/live_five_visual_prompts_20261022/results/image_001/table_2x.png",
+      "source_sha256": "4dadabf22ded2d4d4cd7a644ac5ef26d4312555bcc6b002b7d5b1ba2a1a335fd",
+      "display_crop_xyxy": null,
+      "conceptual": false,
+      "processing": "Display crop only; no semantic changes",
+      "sha256": "a205cfe5f491bd4b1c8c0ee7f4b460def8b52950d32fb0b1ad51517de930d1c2"
+    },
+    {
+      "file": "assets/comparison_before.png",
+      "source": "/home/rob/table_clean_ws/debug_output/bowl_tray_comparison_20261019/image_1/roi/current_pair/full_overlay.png",
+      "source_sha256": "43ac7661e7cd013d88505864864597f740976a95b6bef0a59e21b5570ea7469f",
+      "display_crop_xyxy": [
+        340,
+        380,
+        930,
+        610
+      ],
+      "conceptual": false,
+      "processing": "Display crop only; no semantic changes",
+      "sha256": "4216a68b20620ef352570f2bab3ccc8bcf1b5955f1897416b0da4f31e492de7e"
+    },
+    {
+      "file": "assets/comparison_after.png",
+      "source": "/home/rob/table_clean_ws/debug_output/yoloe_joint_validation_20261022/gray/image_001/overlay.png",
+      "source_sha256": "9ff5cb70aba8268048431fc0948717312ae1c040bf10a440ad953f6dca143cde",
+      "display_crop_xyxy": [
+        340,
+        380,
+        930,
+        610
+      ],
+      "conceptual": false,
+      "processing": "Display crop only; no semantic changes",
+      "sha256": "26f73e78a16428d61d5837d2060b3b9889b9ec9970a7bd4921a5f480c3d65b80"
+    },
+    {
+      "file": "assets/grasp_detail.png",
+      "source": "/home/rob/table_clean_ws/debug_output/place_execution/20261022_181955/round_0001/grasp_pose_overlay.png",
+      "source_sha256": "5fe81fa4d675aca7dc627a32d7c0c2872525c8a37f0f2c47bf4eec0923039b7e",
+      "display_crop_xyxy": [
+        545,
+        430,
+        710,
+        575
+      ],
+      "conceptual": false,
+      "processing": "Display crop only; no semantic changes",
+      "sha256": "2b247ba3f3800bc91aa7ccb5a31d57f5cb1c8116c273669b534152f3c749bf01"
+    },
+    {
+      "file": "assets/placed_detail.png",
+      "source": "/home/rob/table_clean_ws/debug_output/place_execution/20261022_181955/round_0005/detection_overlay.png",
+      "source_sha256": "89b3f028f1e687c7f59f81ef1329dcdc300f95c7e8d42fc85fe8649de99e4189",
+      "display_crop_xyxy": [
+        340,
+        375,
+        600,
+        580
+      ],
+      "conceptual": false,
+      "processing": "Display crop only; no semantic changes",
+      "sha256": "064f4261521f9662bbabd89f6e10a0a35965c712c83566933d4f08efd6a35630"
+    },
+    {
+      "file": "assets/trial_before.png",
+      "source": "/home/rob/table_clean_ws/debug_output/place_execution/20261022_181955/round_0001/detection_overlay.png",
+      "source_sha256": "d924ec400595c516a9afa79a16974a825910c3d15859a1572cc63622afd3f72b",
+      "display_crop_xyxy": [
+        330,
+        370,
+        930,
+        610
+      ],
+      "conceptual": false,
+      "processing": "Display crop only; no semantic changes",
+      "sha256": "a822ab39bf435849c3a490f46369c155de12b732a3e301b2cb7abfb8c205d237"
+    },
+    {
+      "file": "assets/trial_after.png",
+      "source": "/home/rob/table_clean_ws/debug_output/place_execution/20261022_181955/round_0005/detection_overlay.png",
+      "source_sha256": "89b3f028f1e687c7f59f81ef1329dcdc300f95c7e8d42fc85fe8649de99e4189",
+      "display_crop_xyxy": [
+        330,
+        370,
+        930,
+        610
+      ],
+      "conceptual": false,
+      "processing": "Display crop only; no semantic changes",
+      "sha256": "a6f95686cfbb4a422331ec0cbbe05448f0c10c13cd1589b5b93b859ff48c4389"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Table Clearing with Grounded Planning and Visual Prompts",
+      "speaker_notes": "这次我主要改了两部分。第一部分是任务规划和机器人执行之间的接口，让每个选择都能对应当前场景里的真实物体和可行位置。第二部分是视觉提示库，让现场更换托盘和容器以后，感知还能接入同一套抓放流程。",
+      "evidence_sources": [
+        "inplement_table.md",
+        "inplement_edu.md",
+        "debug_output/live_five_visual_prompts_20261022/capture/frame_001.png"
+      ]
+    },
+    {
+      "slide": 2,
+      "title": "Ground Task Intent Through Explicit Responsibilities",
+      "speaker_notes": "Agent 负责表达目标和选择优先级，symbolic 层把这些意图落到当前可操作的物体、抓法和空位上，执行器再检查路径并完成动作。这样高层决策可以扩展，同时几何和运动检查仍由本地程序负责。第一版已经接通策略接口，逐轮看图选择是后续设计。",
+      "evidence_sources": [
+        "inplement_table.md",
+        "tools/table_agent_protocol.py",
+        "tools/place_rounds.py",
+        "6_GAT_Edu/gat-arm-minimal/修改方法.md"
+      ]
+    },
+    {
+      "slide": 3,
+      "title": "Generate, Check, Execute, and Confirm One Action",
+      "speaker_notes": "本地先根据物体几何和托盘占用生成候选，再检查完整抓放路径。更换抓法时，放置补偿也跟着重新计算，失败组合会被记录。动作之后回到初始位置重新观察，确认源物体离开、目标位置新增占用，才更新状态并处理下一只。",
+      "evidence_sources": [
+        "tools/place_rounds.py",
+        "src/grasp_executor/grasp_executor/candidates.py",
+        "debug_output/place_execution/20261022_181955/result.json"
+      ]
+    },
+    {
+      "slide": 4,
+      "title": "Adapt Perception with a Versioned Visual Prompt Library",
+      "speaker_notes": "原来的托盘提示和花纹外观绑定，更换托盘以后识别就不稳定。我把参考照片、标注和类别统一管理，用 YOLOE 提取视觉特征并保存成固定模型。运行时一次识别桌面物体，再把掩膜还原到原图接入深度。新增物体可以按同样方式生成新版本，也方便比较和回退。",
+      "evidence_sources": [
+        "tools/build_table_visual_prompt.py",
+        "visual_prompt_library/images/live_table_20261022.png",
+        "src/yolo_vision/models/visual_prompt_releases/live_five_v001/manifest.json",
+        "debug_output/live_five_visual_prompts_20261022/results/image_001/scene.json"
+      ]
+    },
+    {
+      "slide": 5,
+      "title": "A Scene-Specific Configuration Recovers Gray-Tray Detection",
+      "speaker_notes": "这两幅结果来自同一张保存图像。旧配置没有检出灰托盘，适配后的配置检出了托盘，并多输出了一个碗。这个结果支持新的现场配置有效，但分辨率和裁剪也发生了变化，所以目前属于配置级比较；套叠物体和小物体仍需要进一步验证。",
+      "evidence_sources": [
+        "debug_output/bowl_tray_comparison_20261019/README.md",
+        "debug_output/bowl_tray_comparison_20261019/image_1/roi/current_bowl/result.json",
+        "debug_output/yoloe_joint_validation_20261022/gray/image_001/scene.json"
+      ]
+    },
+    {
+      "slide": 6,
+      "title": "Extend the Same Perception Interface to Tableware",
+      "speaker_notes": "同一套提示方法后来扩展到杯子、盘子和勺子。现场结果中盘子仍被识别成碗，因此任务层把相应容器接入共同的碗沿抓取流程，再由几何检查决定是否可执行。后两帧预测约一秒半。勺子目前只用于识别和避让，还没有对应的抓取方法。",
+      "evidence_sources": [
+        "debug_output/live_five_visual_prompts_20261022/summary.csv",
+        "debug_output/live_five_visual_prompts_20261022/README.md",
+        "debug_output/live_containers_20261022/README.md",
+        "docs/杯口尺寸范围与恢复.md"
+      ]
+    },
+    {
+      "slide": 7,
+      "title": "Hardware Evidence: One Confirmed Placement, Then a Planning Stop",
+      "speaker_notes": "这次实机先把绿色碗放进托盘，观察确认后才处理杯子。杯子虽然有三维抓取候选，但接近姿态没有求出 IK，因此没有发出这一次抓取动作，整项任务记为部分完成。这个案例说明系统能够保留已经确认的进展，同时把剩余问题定位到运动规划阶段。",
+      "evidence_sources": [
+        "debug_output/place_execution/20261022_181955/result.json",
+        "debug_output/place_execution/20261022_181955/round_0001/detection_overlay.png",
+        "debug_output/place_execution/20261022_181955/round_0005/detection_overlay.png"
+      ]
+    },
+    {
+      "slide": 8,
+      "title": "Implementation Gains and the Next Validation Step",
+      "speaker_notes": "这轮更新主要提高了三件事：任务到动作的对应更明确，现场视觉适配更容易复现，执行结果也能逐步核对。下一步先用已经改成本地调用的 Agent 接入逐轮选择，再在独立场景里测识别、落点和任务完成情况。目前已有局部成功的实机证据，整体稳定性还需要系统实验。",
+      "evidence_sources": [
+        "6_GAT_Edu/gat_local/docs/LOCAL_DEBUG.md",
+        "6_GAT_Edu/gat-arm-minimal/修改方法.md"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+RESEARCH UPDATE · 29 OCTOBER 2026
+
+
+
+Tabletop clearing
+Symbolic planning vs. Agent-guided planning
+
+
+Transfer the bowls
+from the table into the tray.
+
+SYMBOLIC PLANNER
+
+Select the next object and
+placement using fixed rules.
+
+AGENT-GUIDED PLANNER
+
+Arrange the remaining objects
+and execute the first.
+
+                                          Single camera · Static tabletop · Observation at home
+
+TABLETOP CLEARING / METHOD COMPARISON                                                             01 / 07
+METHOD 01 · SYMBOLIC PLANNING
+
+
+
+Rule-based sequential placement
+Choose the next action using geometry and a predefined ranking.
+
+01    Estimate the scene
+      Object sizes, tray geometry, and occupancy.
+
+02    Prioritize the largest bowl
+      Select the next object using a fixed rule.
+
+03    Rank feasible placements
+      Leave space for the next bowl; prefer edges.
+
+04    Execute and observe again
+      Repeat the same rule on the updated scene.
+
+                                                                             Method illustration
+
+One-step lookahead preserves feasible positions for the next-largest bowl.
+
+TABLETOP CLEARING / METHOD COMPARISON                                                   02 / 07
+METHOD 02 · AGENT-GUIDED PLANNING
+
+
+
+Arrange the remaining objects
+Input: RGB images + object geometry + tray occupancy + feasible placement candidates
+
+
+
+
+Method illustration · translucent bowls indicate proposed destinations
+
+
+1 Propose an ordered layout                                              2 Validate and execute one          3 Observe and replan
+Assign positions and order                                               Validate the full layout locally;   Return home, update occupancy,
+for all remaining actionable objects.                                    execute only the first object.      and arrange the remaining objects.
+TABLETOP CLEARING / METHOD COMPARISON                                                                                                             03 / 07
+COMPARISON 01 · RECORDED-SCENE REPLAY
+
+
+
+Same first action, different planning scope
+Both methods receive the same two-bowl scene and geometric configuration.
+
+SYMBOLIC PLANNER                                            AGENT-GUIDED PLANNER
+
+
+
+
+                          1                                                    1
+
+                                                                   2
+
+
+
+
+1 Green bowl: next action                                   1 Green bowl            2 Light bowl
+Future space is evaluated by the ranking score.             The second destination is explicitly proposed.
+                                                            Only the first object is passed to the executor.
+
+   Identical first placement; the Agent also specifies the remaining arrangement.
+TABLETOP CLEARING / METHOD COMPARISON                                                                          04 / 07
+COMPARISON 02 · RECORDED-SCENE REPLAY
+
+
+
+Different placements in an occupied tray
+The green bowl is already in the tray; both methods select the remaining light bowl.
+
+SYMBOLIC PLANNER                                            AGENT-GUIDED PLANNER
+
+
+
+
+            S
+
+
+                                                                   A
+
+
+
+
+224.2 mm                                                    257.8 mm
+Planned bowl-center separation                              Planned bowl-center separation
+
+Required minimum: 156.9 mm                              +33.6 mm separation with the Agent-selected placement
+
+TABLETOP CLEARING / METHOD COMPARISON                                                                    05 / 07
+COMPARISON · DECISION LOGIC AND RESULTS
+
+
+
+How the two planning methods differ
+The decision layer changes; the perception and motion pipeline is shared.
+
+DIMENSION                               SYMBOLIC PLANNER                    AGENT-GUIDED PLANNER
+
+
+Object order                            Predefined priority                 Agent-selected order
+
+Future arrangement                      One-step spatial lookahead          Explicit remaining-object layout
+
+Placement choice                        Fixed candidate ranking             Scene-conditioned selection
+
+New observation                         Reapply ranking rules               Regenerate the remaining layout
+
+Initial scene                           Green bowl at the selected corner   Same action + second destination
+
+Occupied tray                           224.2 mm center separation          257.8 mm center separation
+
+
+Shared: perception · geometry · grasp generation · motion execution
+
+TABLETOP CLEARING / METHOD COMPARISON                                                                          06 / 07
+CONCLUSION · A COMBINED PLANNING APPROACH
+
+
+
+Agent reasoning with symbolic execution
+Whole-layout reasoning with observation-driven, one-object execution.
+
+
+Agent
+Determines the arrangement
+and execution order.
+Symbolic model
+Supplies geometry, feasible placements,
+and grasp candidates.
+Robot
+Executes one object, then returns
+for the next observation.
+
+Plan the arrangement. Execute one. Update from observation.
+TABLETOP CLEARING / METHOD COMPARISON                                   07 / 07
+

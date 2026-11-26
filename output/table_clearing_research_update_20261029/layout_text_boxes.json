@@ -1,0 +1,1267 @@
+[
+  {
+    "slide": 1,
+    "text": "RESEARCH UPDATE",
+    "box": [
+      0.75,
+      0.32,
+      11.6,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 1,
+    "text": "",
+    "box": [
+      0.6,
+      0.78,
+      12.15,
+      0.84
+    ],
+    "font_size": 30
+  },
+  {
+    "slide": 1,
+    "text": "Implementation & experiments · 18–28 Oct 2026",
+    "box": [
+      0.6,
+      7.21,
+      11.6,
+      0.17
+    ],
+    "font_size": 8.5
+  },
+  {
+    "slide": 1,
+    "text": "01 / 08",
+    "box": [
+      12.07,
+      7.19,
+      0.66,
+      0.2
+    ],
+    "font_size": 9
+  },
+  {
+    "slide": 1,
+    "text": "Table Clearing",
+    "box": [
+      0.65,
+      1.03,
+      5.25,
+      0.58
+    ],
+    "font_size": 38
+  },
+  {
+    "slide": 1,
+    "text": "with Grounded Planning\nand Visual Prompts",
+    "box": [
+      0.65,
+      1.8,
+      5.2,
+      1.2
+    ],
+    "font_size": 29
+  },
+  {
+    "slide": 1,
+    "text": "Implementation Updates\nand Experimental Evidence",
+    "box": [
+      0.65,
+      3.25,
+      4.8,
+      0.65
+    ],
+    "font_size": 18
+  },
+  {
+    "slide": 1,
+    "text": "Grounded task–execution interfaces",
+    "box": [
+      0.65,
+      4.52,
+      5.0,
+      0.45
+    ],
+    "font_size": 17
+  },
+  {
+    "slide": 1,
+    "text": "Scene-specific visual prompt adaptation",
+    "box": [
+      0.65,
+      5.11,
+      5.0,
+      0.65
+    ],
+    "font_size": 17
+  },
+  {
+    "slide": 1,
+    "text": "RECORDED ROBOT WORKSPACE",
+    "box": [
+      6.12,
+      6.24,
+      6.4,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 1,
+    "text": "How do task choices remain grounded in a changing tabletop scene?",
+    "box": [
+      0.78,
+      6.635000000000001,
+      11.9,
+      0.43
+    ],
+    "font_size": 16
+  },
+  {
+    "slide": 2,
+    "text": "METHOD 01 · DIVISION OF RESPONSIBILITY",
+    "box": [
+      0.75,
+      0.32,
+      11.6,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 2,
+    "text": "Ground task intent through explicit responsibilities",
+    "box": [
+      0.6,
+      0.78,
+      12.15,
+      0.84
+    ],
+    "font_size": 30
+  },
+  {
+    "slide": 2,
+    "text": "Implementation & experiments · 18–28 Oct 2026",
+    "box": [
+      0.6,
+      7.21,
+      11.6,
+      0.17
+    ],
+    "font_size": 8.5
+  },
+  {
+    "slide": 2,
+    "text": "02 / 08",
+    "box": [
+      12.07,
+      7.19,
+      0.66,
+      0.2
+    ],
+    "font_size": 9
+  },
+  {
+    "slide": 2,
+    "text": "CONCEPTUAL ILLUSTRATION",
+    "box": [
+      0.66,
+      1.62,
+      3.0,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 2,
+    "text": "Agent",
+    "box": [
+      0.7,
+      4.67,
+      3.7,
+      0.35
+    ],
+    "font_size": 21
+  },
+  {
+    "slide": 2,
+    "text": "Goal, priority,\nbounded choices",
+    "box": [
+      0.7,
+      5.12,
+      3.7,
+      0.67
+    ],
+    "font_size": 18
+  },
+  {
+    "slide": 2,
+    "text": "Task policy / valid references",
+    "box": [
+      0.7,
+      5.95,
+      3.7,
+      0.3
+    ],
+    "font_size": 12
+  },
+  {
+    "slide": 2,
+    "text": "Symbolic layer",
+    "box": [
+      4.85,
+      4.67,
+      3.7,
+      0.35
+    ],
+    "font_size": 21
+  },
+  {
+    "slide": 2,
+    "text": "Measured state,\nadmissible actions",
+    "box": [
+      4.85,
+      5.12,
+      3.7,
+      0.67
+    ],
+    "font_size": 18
+  },
+  {
+    "slide": 2,
+    "text": "Object–grasp–slot candidates",
+    "box": [
+      4.85,
+      5.95,
+      3.7,
+      0.3
+    ],
+    "font_size": 12
+  },
+  {
+    "slide": 2,
+    "text": "Executor",
+    "box": [
+      9.0,
+      4.67,
+      3.7,
+      0.35
+    ],
+    "font_size": 21
+  },
+  {
+    "slide": 2,
+    "text": "Full-path planning,\nmonitored motion",
+    "box": [
+      9.0,
+      5.12,
+      3.7,
+      0.67
+    ],
+    "font_size": 18
+  },
+  {
+    "slide": 2,
+    "text": "Execution / return-home status",
+    "box": [
+      9.0,
+      5.95,
+      3.7,
+      0.3
+    ],
+    "font_size": 12
+  },
+  {
+    "slide": 2,
+    "text": "Resolve semantic choices against the current observation before execution.",
+    "box": [
+      0.78,
+      6.4750000000000005,
+      11.9,
+      0.43
+    ],
+    "font_size": 16
+  },
+  {
+    "slide": 2,
+    "text": "Implemented: task-policy interface. Proposed: per-round VLM choice. Illustration shows the intended responsibility split.",
+    "box": [
+      0.6,
+      6.86,
+      12.1,
+      0.2
+    ],
+    "font_size": 10.5
+  },
+  {
+    "slide": 3,
+    "text": "METHOD 01 · PLANNING AND STATE UPDATES",
+    "box": [
+      0.75,
+      0.32,
+      11.6,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 3,
+    "text": "Generate, check, execute, and confirm one action",
+    "box": [
+      0.6,
+      0.78,
+      12.15,
+      0.84
+    ],
+    "font_size": 30
+  },
+  {
+    "slide": 3,
+    "text": "Implementation & experiments · 18–28 Oct 2026",
+    "box": [
+      0.6,
+      7.21,
+      11.6,
+      0.17
+    ],
+    "font_size": 8.5
+  },
+  {
+    "slide": 3,
+    "text": "03 / 08",
+    "box": [
+      12.07,
+      7.19,
+      0.66,
+      0.2
+    ],
+    "font_size": 9
+  },
+  {
+    "slide": 3,
+    "text": "GROUNDED ACTION",
+    "box": [
+      0.67,
+      1.78,
+      3.0,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 3,
+    "text": "OBSERVED EFFECT",
+    "box": [
+      3.94,
+      1.78,
+      3.0,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 3,
+    "text": "Measured rim contact\nand tool orientation",
+    "box": [
+      0.67,
+      4.98,
+      3.0,
+      0.66
+    ],
+    "font_size": 16
+  },
+  {
+    "slide": 3,
+    "text": "New tray occupancy\nafter returning home",
+    "box": [
+      3.94,
+      4.98,
+      3.0,
+      0.66
+    ],
+    "font_size": 16
+  },
+  {
+    "slide": 3,
+    "text": "Real target overlay; not evidence\nof physical finger contact.",
+    "box": [
+      0.67,
+      5.81,
+      6.2,
+      0.4
+    ],
+    "font_size": 11
+  },
+  {
+    "slide": 3,
+    "text": "Ground the state",
+    "box": [
+      7.45,
+      1.86,
+      5.1,
+      0.3
+    ],
+    "font_size": 18
+  },
+  {
+    "slide": 3,
+    "text": "Object geometry, occupancy,\nand observation identity.",
+    "box": [
+      7.45,
+      2.2800000000000002,
+      5.1,
+      0.7
+    ],
+    "font_size": 17
+  },
+  {
+    "slide": 3,
+    "text": "Validate each candidate",
+    "box": [
+      7.45,
+      3.18,
+      5.1,
+      0.3
+    ],
+    "font_size": 18
+  },
+  {
+    "slide": 3,
+    "text": "Check the full path; recompute\nrelease compensation; record failures.",
+    "box": [
+      7.45,
+      3.6,
+      5.1,
+      0.7
+    ],
+    "font_size": 17
+  },
+  {
+    "slide": 3,
+    "text": "Confirm the effect",
+    "box": [
+      7.45,
+      4.66,
+      5.1,
+      0.3
+    ],
+    "font_size": 18
+  },
+  {
+    "slide": 3,
+    "text": "Reobserve source and destination;\nupdate state after confirmation.",
+    "box": [
+      7.45,
+      5.08,
+      5.1,
+      0.7
+    ],
+    "font_size": 17
+  },
+  {
+    "slide": 3,
+    "text": "Task progress follows observed effects, not only command completion.",
+    "box": [
+      0.78,
+      6.4750000000000005,
+      11.9,
+      0.43
+    ],
+    "font_size": 16
+  },
+  {
+    "slide": 3,
+    "text": "Symbolic layer: explicit state, candidate constraints, and an execution state machine. Recorded images: 22 Oct 2026.",
+    "box": [
+      0.6,
+      6.86,
+      12.1,
+      0.2
+    ],
+    "font_size": 10.5
+  },
+  {
+    "slide": 4,
+    "text": "METHOD 02 · VERSIONED SCENE ADAPTATION",
+    "box": [
+      0.75,
+      0.32,
+      11.6,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 4,
+    "text": "Adapt perception with a visual prompt library",
+    "box": [
+      0.6,
+      0.78,
+      12.15,
+      0.84
+    ],
+    "font_size": 30
+  },
+  {
+    "slide": 4,
+    "text": "Implementation & experiments · 18–28 Oct 2026",
+    "box": [
+      0.6,
+      7.21,
+      11.6,
+      0.17
+    ],
+    "font_size": 8.5
+  },
+  {
+    "slide": 4,
+    "text": "04 / 08",
+    "box": [
+      12.07,
+      7.19,
+      0.66,
+      0.2
+    ],
+    "font_size": 9
+  },
+  {
+    "slide": 4,
+    "text": "01 / REFERENCE SCENE",
+    "box": [
+      0.67,
+      1.77,
+      3.6,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 4,
+    "text": "02 / FIXED VISUAL FEATURES",
+    "box": [
+      4.65,
+      1.77,
+      3.8,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 4,
+    "text": "03 / JOINT PERCEPTION",
+    "box": [
+      8.98,
+      1.77,
+      3.8,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 4,
+    "text": "Real reference image",
+    "box": [
+      0.67,
+      4.86,
+      3.6,
+      0.23
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 4,
+    "text": "Conceptual illustration",
+    "box": [
+      4.83,
+      5.04,
+      3.3,
+      0.23
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 4,
+    "text": "Real segmentation result",
+    "box": [
+      8.88,
+      4.86,
+      3.8,
+      0.23
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 4,
+    "text": "Annotate objects with\nstable class identities.",
+    "box": [
+      0.67,
+      5.38,
+      3.73,
+      0.66
+    ],
+    "font_size": 18
+  },
+  {
+    "slide": 4,
+    "text": "Extract once; save\nfeatures in the checkpoint.",
+    "box": [
+      4.65,
+      5.38,
+      3.8,
+      0.66
+    ],
+    "font_size": 18
+  },
+  {
+    "slide": 4,
+    "text": "Restore masks to the image\nand align with RGB-D.",
+    "box": [
+      8.88,
+      5.38,
+      3.85,
+      0.66
+    ],
+    "font_size": 18
+  },
+  {
+    "slide": 4,
+    "text": "Traceable scene adaptation, without task-specific gradient training.",
+    "box": [
+      0.78,
+      6.4750000000000005,
+      11.9,
+      0.43
+    ],
+    "font_size": 16
+  },
+  {
+    "slide": 4,
+    "text": "One reference scene per profile. Versioned references, annotations and checkpoint. No reference-image encoding at runtime.",
+    "box": [
+      0.6,
+      6.86,
+      12.1,
+      0.2
+    ],
+    "font_size": 10.5
+  },
+  {
+    "slide": 5,
+    "text": "EXPERIMENT 01 · STORED-IMAGE COMPARISON",
+    "box": [
+      0.75,
+      0.32,
+      11.6,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 5,
+    "text": "A scene-specific configuration recovers gray-tray detection",
+    "box": [
+      0.6,
+      0.78,
+      12.15,
+      0.84
+    ],
+    "font_size": 28
+  },
+  {
+    "slide": 5,
+    "text": "Implementation & experiments · 18–28 Oct 2026",
+    "box": [
+      0.6,
+      7.21,
+      11.6,
+      0.17
+    ],
+    "font_size": 8.5
+  },
+  {
+    "slide": 5,
+    "text": "05 / 08",
+    "box": [
+      12.07,
+      7.19,
+      0.66,
+      0.2
+    ],
+    "font_size": 9
+  },
+  {
+    "slide": 5,
+    "text": "EARLIER CONFIGURATION",
+    "box": [
+      0.66,
+      1.8,
+      5.7,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 5,
+    "text": "ADAPTED VISUAL-PROMPT CONFIGURATION",
+    "box": [
+      6.89,
+      1.8,
+      5.8,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 5,
+    "text": "3 bowl labels",
+    "box": [
+      0.66,
+      4.93,
+      3.1,
+      0.48
+    ],
+    "font_size": 26
+  },
+  {
+    "slide": 5,
+    "text": "0 trays",
+    "box": [
+      4.11,
+      4.93,
+      2.2,
+      0.48
+    ],
+    "font_size": 26
+  },
+  {
+    "slide": 5,
+    "text": "4 bowl labels",
+    "box": [
+      6.86,
+      4.93,
+      3.1,
+      0.48
+    ],
+    "font_size": 26
+  },
+  {
+    "slide": 5,
+    "text": "1 tray",
+    "box": [
+      10.63,
+      4.93,
+      2.1,
+      0.48
+    ],
+    "font_size": 26
+  },
+  {
+    "slide": 5,
+    "text": "Earlier two-model configuration\nInput 512",
+    "box": [
+      0.68,
+      5.59,
+      5.72,
+      0.6
+    ],
+    "font_size": 15
+  },
+  {
+    "slide": 5,
+    "text": "Gray-tray visual prompts\nInput 960",
+    "box": [
+      6.87,
+      5.59,
+      5.72,
+      0.6
+    ],
+    "font_size": 15
+  },
+  {
+    "slide": 5,
+    "text": "The adapted configuration detects the gray tray; nested objects remain challenging.",
+    "box": [
+      0.78,
+      6.4750000000000005,
+      11.9,
+      0.43
+    ],
+    "font_size": 16
+  },
+  {
+    "slide": 5,
+    "text": "Same stored image; ROI and resolution also changed. Configuration comparison, not a prompt ablation. Counts are detector outputs.",
+    "box": [
+      0.6,
+      6.86,
+      12.1,
+      0.2
+    ],
+    "font_size": 10.5
+  },
+  {
+    "slide": 6,
+    "text": "EXPERIMENT 02 · LIVE PERCEPTION",
+    "box": [
+      0.75,
+      0.32,
+      11.6,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 6,
+    "text": "Extend the same perception interface to tableware",
+    "box": [
+      0.6,
+      0.78,
+      12.15,
+      0.84
+    ],
+    "font_size": 30
+  },
+  {
+    "slide": 6,
+    "text": "Implementation & experiments · 18–28 Oct 2026",
+    "box": [
+      0.6,
+      7.21,
+      11.6,
+      0.17
+    ],
+    "font_size": 8.5
+  },
+  {
+    "slide": 6,
+    "text": "06 / 08",
+    "box": [
+      12.07,
+      7.19,
+      0.66,
+      0.2
+    ],
+    "font_size": 9
+  },
+  {
+    "slide": 6,
+    "text": "Three frames: 4 bowl labels · 1 tray · 1 cup · 1 spoon",
+    "box": [
+      0.67,
+      5.65,
+      8.1,
+      0.5
+    ],
+    "font_size": 16
+  },
+  {
+    "slide": 6,
+    "text": "CPU PREDICTION TIME",
+    "box": [
+      9.21,
+      1.95,
+      3.4,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 6,
+    "text": "FRAME 1 · INITIALIZATION",
+    "box": [
+      9.23,
+      2.41,
+      3.4,
+      0.23
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 6,
+    "text": "3.16 s",
+    "box": [
+      9.2,
+      2.7,
+      3.4,
+      0.56
+    ],
+    "font_size": 31
+  },
+  {
+    "slide": 6,
+    "text": "FRAME 2",
+    "box": [
+      9.23,
+      3.39,
+      3.4,
+      0.23
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 6,
+    "text": "1.50 s",
+    "box": [
+      9.2,
+      3.68,
+      3.4,
+      0.56
+    ],
+    "font_size": 31
+  },
+  {
+    "slide": 6,
+    "text": "FRAME 3",
+    "box": [
+      9.23,
+      4.37,
+      3.4,
+      0.23
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 6,
+    "text": "1.53 s",
+    "box": [
+      9.2,
+      4.66,
+      3.4,
+      0.56
+    ],
+    "font_size": 31
+  },
+  {
+    "slide": 6,
+    "text": "Plate labeled as bowl.\nSpoon: perception / avoidance only.",
+    "box": [
+      9.21,
+      5.53,
+      3.48,
+      0.69
+    ],
+    "font_size": 13
+  },
+  {
+    "slide": 6,
+    "text": "Shared manipulation classes simplify integration; geometry determines graspability.",
+    "box": [
+      0.78,
+      6.4750000000000005,
+      11.9,
+      0.43
+    ],
+    "font_size": 16
+  },
+  {
+    "slide": 6,
+    "text": "22 Oct · live_five_v001 · input 960 · conf. 0.25. Time includes pre/postprocessing and mask mapping; excludes saving. Three nearby frames.",
+    "box": [
+      0.6,
+      6.86,
+      12.1,
+      0.2
+    ],
+    "font_size": 10.5
+  },
+  {
+    "slide": 7,
+    "text": "EXPERIMENT 03 · HARDWARE EVIDENCE",
+    "box": [
+      0.75,
+      0.32,
+      11.6,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 7,
+    "text": "One confirmed placement, then a planning stop",
+    "box": [
+      0.6,
+      0.78,
+      12.15,
+      0.84
+    ],
+    "font_size": 30
+  },
+  {
+    "slide": 7,
+    "text": "Implementation & experiments · 18–28 Oct 2026",
+    "box": [
+      0.6,
+      7.21,
+      11.6,
+      0.17
+    ],
+    "font_size": 8.5
+  },
+  {
+    "slide": 7,
+    "text": "07 / 08",
+    "box": [
+      12.07,
+      7.19,
+      0.66,
+      0.2
+    ],
+    "font_size": 9
+  },
+  {
+    "slide": 7,
+    "text": "BEFORE THE FIRST GRASP",
+    "box": [
+      0.67,
+      1.8,
+      5.8,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 7,
+    "text": "AFTER PLACEMENT AND REOBSERVATION",
+    "box": [
+      6.9,
+      1.8,
+      5.8,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 7,
+    "text": "Bowl / confirmed",
+    "box": [
+      0.67,
+      4.96,
+      5.8,
+      0.44
+    ],
+    "font_size": 23
+  },
+  {
+    "slide": 7,
+    "text": "Cup / planning rejected",
+    "box": [
+      6.88,
+      4.96,
+      5.8,
+      0.44
+    ],
+    "font_size": 23
+  },
+  {
+    "slide": 7,
+    "text": "Placed in the tray; visually confirmed.\nRobot returned home.",
+    "box": [
+      0.68,
+      5.51,
+      5.7,
+      0.66
+    ],
+    "font_size": 17
+  },
+  {
+    "slide": 7,
+    "text": "Approach IK failed for the remaining candidate.\nNo cup-grasp motion was issued.",
+    "box": [
+      6.89,
+      5.51,
+      5.77,
+      0.66
+    ],
+    "font_size": 17
+  },
+  {
+    "slide": 7,
+    "text": "Recorded outcome: PARTIAL — verified progress is retained, unresolved action is stopped.",
+    "box": [
+      0.78,
+      6.4750000000000005,
+      11.9,
+      0.43
+    ],
+    "font_size": 16
+  },
+  {
+    "slide": 7,
+    "text": "22 Oct 2026, 18:19 · 1 verified placement. Diagnostic trial, not a full-table success or a success-rate estimate.",
+    "box": [
+      0.6,
+      6.86,
+      12.1,
+      0.2
+    ],
+    "font_size": 10.5
+  },
+  {
+    "slide": 8,
+    "text": "RESEARCH STATUS · SUPPORTED GAINS",
+    "box": [
+      0.75,
+      0.32,
+      11.6,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 8,
+    "text": "Implementation gains and the next validation step",
+    "box": [
+      0.6,
+      0.78,
+      12.15,
+      0.84
+    ],
+    "font_size": 30
+  },
+  {
+    "slide": 8,
+    "text": "Implementation & experiments · 18–28 Oct 2026",
+    "box": [
+      0.6,
+      7.21,
+      11.6,
+      0.17
+    ],
+    "font_size": 8.5
+  },
+  {
+    "slide": 8,
+    "text": "08 / 08",
+    "box": [
+      12.07,
+      7.19,
+      0.66,
+      0.2
+    ],
+    "font_size": 9
+  },
+  {
+    "slide": 8,
+    "text": "IMPLEMENTATION UPDATE",
+    "box": [
+      0.75,
+      1.9,
+      5.2,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 8,
+    "text": "SUPPORTED GAIN",
+    "box": [
+      6.43,
+      1.9,
+      5.8,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 8,
+    "text": "Grounded task interfaces",
+    "box": [
+      0.75,
+      2.43,
+      5.5,
+      0.44
+    ],
+    "font_size": 21
+  },
+  {
+    "slide": 8,
+    "text": "Explicit, checkable task-to-action choices",
+    "box": [
+      6.43,
+      2.43,
+      5.9,
+      0.55
+    ],
+    "font_size": 19
+  },
+  {
+    "slide": 8,
+    "text": "Versioned visual prompts",
+    "box": [
+      0.75,
+      3.35,
+      5.5,
+      0.44
+    ],
+    "font_size": 21
+  },
+  {
+    "slide": 8,
+    "text": "Traceable adaptation to the tested scene",
+    "box": [
+      6.43,
+      3.35,
+      5.9,
+      0.55
+    ],
+    "font_size": 19
+  },
+  {
+    "slide": 8,
+    "text": "Observation-based updates",
+    "box": [
+      0.75,
+      4.2700000000000005,
+      5.5,
+      0.44
+    ],
+    "font_size": 21
+  },
+  {
+    "slide": 8,
+    "text": "Distinct motion and placement outcomes",
+    "box": [
+      6.43,
+      4.2700000000000005,
+      5.9,
+      0.55
+    ],
+    "font_size": 19
+  },
+  {
+    "slide": 8,
+    "text": "NEXT VALIDATION",
+    "box": [
+      0.75,
+      5.43,
+      3,
+      0.22
+    ],
+    "font_size": 10
+  },
+  {
+    "slide": 8,
+    "text": "Integrate local, per-round VLM object/slot selection;\nevaluate held-out perception and physical task completion.",
+    "box": [
+      0.75,
+      5.86,
+      11.8,
+      0.79
+    ],
+    "font_size": 22
+  },
+  {
+    "slide": 8,
+    "text": "Local transport tested. Per-round VLM loop remains proposed in this session; end-to-end model/robot validation is outstanding.",
+    "box": [
+      0.6,
+      6.86,
+      12.1,
+      0.2
+    ],
+    "font_size": 10.5
+  }
+]

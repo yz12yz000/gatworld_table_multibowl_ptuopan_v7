@@ -1,0 +1,197 @@
+  RESEARCH UPDATE
+
+
+
+
+Table Clearing
+with Grounded Planning
+and Visual Prompts
+Implementation Updates
+and Experimental Evidence
+
+
+Grounded task–execution interfaces
+
+Scene-specific visual prompt adaptation
+
+
+
+                                                  RECORDED ROBOT WORKSPACE
+
+
+   How do task choices remain grounded in a changing tabletop scene?
+
+Implementation & experiments · 18–28 Oct 2026                                01 / 08
+  METHOD 01 · DIVISION OF RESPONSIBILITY
+
+
+
+
+Ground task intent through explicit responsibilities
+ CONCEPTUAL ILLUSTRATION
+
+
+
+
+ Agent                                                             Symbolic layer                                           Executor
+ Goal, priority,                                                   Measured state,                                          Full-path planning,
+ bounded choices                                                   admissible actions                                       monitored motion
+ Task policy / valid references                                    Object–grasp–slot candidates                             Execution / return-home status
+
+
+   Resolve semantic choices against the current observation before execution.
+Implemented: task-policy interface. Proposed: per-round VLM choice. Illustration shows the intended responsibility split.
+
+Implementation & experiments · 18–28 Oct 2026                                                                                                                02 / 08
+  METHOD 01 · PLANNING AND STATE UPDATES
+
+
+
+
+Generate, check, execute, and confirm one action
+ GROUNDED ACTION                                   OBSERVED EFFECT
+                                                                                                          Ground the state
+                                                                                                          Object geometry, occupancy,
+                                                                                                          and observation identity.
+
+                                                                                                          Validate each candidate
+                                                                                                          Check the full path; recompute
+                                                                                                          release compensation; record failures.
+
+
+                                                                                                          Confirm the effect
+ Measured rim contact                              New tray occupancy
+                                                                                                          Reobserve source and destination;
+ and tool orientation                              after returning home
+                                                                                                          update state after confirmation.
+ Real target overlay; not evidence
+ of physical finger contact.
+
+
+   Task progress follows observed effects, not only command completion.
+Symbolic layer: explicit state, candidate constraints, and an execution state machine. Recorded images: 22 Oct 2026.
+
+Implementation & experiments · 18–28 Oct 2026                                                                                                      03 / 08
+  METHOD 02 · VERSIONED SCENE ADAPTATION
+
+
+
+
+Adapt perception with a visual prompt library
+ 01 / REFERENCE SCENE                                        02 / FIXED VISUAL FEATURES                                       03 / JOINT PERCEPTION
+
+
+
+
+ Real reference image                                                                                                        Real segmentation result
+                                                                Conceptual illustration
+
+
+ Annotate objects with                                       Extract once; save                                              Restore masks to the image
+ stable class identities.                                    features in the checkpoint.                                     and align with RGB-D.
+
+   Traceable scene adaptation, without task-specific gradient training.
+One reference scene per profile. Versioned references, annotations and checkpoint. No reference-image encoding at runtime.
+
+Implementation & experiments · 18–28 Oct 2026                                                                                                             04 / 08
+  EXPERIMENT 01 · STORED-IMAGE COMPARISON
+
+
+
+
+A scene-specific configuration recovers gray-tray detection
+ EARLIER CONFIGURATION                                                                         ADAPTED VISUAL-PROMPT CONFIGURATION
+
+
+
+
+ 3 bowl labels                                       0 trays                                   4 bowl labels                         1 tray
+ Earlier two-model configuration                                                               Gray-tray visual prompts
+ Input 512                                                                                     Input 960
+
+   The adapted configuration detects the gray tray; nested objects remain challenging.
+Same stored image; ROI and resolution also changed. Configuration comparison, not a prompt ablation. Counts are detector outputs.
+
+Implementation & experiments · 18–28 Oct 2026                                                                                                 05 / 08
+  EXPERIMENT 02 · LIVE PERCEPTION
+
+
+
+
+Extend the same perception interface to tableware
+
+                                                                                                                                    CPU PREDICTION TIME
+
+
+                                                                                                                                    FRAME 1 · INITIALIZATION
+
+
+
+                                                                                                                                    3.16 s
+                                                                                                                                    FRAME 2
+
+
+
+                                                                                                                                    1.50 s
+                                                                                                                                    FRAME 3
+
+
+
+                                                                                                                                    1.53 s
+                                                                                                                                    Plate labeled as bowl.
+ Three frames: 4 bowl labels · 1 tray · 1 cup · 1 spoon                                                                             Spoon: perception / avoidance only.
+
+
+   Shared manipulation classes simplify integration; geometry determines graspability.
+22 Oct · live_five_v001 · input 960 · conf. 0.25. Time includes pre/postprocessing and mask mapping; excludes saving. Three nearby frames.
+
+Implementation & experiments · 18–28 Oct 2026                                                                                                                             06 / 08
+  EXPERIMENT 03 · HARDWARE EVIDENCE
+
+
+
+
+One confirmed placement, then a planning stop
+ BEFORE THE FIRST GRASP                                                                              AFTER PLACEMENT AND REOBSERVATION
+
+
+
+
+ Bowl / confirmed                                                                                    Cup / planning rejected
+ Placed in the tray; visually confirmed.                                                             Approach IK failed for the remaining candidate.
+ Robot returned home.                                                                                No cup-grasp motion was issued.
+
+   Recorded outcome: PARTIAL — verified progress is retained, unresolved action is stopped.
+22 Oct 2026, 18:19 · 1 verified placement. Diagnostic trial, not a full-table success or a success-rate estimate.
+
+Implementation & experiments · 18–28 Oct 2026                                                                                                          07 / 08
+  RESEARCH STATUS · SUPPORTED GAINS
+
+
+
+
+Implementation gains and the next validation step
+  IMPLEMENTATION UPDATE                                                                   SUPPORTED GAIN
+
+
+
+
+  Grounded task interfaces                                                                Explicit, checkable task-to-action choices
+
+
+  Versioned visual prompts                                                                Traceable adaptation to the tested scene
+
+
+  Observation-based updates                                                               Distinct motion and placement outcomes
+
+
+  NEXT VALIDATION
+
+
+
+  Integrate local, per-round VLM object/slot selection;
+  evaluate held-out perception and physical task completion.
+Local transport tested. Per-round VLM loop remains proposed in this session; end-to-end model/robot validation is outstanding.
+
+Implementation & experiments · 18–28 Oct 2026                                                                                          08 / 08
+

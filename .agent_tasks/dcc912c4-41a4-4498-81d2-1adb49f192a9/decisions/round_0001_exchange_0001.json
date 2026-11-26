@@ -1,0 +1,20 @@
+{
+  "schema_version": 3,
+  "plan_id": "dcc912c4-41a4-4498-81d2-1adb49f192a9",
+  "task_id": "7b142ee7a0c249888f710171b67b21c3",
+  "observation_id": "7b142ee7a0c249888f710171b67b21c3/round_0001",
+  "scene_revision": "9df316734c3656edb4453f1c8f18c29117c6070dff87ed258f516b4d5cc1fd6a",
+  "exchange_id": 1,
+  "action": "select",
+  "layout": [
+    {
+      "object_id": 1,
+      "slot_id": "grid:0.122559:-0.062559"
+    }
+  ],
+  "selection": {
+    "object_id": 1,
+    "slot_id": "grid:0.122559:-0.062559"
+  },
+  "reason": "图中绿碗#0已在托盘且列入known_inside，仅安排桌面的浅色碗#1；此格与已有碗保留半径之和及clearance有明显间距，并留出托盘其余空间。"
+}

@@ -139,7 +139,9 @@ def validate_candidate_batch(value, *, expected_task_id=None, expected_observati
         if type(candidates) is not list or not 1 <= len(candidates) <= MAX_CANDIDATES:
             _invalid('candidate_limit')
         for index, candidate in enumerate(candidates):
-            _keys(candidate, {'candidate_id', 'position', 'orientation', 'geometry'})
+            _keys(candidate, {'candidate_id', 'position', 'orientation', 'geometry'}, {'disabled'})
+            if 'disabled' in candidate and type(candidate['disabled']) is not bool:
+                _invalid('candidate_disabled')
             if _integer(candidate['candidate_id'], 'candidate_id') != index:
                 _invalid('candidate_id_order')
             for name, length in (('position', 3), ('orientation', 4)):

@@ -1,0 +1,24 @@
+{
+  "schema_version": 3,
+  "plan_id": "897fe062-f98e-4018-96f9-413517367436",
+  "task_id": "36f1c555f295415690f3ea1434c031e6",
+  "observation_id": "36f1c555f295415690f3ea1434c031e6/round_0001",
+  "scene_revision": "5db45cff13d507a69092efe0351d4b0beea7ecd873a518f4252369391875f946",
+  "exchange_id": 1,
+  "action": "select",
+  "layout": [
+    {
+      "object_id": 1,
+      "slot_id": "grid:-0.120355:-0.060355"
+    },
+    {
+      "object_id": 0,
+      "slot_id": "grid:0.107137:0.047137"
+    }
+  ],
+  "selection": {
+    "object_id": 1,
+    "slot_id": "grid:-0.120355:-0.060355"
+  },
+  "reason": "当前原图白碗是#1、绿碗是#0，按用户顺序先白碗；1:S1与0:S2中心相距约0.252米，预留半径合计约0.163米，分居托盘两端并为绿碗留出空间；后项仅暂定，返程后重新安排。"
+}

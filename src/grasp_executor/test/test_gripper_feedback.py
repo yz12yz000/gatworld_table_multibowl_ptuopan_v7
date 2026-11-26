@@ -246,7 +246,16 @@ def test_close_write_is_separated_from_first_query(monkeypatch):
         JawState(3, 1, 0, 680), JawState(3, 1, 1, 640)])
     c.run('Close', 16., 3.)
     assert [cmd for cmd, _ in commands] == ['Close']
+    assert commands[0][1] - reads[0] >= .1
     assert reads[1] - commands[0][1] >= .2
+
+
+def test_unapplied_close_fails_without_resending(monkeypatch):
+    c, clock, commands, reads = timed_client(monkeypatch, [JawState(3, 1, 0, 687)])
+    with pytest.raises(TimeoutError, match='gripper_command_not_applied'):
+        c.run('Close', 6., 3.)
+    assert [cmd for cmd, _ in commands] == ['Close']
+    assert clock[0] <= 6.1
 
 
 def test_too_little_time_never_sends_control_command(monkeypatch):

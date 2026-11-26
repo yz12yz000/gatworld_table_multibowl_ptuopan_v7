@@ -1,0 +1,142 @@
+{
+  "round_protocol_version": "table-round-v3",
+  "exchange_id": 1,
+  "plan_id": "d4fa8da8-0c9d-4deb-b86b-0c5e55fdf252",
+  "task_id": "d4fa8da8-0c9d-4deb-b86b-0c5e55fdf252",
+  "observation_id": "d4fa8da8-0c9d-4deb-b86b-0c5e55fdf252/round_0001",
+  "phase": "select",
+  "home_confirmed": true,
+  "files": [
+    {
+      "file": "camera_rgb.jpg",
+      "sha256": "fca2f6deac3bf78641ba1d7e2fd282c5c51419f7abe48f9d2686a91ec09e4527"
+    },
+    {
+      "file": "agent_overlay.jpg",
+      "sha256": "c96a55c1aeaaa41eb3bce4ca1b0bf2bf54490cc35df91aa3eadbef35b0f4d0a1"
+    },
+    {
+      "file": "scene.json",
+      "sha256": "61162a5fe80bf3fce4dd77331dbfde20f083288ebad50f59b86ce1bfafea4fdf"
+    }
+  ],
+  "images": [
+    {
+      "file": "camera_rgb.jpg",
+      "sha256": "fca2f6deac3bf78641ba1d7e2fd282c5c51419f7abe48f9d2686a91ec09e4527"
+    },
+    {
+      "file": "agent_overlay.jpg",
+      "sha256": "c96a55c1aeaaa41eb3bce4ca1b0bf2bf54490cc35df91aa3eadbef35b0f4d0a1"
+    }
+  ],
+  "scene_sha256": "61162a5fe80bf3fce4dd77331dbfde20f083288ebad50f59b86ce1bfafea4fdf",
+  "rgbd_pair": {
+    "rgb_stamp_ns": 1793181993363335936,
+    "depth_stamp_ns": 1793181993427533056,
+    "rgb_frame_id": "camera_color_optical_frame",
+    "depth_frame_id": "camera_color_optical_frame",
+    "sync_slop_s": 0.1,
+    "width": 1280,
+    "height": 800
+  },
+  "previous_action": {},
+  "choices": [
+    {
+      "object_id": 1,
+      "manipulation_class": "bowl",
+      "grasp_method": "rim_pinch",
+      "candidate_count": 5,
+      "radius": 0.06746693678612986,
+      "slots": [
+        {
+          "slot_id": "grid:0.122533:-0.062533",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.36097089478403416,
+            -0.542814797552746
+          ],
+          "uv": [
+            0.12253306321387014,
+            -0.06253306321387014
+          ],
+          "reserved_radius": 0.07246693678612987,
+          "label": "1:S1"
+        },
+        {
+          "slot_id": "grid:0.000000:0.062533",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.36843983653213636,
+            -0.3678859478184118
+          ],
+          "uv": [
+            0.0,
+            0.06253306321387014
+          ],
+          "reserved_radius": 0.07246693678612987,
+          "label": "1:S2"
+        },
+        {
+          "slot_id": "grid:0.122533:0.062533",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.2773356504746496,
+            -0.44982726135058027
+          ],
+          "uv": [
+            0.12253306321387014,
+            0.06253306321387014
+          ],
+          "reserved_radius": 0.07246693678612987,
+          "label": "1:S3"
+        },
+        {
+          "slot_id": "grid:0.051055:-0.010422",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.3792669848553245,
+            -0.45627089124141196
+          ],
+          "uv": [
+            0.051055443005779244,
+            -0.010422177202311686
+          ],
+          "reserved_radius": 0.07246693678612987,
+          "label": "1:S4"
+        },
+        {
+          "slot_id": "grid:0.122533:0.000000",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.3191532726293419,
+            -0.4963210294516631
+          ],
+          "uv": [
+            0.12253306321387014,
+            0.0
+          ],
+          "reserved_radius": 0.07246693678612987,
+          "label": "1:S5"
+        },
+        {
+          "slot_id": "grid:0.061267:0.052111",
+          "planning_status": "geometry_only",
+          "xy": [
+            -0.3298573471958417,
+            -0.41660556593467646
+          ],
+          "uv": [
+            0.06126653160693507,
+            0.05211088601155846
+          ],
+          "reserved_radius": 0.07246693678612987,
+          "label": "1:S6"
+        }
+      ]
+    }
+  ],
+  "previous_error": null,
+  "unhandled": [],
+  "scene_revision": "38a8c6aa8c9196f24751a46a5252119332aaca34770979b63af4948f567fce06"
+}

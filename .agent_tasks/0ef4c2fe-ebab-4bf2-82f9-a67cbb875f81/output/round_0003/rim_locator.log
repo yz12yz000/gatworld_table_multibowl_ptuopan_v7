@@ -1,0 +1,10 @@
+[INFO] [launch]: All log files can be found below /home/rob/.ros/log/2026-11-15-14-40-35-808938-robnuc-526481
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rim_locator-1]: process started with pid [526504]
+[rim_locator-1] [INFO] [1794724836.265920944] [place_demo_fb4b32cf626340ce933cd89e8fbb93cf.round_0003.rim_locator]: {"status": "waiting_input", "task_id": "fb4b32cf626340ce933cd89e8fbb93cf", "observation_id": "fb4b32cf626340ce933cd89e8fbb93cf/round_0003"}
+[rim_locator-1] [INFO] [1794724841.980305753] [place_demo_fb4b32cf626340ce933cd89e8fbb93cf.round_0003.rim_locator]: {"status": "processing", "task_id": "fb4b32cf626340ce933cd89e8fbb93cf", "observation_id": "fb4b32cf626340ce933cd89e8fbb93cf/round_0003"}
+[rim_locator-1] [INFO] [1794724841.981931493] [place_demo_fb4b32cf626340ce933cd89e8fbb93cf.round_0003.rim_locator]: {"status": "waiting_tf", "task_id": "fb4b32cf626340ce933cd89e8fbb93cf", "observation_id": "fb4b32cf626340ce933cd89e8fbb93cf/round_0003"}
+[rim_locator-1] [INFO] [1794724842.028884890] [place_demo_fb4b32cf626340ce933cd89e8fbb93cf.round_0003.rim_locator]: {"status": "failed", "task_id": "fb4b32cf626340ce933cd89e8fbb93cf", "observation_id": "fb4b32cf626340ce933cd89e8fbb93cf/round_0003", "failed_step": "processing", "reason": "pose_not_found:no_valid_object", "source_stamp_ns": 1794724839757639936, "object_count": 0, "rejected": [{"object_id": 0, "reason": "pose_not_found:circle_radius_out_of_range"}]}
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [rim_locator-1]: sending signal 'SIGINT' to process[rim_locator-1]
+[INFO] [rim_locator-1]: process has finished cleanly [pid 526504]

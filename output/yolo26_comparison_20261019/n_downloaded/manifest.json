@@ -1,0 +1,68 @@
+{
+  "config": {
+    "rgb_topic": "/camera/color/image_raw",
+    "pointcloud_topic": "/camera/depth/points",
+    "output_topic": "/yolo_vision/object_cloud",
+    "target_class": "bowl",
+    "confidence": 0.1,
+    "imgsz": 512,
+    "device": "intel:cpu",
+    "model_path": "yolo26n-seg_openvino_model",
+    "sync_queue_size": 100,
+    "sync_slop": 0.1,
+    "input_timeout": 120.0,
+    "min_points": 30,
+    "expected_width": 1280,
+    "expected_height": 800,
+    "publish_debug": true
+  },
+  "predict_settings": {
+    "conf": 0.1,
+    "imgsz": 512,
+    "device": "intel:cpu",
+    "retina_masks": true,
+    "rect": false,
+    "verbose": false,
+    "save": false
+  },
+  "ultralytics_version": "8.4.89",
+  "inputs": {
+    "full_frame_initial.png": "a276a5163b707111b37b7ae386cf296ed466fdd4db58119e816071a952d0da80",
+    "raw.png": "b7069c870fbf81c1dffcbbdca357b41fd59b48f7223ee9666c6b42bc90817055",
+    "raw1.png": "fbd774b04d262d3271e64a7a07032a4001552583e0b3f8428925d5c59f67b204"
+  },
+  "models": [
+    {
+      "name": "yolo26n-seg",
+      "source": {
+        "weights": "/home/rob/table_clean_ws/src/yolo_vision/models/yolo26_backups/yolo26n-seg.pt",
+        "sha256": "361fbfabab285c3237700b6bb91d7ecfa602cd945fffda8dbe1242829b71e73f",
+        "url": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n-seg.pt"
+      },
+      "openvino": "/home/rob/table_clean_ws/src/yolo_vision/models/yolo26_backups/yolo26n-seg_openvino_model"
+    }
+  ],
+  "results": [
+    {
+      "model": "yolo26n-seg",
+      "image": "full_frame_initial.png",
+      "detections": 9,
+      "bowls": 2,
+      "inference_ms": 32.92209102073684
+    },
+    {
+      "model": "yolo26n-seg",
+      "image": "raw.png",
+      "detections": 9,
+      "bowls": 2,
+      "inference_ms": 29.855661967303604
+    },
+    {
+      "model": "yolo26n-seg",
+      "image": "raw1.png",
+      "detections": 14,
+      "bowls": 6,
+      "inference_ms": 26.752264995593578
+    }
+  ]
+}

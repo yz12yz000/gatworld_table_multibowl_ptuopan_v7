@@ -1,0 +1,33 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "gat-arm",
+  "disabled_providers": ["qwen-local"],
+  "agent": {
+    "gat-arm": {
+      "description": "GAT-Arm agent for the dedicated robot arm at 192.168.0.13.",
+      "mode": "primary",
+      "steps": 30,
+      "permission": {
+        "edit": "allow",
+        "bash": "allow",
+        "question": "allow"
+      }
+    },
+    "gat-table": {
+      "description": "Declarative table-cleaning planner and fixed table_clean_ws deployment gateway.",
+      "mode": "primary",
+      "steps": 40,
+      "temperature": 0.2,
+      "permission": {
+        "edit": "allow",
+        "bash": "allow",
+        "question": "allow"
+      }
+    }
+  },
+  "permission": {
+    "edit": "allow",
+    "bash": "allow",
+    "question": "allow"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "task_id": "36f1c555f295415690f3ea1434c031e6",
+  "observation_id": "36f1c555f295415690f3ea1434c031e6/round_0001",
+  "camera_projection": {
+    "model": "rectified_pinhole",
+    "origin": "camera_info",
+    "width": 1280,
+    "height": 800,
+    "k": [
+      614.7130737304688,
+      0.0,
+      636.3009033203125,
+      0.0,
+      614.8883056640625,
+      397.95623779296875,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "frame_id": "camera_color_optical_frame",
+    "source_stamp_ns": 1793354059253893888,
+    "image_stamp_ns": 1793354059188912128
+  },
+  "cloud_transform": {
+    "source_frame": "camera_color_optical_frame",
+    "target_frame": "base_link",
+    "translation": [
+      0.17858988937044337,
+      -0.4382847809591247,
+      0.9676738807420829
+    ],
+    "rotation": [
+      0.8747896754380383,
+      -0.31018570841352633,
+      0.11822028110499652,
+      -0.3529189923742641
+    ],
+    "source_stamp_ns": 1793354059253893888
+  },
+  "poses": [
+    {
+      "object_id": 1,
+      "candidate_id": 0,
+      "position": [
+        0.8547776831774754,
+        0.02296747704115021,
+        -0.024528745414257647
+      ],
+      "orientation": [
+        0.18739801122680394,
+        0.9822840655269934,
+        0.0,
+        0.0
+      ],
+      "rpy_deg": [
+        180.0,
+        0.0,
+        158.39805220190695
+      ],
+      "frame_id": "base_link",
+      "tool_frame": "grasp_center",
+      "source_stamp_ns": 1793354059253893888,
+      "selection": "execution_started",
+      "method": "supported_wall_circle_radial",
+      "outside_finger_axis": "positive_y",
+      "origin_pixel": [
+        758.819224161686,
+        455.36369208581124
+      ],
+      "axis_pixels": [
+        [
+          745.3029217380241,
+          458.89935297004865
+        ],
+        [
+          752.6452435685135,
+          444.51913862367473
+        ],
+        [
+          756.914515547677,
+          464.3613346262041
+        ]
+      ],
+      "axis_length_m": 0.03
+    }
+  ]
+}

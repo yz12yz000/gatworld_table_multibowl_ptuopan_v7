@@ -1,0 +1,209 @@
+RESEARCH QUESTION
+
+
+
+
+A Grounded Symbolic Model
+Robotic table clearing through visual prompting, constrained planning, and verified execution
+
+
+From observed objects
+to verified task progress
+01
+            Ground the scene
+            Objects, tray geometry,
+            and current occupancy.
+02
+            Constrain the choices
+            Feasible placements and
+            locally generated grasps.
+03
+            Verify the outcome
+            Update state only after
+                                                                                                                 Recorded scene • single camera • observation at the home pose
+            fresh visual confirmation.
+
+Scope: current bowl-handling pipeline; no stacking or global packing optimality claim. Method: implement1029.md; tools/place_rounds.py.
+
+GROUNDED SYMBOLIC MODEL / RESEARCH UPDATE / 29 OCT 2026                                                                                                                          01 / 08
+METHOD 01 / STATE GROUNDING
+
+
+
+
+Ground the Symbolic State in Visual Evidence
+The prompt library adapts perception; RGB-D measurements ground the task state.
+
+01 VISUAL REFERENCES                                                                                     02 METRIC OBSERVATION                            03 TASK STATE
+
+
+
+
+Annotated scene profiles                                                                                 Original-image masks + depth                     Remaining targets + occupancy
+Frozen prompts; no fine-tuning                                                                           Calibration, centers, sizes, tray pose           Uncertain and pending states retained
+
+
+
+
+    Reference image → visual evidence → measured geometry → explicit task state
+Sources: tools/build_table_visual_prompt.py; clear_table_vision.json; recorded RGB-D replay, 29 Oct 2026. Reference example is not an independent test.
+
+GROUNDED SYMBOLIC MODEL / RESEARCH UPDATE / 29 OCT 2026                                                                                                                                  02 / 08
+METHOD 02 / FEASIBLE CHOICES
+
+
+
+
+Construct Actions with Geometric Constraints
+Continuous measurements become finite, object-specific choices for task planning.
+
+                                                                                                                                       01
+                                                                                                                                            Generate placement slots
+                                                                                                                                            Tray-local grid; observed boundaries;
+                                                                                                                                            object size and existing occupancy.
+
+                                                                                                                                       02
+                                                                                                                                            Check separation
+                                                                                                                                            ‖pᵢ − pⱼ‖ > ρᵢ + ρⱼ + c
+                                                                                                                                            ρ: reserved / occupied radius; c: clearance.
+
+                                                                                                                                       03
+                                                                                                                                            Bind grasp geometry
+                                                                                                                                            Rim grasps are generated locally.
+                                                                                                                                            Recompute release XY for each grasp.
+
+    CONCEPTUAL ILLUSTRATION • NOT TO SCALE
+
+   A feasible slot is a geometric option; the selected grasp still requires full-path planning.
+Implementation: placement_grid.py; ClearTableSession.check_layout(); candidate-specific compensation described in implement_new2.md.
+
+GROUNDED SYMBOLIC MODEL / RESEARCH UPDATE / 29 OCT 2026                                                                                                                                    03 / 08
+METHOD 03 / PLANNING UPDATE
+
+
+
+
+From Fixed Rules to Explicit Remaining Layouts
+The Agent proposes an arrangement within the choices supplied by the Symbolic Model.
+
+
+ DECISION                                                     LOCAL SYMBOLIC POLICY                                                          AGENT-ASSISTED PLANNING
+
+
+ Object order                                                 Largest first; distance tie-break                                              Proposed order of actionable objects
+
+
+ Placement                                                    Geometric filtering + fixed ranking                                            Select from local placement candidates
+
+
+ Look-ahead                                                   Preserve options for the next-largest bowl                                     Explicit layout for all actionable objects
+
+
+ Execution                                                    One object, then observe again                                                 One object, then observe again
+
+
+
+ Shared foundation                                            Same perception, geometry, grasp candidates, and motion checks.
+
+    Validate the full tentative layout; plan and execute only its first object.
+Current v3: Agent chooses object_id + slot_id; local execution retains available grasps. Sources: implement1029.md; tools/place_rounds.py.
+
+GROUNDED SYMBOLIC MODEL / RESEARCH UPDATE / 29 OCT 2026                                                                                                                                   04 / 08
+METHOD 04 / STATE TRANSITIONS
+
+
+
+
+Execute One Action, Verify Its Effect
+A completed robot motion creates a pending result; fresh observations establish task progress.
+
+
+
+
+  Conceptual illustration • translucent bowls indicate tentative destinations
+
+ 01 VALIDATE                                                                                           02 EXECUTE ONE                        03 CONFIRM
+
+ Check the tentative layout;                                                                           Place one object and return home.     Source cleared; matching tray object;
+ plan the selected object’s full path.                                                                 Do not commit the remaining layout.   prior occupancy kept; two stable views.
+   Repair invalid layouts before motion; stop on uncertain execution outcomes.
+Sources: ClearTableSession.observe(), record_motion(); implement1029.md. Remaining layout entries have no precomputed motion guarantee.
+
+GROUNDED SYMBOLIC MODEL / RESEARCH UPDATE / 29 OCT 2026                                                                                                                         05 / 08
+EXPERIMENT 01 / VISUAL PROMPTING
+
+
+
+
+Scene Adaptation with Visible Failure Cases
+Recorded results • 22 October 2026 • model and data conditions shown for each example
+
+PATTERN PROFILE / RECORDED IMAGE                                                                                                          LIVE_FIVE_V001 / NEW CAMERA CAPTURE
+
+
+
+
+GRAY PROFILE / REFERENCE IMAGE
+
+
+
+
+                                                                                                                                          Plate detected as “bowl”
+                                                                                                                                          Task-class merging does not establish better classification
+                                                                                                                                          or prove that the object is graspable.
+
+   Versioned references support reproducible adaptation; generalization remains to be measured.
+Sources: yoloe_joint_validation_20261022; live_five_visual_prompts_20261022/README.md. Confidence values are not accuracy measurements.
+
+GROUNDED SYMBOLIC MODEL / RESEARCH UPDATE / 29 OCT 2026                                                                                                                                                 06 / 08
+EXPERIMENT 02 / RECORDED-SCENE REPLAY
+
+
+
+
+Layout, Repair, and Replanning
+The same geometric constraints support local selection and Agent-proposed layouts.
+
+INITIAL OBSERVATION                                                                                                                                   NEW OCCUPANCY OBSERVATION
+
+
+
+
+Two-object layout                                                                                                                                     Replan the remaining object
+Same first choice as the local policy.                                                                                                                Different valid placement after green-bowl occupancy.
+Only the first object is bound for execution.                                                                                                         Center separation: local 224.2 mm; Agent 257.8 mm.
+
+
+   Injected conflict: rejected locally → specific spacing feedback → valid revised layout.
+29 Oct 2026: three GPT replay cases passed; zero motion/gripper commands. Sources: implement1029_validation/summary.json; symbolic_agent_comparison.json.
+
+GROUNDED SYMBOLIC MODEL / RESEARCH UPDATE / 29 OCT 2026                                                                                                                                                       07 / 08
+EVIDENCE AND NEXT STEPS
+
+
+
+
+What Has Been Established
+A grounded symbolic execution layer with visual adaptation and revisable task-level planning.
+
+
+Visual adaptation                                                            Versioned references and recorded-image outputs
+
+Task reasoning                                                               Explicit layouts, constraint rejection, and repair
+
+State management                                                             Observed occupancy and replayed replanning
+
+
+
+ 1,088                                                                      26                                                                         7                     16
+ Workspace tests                                                            Agent tests                                                                Isolated ROS checks   MoveIt checks
+
+
+ No physical execution in the 29 Oct validation; no measured task success rate.
+
+
+   Next: matched-scene comparisons and physical trials of completion, placement error, and task time.
+Sources: docs/implement1029_validation.md; debug_output/implement1029_validation/summary.json. MoveIt tests use synthetic feedback/execution interfaces.
+
+GROUNDED SYMBOLIC MODEL / RESEARCH UPDATE / 29 OCT 2026                                                                                                                                      08 / 08
+

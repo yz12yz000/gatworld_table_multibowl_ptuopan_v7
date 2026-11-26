@@ -1,0 +1,20 @@
+{
+  "schema_version": 3,
+  "plan_id": "d64a2343-ffce-4268-9c21-bcddf1a2c678",
+  "task_id": "c6b74fb559884f1b85f826bff1fadb2a",
+  "observation_id": "c6b74fb559884f1b85f826bff1fadb2a/round_0001",
+  "scene_revision": "ea99ffe814de7558e2162db6f3cfff4510b8b749a5f154dfe2a43ba6bfa9a60c",
+  "exchange_id": 1,
+  "action": "select",
+  "layout": [
+    {
+      "object_id": 0,
+      "slot_id": "grid:-0.035162:-0.025270"
+    }
+  ],
+  "selection": {
+    "object_id": 0,
+    "slot_id": "grid:-0.035162:-0.025270"
+  },
+  "reason": "图中仅一只托盘外碗；选择边界余量较大的S6，由本地检查完整路径。"
+}

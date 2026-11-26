@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "plan_id": "9fd45b64-b9f8-4a80-bde5-5cec342c86ae",
+  "task_type": "clear_table",
+  "selector": {"kind": "all_bowls"},
+  "priority": {"order": "largest_first", "regions": []},
+  "limits": {"max_observation_rounds": 30, "max_replans": 12, "deadline_s": 900, "max_reobservations": 2},
+  "mode": "preview",
+  "runner_protocol_version": "table-runner-v1",
+  "workspace_revision": "release:table-clean-v1",
+  "model": {"provider": "openai", "model": "gpt-6-sol", "plan_hash": "d6d824b430bbf15f80096eea4dcdca815d042afa38df458918ddcbc28c8f2777"},
+  "reason": "复核托盘内已放置的两只碗，仅收纳桌面仍有的支持目标"
+}

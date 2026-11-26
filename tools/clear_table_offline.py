@@ -88,13 +88,14 @@ def parse_args(argv=None):
     parser = ArgumentParser(description='收桌面纯软件演示：合成观察 + 正式任务策略 + 模拟抓放接口；不连接硬件。')
     parser.add_argument('--scenario', choices=('normal', 'visual', 'tray_full', 'missing', 'unverified'), default='normal')
     parser.add_argument('--output-dir', type=Path, help='新的输出目录（拒绝覆盖已有目录）')
+    parser.add_argument('--task-policy', type=Path, help='可选的 preview 模式 Agent 策略 JSON')
     return parser.parse_args(argv)
 
 
 def synthetic_config():
     """Deliberately synthetic dimensions/positions, separate from field config."""
     from yolo_vision.tray_utils import validate_tray_config
-    config = dict(schema_version=1, calibrated=True,
+    config = dict(schema_version=1, calibrated=True, motion_approved=True,
                   calibration_note='SOFTWARE SIMULATION ONLY; these are invented fixture coordinates, not field calibration.',
                   frame_id='base', detector='yolo',
                   yolo=dict(model_path='models/tray-seg.pt', target_class='tray',
@@ -183,9 +184,10 @@ class SyntheticTable:
         self.motion_rounds += 1
 
 
-def run_demo(output_dir, scenario):
+def run_demo(output_dir, scenario, task_policy=None):
     from place_rounds import (ClearTableSession, RoundBudget, RoundLimits, load_place_zone,
                              tray_release_config, visual_tray_grasp_config)
+    from table_runtime_metadata import build_preflight
 
     tray_config = synthetic_config()
     if scenario == 'visual':
@@ -194,14 +196,23 @@ def run_demo(output_dir, scenario):
                            bowl_radius=.04,compensate_bowl_xy=True,placement_confirmations=2,
                            placement_match_tolerance=.05)
         tray_config = validate_tray_config(tray_config)
-    session = ClearTableSession(tray_config)
+    tray_config.update(placement_confirmations=1, empty_confirmations=1)
+    session = ClearTableSession(tray_config, policy=task_policy)
     table = SyntheticTable(tray_config, scenario)
-    budget = RoundBudget(time.monotonic() + 30., RoundLimits(max_observation_rounds=12))
+    limits = RoundLimits(
+        max_reobservations=task_policy['limits'].get('max_reobservations', 2) if task_policy else 2,
+        max_observation_rounds=task_policy['limits'].get('max_observation_rounds', 12) if task_policy else 12,
+        max_completed_objects=task_policy['limits'].get('max_completed_objects', 20) if task_policy else 20)
+    budget = RoundBudget(time.monotonic() + (task_policy['limits']['deadline_s'] if task_policy else 30.), limits)
     task_id = 'offline/' + output_dir.name
     write_json(output_dir / 'synthetic_tray_config.json', tray_config)
+    if task_policy is not None:
+        write_json(output_dir / 'task_policy.json', task_policy)
     grasp_template = load_config(WORKSPACE / 'src/grasp_executor/config/place_config.json')
     zones_path = WORKSPACE / 'src/grasp_executor/config/place_zones.json'
     grasp_template = load_place_zone(zones_path, 'blue', grasp_template)
+    preflight = build_preflight(root=WORKSPACE, grasp=grasp_template,
+                                tray=tray_config, policy=task_policy)
     rounds = []
     success, status, reason = False, 'failed', 'max_observation_rounds_reached'
     while True:
@@ -218,7 +229,7 @@ def run_demo(output_dir, scenario):
         before_verified = session.verified_placed_count
         decision = session.observe(vision, batch)
         if session.verified_placed_count > before_verified:
-            budget.complete_object()
+            budget.completed_count = session.verified_placed_count
         write_json(round_dir / 'decision.json', decision)
         round_result = dict(round_index=round_index, decision=decision,
                             simulated=True, motion_count=0, gripper_count=0)
@@ -226,13 +237,13 @@ def run_demo(output_dir, scenario):
         print('模拟第 %d 轮：%s；归位确认 %d；%s' %
               (round_index, decision['kind'], session.verified_placed_count, decision.get('reason', '')),
               flush=True)
-        if decision['kind'] == 'complete':
+        if decision['kind'] == 'complete' and session.can_complete():
             success, status, reason = True, 'completed', ''
         elif decision['kind'] == 'stop':
             reason = decision.get('reason', 'stopped')
         elif decision['kind'] == 'observe_again':
             if (decision.get('reason') in ('confirming_source_empty','confirming_placement')
-                    or budget.retry_observation(time.monotonic(), record_failure=False)):
+                    or session.retry(budget, time.monotonic())):
                 write_json(round_dir / 'result.json', round_result)
                 continue
             reason = decision.get('reason', 'observation_unresolved')
@@ -258,6 +269,7 @@ def run_demo(output_dir, scenario):
                                 simulated_events=interfaces.events, release_coordinates=coordinates)
             if execution.status == 'success':
                 session.record_motion(decision)
+                budget.reobservations_without_progress = 0
                 table.simulate_placement(decision)
                 write_json(round_dir / 'result.json', round_result)
                 continue
@@ -270,12 +282,21 @@ def run_demo(output_dir, scenario):
         status = 'partial'
     result = dict(session.summary(), success=success, status=status, reason=reason,
                   mode='offline_demo', simulated=True, hardware_connected=False,
-                  scenario=scenario, task_id=task_id, observation_count=len(rounds),
+                  scenario=scenario, task_id=task_id,
+                  plan_id=task_policy.get('plan_id') if task_policy else None,
+                  task_policy=task_policy,
+                  observation_count=len(rounds),
                   initial_source_count=3, initial_occupied_count=(0 if scenario=='visual' else 4 if scenario=='tray_full' else 1),
                   motion_completed_count=session.motion_completed_count,
                   verified_placed_count=session.verified_placed_count,
                   simulated_motion_count=sum(item['motion_count'] for item in rounds),
                   simulated_gripper_count=sum(item['gripper_count'] for item in rounds),
+                  preflight=preflight,
+                  runner_protocol_version=preflight['runner_protocol_version'],
+                  runner_revision=preflight['runner_revision'],
+                  workspace_revision=preflight['workspace_revision'],
+                  config_digest=preflight['config_digest'],
+                  model_digest=preflight['model_digest'],
                   rounds=rounds)
     write_json(output_dir / 'result.json', result)
     print('纯软件演示：%s；动作完成 %d，观察确认 %d；结果 %s' %
@@ -285,6 +306,18 @@ def run_demo(output_dir, scenario):
 
 def main(argv=None):
     args = parse_args(argv)
+    task_policy = None
+    if args.task_policy is not None:
+        from table_agent_protocol import WORKSPACE_REVISION, validate_task_policy
+        try:
+            with args.task_policy.expanduser().resolve().open(encoding='utf-8') as stream:
+                task_policy = validate_task_policy(
+                    json.load(stream), expected_mode='preview',
+                    require_deployment_metadata=True,
+                    expected_workspace_revision=WORKSPACE_REVISION)
+        except (OSError, TypeError, ValueError, json.JSONDecodeError) as exc:
+            print('策略文件无效：' + str(exc), file=sys.stderr)
+            return 2
     if args.output_dir is None:
         base = WORKSPACE / 'debug_output/clear_table_offline'
         base.mkdir(parents=True, exist_ok=True)
@@ -298,7 +331,7 @@ def main(argv=None):
             return 2
     print('纯软件演示；没有相机、机械臂、ROS 或硬件指令。输出目录：' + str(output_dir), flush=True)
     try:
-        return run_demo(output_dir, args.scenario)
+        return run_demo(output_dir, args.scenario, task_policy)
     except Exception as exc:
         print('离线演示失败：' + str(exc), file=sys.stderr)
         return 1

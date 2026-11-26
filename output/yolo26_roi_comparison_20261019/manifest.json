@@ -1,0 +1,199 @@
+{
+  "roi": [
+    340,
+    380,
+    930,
+    610
+  ],
+  "display_roi": [
+    340,
+    380,
+    930,
+    610
+  ],
+  "crop_size": [
+    590,
+    230
+  ],
+  "display_size": [
+    1180,
+    460
+  ],
+  "settings": {
+    "conf": 0.25,
+    "imgsz": 512,
+    "device": "intel:cpu",
+    "retina_masks": true,
+    "rect": false,
+    "verbose": false,
+    "save": false
+  },
+  "preprocessing": "Ultralytics centered letterbox to 512x512; no tiling",
+  "inputs": {
+    "full_frame_initial.png": "a276a5163b707111b37b7ae386cf296ed466fdd4db58119e816071a952d0da80",
+    "raw.png": "b7069c870fbf81c1dffcbbdca357b41fd59b48f7223ee9666c6b42bc90817055",
+    "raw1.png": "fbd774b04d262d3271e64a7a07032a4001552583e0b3f8428925d5c59f67b204"
+  },
+  "results": [
+    {
+      "model": "yolo26n-seg",
+      "image": "full_frame_initial.png",
+      "detections": 5,
+      "bowls": 3,
+      "classes": "{\"spoon\": 1, \"bowl\": 3, \"scissors\": 1}",
+      "inference_ms": 46.943533001467586
+    },
+    {
+      "model": "yolo26n-seg",
+      "image": "raw.png",
+      "detections": 7,
+      "bowls": 3,
+      "classes": "{\"bowl\": 3, \"bottle\": 1, \"cell phone\": 1, \"dining table\": 1, \"spoon\": 1}",
+      "inference_ms": 28.307014028541744
+    },
+    {
+      "model": "yolo26n-seg",
+      "image": "raw1.png",
+      "detections": 5,
+      "bowls": 2,
+      "classes": "{\"dining table\": 1, \"bowl\": 2, \"cell phone\": 1, \"bottle\": 1}",
+      "inference_ms": 19.64963600039482
+    },
+    {
+      "model": "yolo26s-seg",
+      "image": "full_frame_initial.png",
+      "detections": 3,
+      "bowls": 0,
+      "classes": "{\"spoon\": 1, \"cup\": 1, \"sink\": 1}",
+      "inference_ms": 81.97936799842864
+    },
+    {
+      "model": "yolo26s-seg",
+      "image": "raw.png",
+      "detections": 6,
+      "bowls": 2,
+      "classes": "{\"bowl\": 2, \"laptop\": 1, \"cup\": 1, \"dining table\": 1, \"spoon\": 1}",
+      "inference_ms": 80.84658300504088
+    },
+    {
+      "model": "yolo26s-seg",
+      "image": "raw1.png",
+      "detections": 2,
+      "bowls": 0,
+      "classes": "{\"spoon\": 1, \"laptop\": 1}",
+      "inference_ms": 80.45523602049798
+    },
+    {
+      "model": "yolo26m-seg",
+      "image": "full_frame_initial.png",
+      "detections": 4,
+      "bowls": 1,
+      "classes": "{\"scissors\": 1, \"spoon\": 1, \"bowl\": 1, \"bottle\": 1}",
+      "inference_ms": 233.55658299988136
+    },
+    {
+      "model": "yolo26m-seg",
+      "image": "raw.png",
+      "detections": 5,
+      "bowls": 2,
+      "classes": "{\"spoon\": 1, \"bowl\": 2, \"bottle\": 1, \"laptop\": 1}",
+      "inference_ms": 239.65274199144915
+    },
+    {
+      "model": "yolo26m-seg",
+      "image": "raw1.png",
+      "detections": 5,
+      "bowls": 0,
+      "classes": "{\"knife\": 1, \"laptop\": 1, \"bottle\": 1, \"spoon\": 2}",
+      "inference_ms": 237.9705809871666
+    },
+    {
+      "model": "yolo26l-seg",
+      "image": "full_frame_initial.png",
+      "detections": 7,
+      "bowls": 2,
+      "classes": "{\"spoon\": 2, \"bowl\": 2, \"knife\": 1, \"dining table\": 1, \"fork\": 1}",
+      "inference_ms": 1801.0293010156602
+    },
+    {
+      "model": "yolo26l-seg",
+      "image": "raw.png",
+      "detections": 10,
+      "bowls": 4,
+      "classes": "{\"spoon\": 2, \"bowl\": 4, \"remote\": 1, \"cell phone\": 1, \"dining table\": 1, \"cup\": 1}",
+      "inference_ms": 303.6349909962155
+    },
+    {
+      "model": "yolo26l-seg",
+      "image": "raw1.png",
+      "detections": 7,
+      "bowls": 4,
+      "classes": "{\"knife\": 1, \"laptop\": 1, \"bowl\": 4, \"spoon\": 1}",
+      "inference_ms": 299.70656300429255
+    },
+    {
+      "model": "yolo26x-seg",
+      "image": "full_frame_initial.png",
+      "detections": 10,
+      "bowls": 4,
+      "classes": "{\"spoon\": 4, \"bowl\": 4, \"dining table\": 1, \"person\": 1}",
+      "inference_ms": 647.6277179899625
+    },
+    {
+      "model": "yolo26x-seg",
+      "image": "raw.png",
+      "detections": 9,
+      "bowls": 4,
+      "classes": "{\"spoon\": 3, \"bowl\": 4, \"knife\": 1, \"fork\": 1}",
+      "inference_ms": 656.1720009776764
+    },
+    {
+      "model": "yolo26x-seg",
+      "image": "raw1.png",
+      "detections": 9,
+      "bowls": 4,
+      "classes": "{\"knife\": 1, \"dining table\": 1, \"spoon\": 3, \"bowl\": 4}",
+      "inference_ms": 652.1512850304134
+    }
+  ],
+  "config_hashes": {
+    "/home/rob/table_clean_ws/src/yolo_vision/config/clear_table_live.json": "19757fe7a47fc11aeeab0eb5ba8c3e038bbe1a08f5caad7ace33f07c98d3043e",
+    "/home/rob/table_clean_ws/src/yolo_vision/config/clear_table_tray.json": "48d2324a4f407092c84bc3ac730f25f06b4c759abc7593c29c5200d3bbdd7ca6",
+    "/home/rob/table_clean_ws/src/yolo_vision/config/clear_table_vision.json": "95950f5cc664d9bf80e173af39f743bbc0678c756ab3da847678bfed5178557e",
+    "/home/rob/table_clean_ws/src/yolo_vision/config/config.json": "63c05d8805f00b5cb08abfbf389c3e51ecea752660901ef9697f32b90b2a9bf8",
+    "/home/rob/table_clean_ws/src/yolo_vision/config/live_pick_roi_20260927.json": "9758c025b35b97e1e9f8b2595ec7e75b660249e144234d641254fc3d470ebc9a",
+    "/home/rob/table_clean_ws/src/yolo_vision/config/live_table_20260928.json": "d4cdb18aad424cd4565b0bee42c85a2635ea8e24e08f42991fbaed949b9f322d",
+    "/home/rob/table_clean_ws/src/yolo_vision/config/place_config.json": "e69429455c99224b2071e597ab0f11b14c8b155a07ff9f7d48632a99d347be37",
+    "/home/rob/table_clean_ws/src/yolo_vision/config/table_roi.example.json": "e83ddb41e720a6a25f1ac7aca5aea9b3953faa36de03851f45d3753f2762c35d"
+  },
+  "current_clear_table_config": {
+    "rgb_topic": "/camera/color/image_raw",
+    "pointcloud_topic": "/camera/depth/points",
+    "depth_image_topic": "/camera/depth/image_raw",
+    "depth_info_topic": "/camera/depth/camera_info",
+    "output_topic": "/yolo_vision/object_cloud",
+    "target_class": "bowl",
+    "confidence": 0.25,
+    "imgsz": 512,
+    "device": "intel:cpu",
+    "model_path": "yolo26n-seg_openvino_model",
+    "sync_queue_size": 20,
+    "sync_slop": 0.1,
+    "input_timeout": 90.0,
+    "min_points": 30,
+    "expected_width": 1280,
+    "expected_height": 800,
+    "publish_debug": true,
+    "max_source_age": 10.0,
+    "inference_roi": [
+      300,
+      390,
+      950,
+      630
+    ],
+    "inference_tile_size": 512,
+    "tile_overlap": 0.5,
+    "tile_mask_iou": 0.5,
+    "tile_single_confidence": 0.25
+  }
+}

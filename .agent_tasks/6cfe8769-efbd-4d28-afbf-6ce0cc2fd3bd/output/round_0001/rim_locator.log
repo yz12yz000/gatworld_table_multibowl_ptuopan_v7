@@ -1,0 +1,9 @@
+[INFO] [launch]: All log files can be found below /home/rob/.ros/log/2026-10-30-16-31-58-066902-robnuc-316413
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [rim_locator-1]: process started with pid [316496]
+[rim_locator-1] [INFO] [1793349118.579392189] [place_demo_aa28eda239f046869def3a3d850c00bb.round_0001.rim_locator]: {"status": "waiting_input", "task_id": "aa28eda239f046869def3a3d850c00bb", "observation_id": "aa28eda239f046869def3a3d850c00bb/round_0001"}
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[rim_locator-1] [INFO] [1793349129.137258214] [place_demo_aa28eda239f046869def3a3d850c00bb.round_0001.rim_locator]: {"status": "processing", "task_id": "aa28eda239f046869def3a3d850c00bb", "observation_id": "aa28eda239f046869def3a3d850c00bb/round_0001"}
+[INFO] [rim_locator-1]: sending signal 'SIGINT' to process[rim_locator-1]
+[rim_locator-1] [INFO] [1793349129.143877782] [place_demo_aa28eda239f046869def3a3d850c00bb.round_0001.rim_locator]: {"status": "waiting_tf", "task_id": "aa28eda239f046869def3a3d850c00bb", "observation_id": "aa28eda239f046869def3a3d850c00bb/round_0001"}
+[INFO] [rim_locator-1]: process has finished cleanly [pid 316496]

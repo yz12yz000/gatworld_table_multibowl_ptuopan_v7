@@ -1,0 +1,87 @@
+{
+  "task_id": "24e576042c67452db57609045a1f58da",
+  "observation_id": "24e576042c67452db57609045a1f58da/round_0001",
+  "camera_projection": {
+    "model": "rectified_pinhole",
+    "origin": "camera_info",
+    "width": 1280,
+    "height": 800,
+    "k": [
+      614.7130737304688,
+      0.0,
+      636.3009033203125,
+      0.0,
+      614.8883056640625,
+      397.95623779296875,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "frame_id": "camera_color_optical_frame",
+    "source_stamp_ns": 1793353144375737088,
+    "image_stamp_ns": 1793353144377637120
+  },
+  "cloud_transform": {
+    "source_frame": "camera_color_optical_frame",
+    "target_frame": "base_link",
+    "translation": [
+      0.17858988937044337,
+      -0.4382847809591247,
+      0.9676738807420829
+    ],
+    "rotation": [
+      0.8747896754380383,
+      -0.31018570841352633,
+      0.11822028110499652,
+      -0.3529189923742641
+    ],
+    "source_stamp_ns": 1793353144375737088
+  },
+  "poses": [
+    {
+      "object_id": 0,
+      "candidate_id": 0,
+      "position": [
+        0.678615402274314,
+        0.22609234745200735,
+        -0.02275985062497765
+      ],
+      "orientation": [
+        0.15616502386559508,
+        0.9877309782127207,
+        0.0,
+        0.0
+      ],
+      "rpy_deg": [
+        180.0,
+        0.0,
+        162.03125987863126
+      ],
+      "frame_id": "base_link",
+      "tool_frame": "grasp_center",
+      "source_stamp_ns": 1793353144375737088,
+      "selection": "execution_started",
+      "method": "supported_wall_circle_radial",
+      "outside_finger_axis": "positive_y",
+      "origin_pixel": [
+        629.5487458561516,
+        437.75492597474465
+      ],
+      "axis_pixels": [
+        [
+          616.0787641894512,
+          441.7784760131496
+        ],
+        [
+          624.6499794475069,
+          427.6872305287333
+        ],
+        [
+          629.8304874693289,
+          446.808835863228
+        ]
+      ],
+      "axis_length_m": 0.03
+    }
+  ]
+}

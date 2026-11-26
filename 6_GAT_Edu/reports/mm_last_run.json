@@ -1,0 +1,50 @@
+{
+  "status": "model_unavailable_visual_result_pending",
+  "task": "现在让机器人看看前方有没有黄色物块",
+  "robot": "pi@192.168.0.10",
+  "remote_directory": "/home/pi/gat_mm",
+  "uploads": [
+    {
+      "source": "generated/mm_robot_task.py",
+      "destination": "/home/pi/gat_mm/mm_robot_task.py",
+      "status": "uploaded",
+      "output": "Uploaded successfully after remote mkdir -p. The first revision was later replaced by the YUYV-compatible revision."
+    },
+    {
+      "source": "generated/mm_task_plan.json",
+      "destination": "/home/pi/gat_mm/mm_task_plan.json",
+      "status": "uploaded",
+      "reason": "Uploaded successfully after remote mkdir -p. The first revision was later replaced by the YUYV-compatible revision."
+    }
+  ],
+  "launch_command": "ssh -tt pi@192.168.0.10 \"bash -lic 'cd /home/pi/gat_mm && python3 mm_robot_task.py'\"",
+  "launch_status": "completed",
+  "exit_code": 0,
+  "remote_output": "等待 RGB 和单线雷达观测；不会移动机器人。\n观察已保存: mm_yellow_block_observation.json | rgb=True | scan=True | visual_decision=needs_local_qwen3_vl_review\nConnection to 192.168.0.10 closed.",
+  "observation_result": "RGB and LaserScan were captured successfully. Camera encoding was yuv422_yuy2 and was converted to local PPM/PNG. Yellow-block classification was not completed because the configured local Qwen3-VL endpoint at http://127.0.0.1:8000/v1 was unreachable.",
+  "artifacts": [
+    "generated/mm_yellow_block_observation.json",
+    "generated/mm_yellow_block_rgb.ppm",
+    "generated/mm_yellow_block_rgb.png",
+    "generated/mm_yellow_block_scan.json"
+  ],
+  "sensor_summary": {
+    "rgb_encoding": "yuv422_yuy2",
+    "rgb_size": [640, 480],
+    "lidar_frame": "laser_link",
+    "lidar_finite_point_count": 223,
+    "lidar_nearest_valid_range_m": 0.498
+  },
+  "local_model_attempt": {
+    "model": "qwen-local/Qwen3-VL-32B-Instruct",
+    "endpoint": "http://127.0.0.1:8000/v1/chat/completions",
+    "status": "unreachable",
+    "error": "Unable to connect to local server",
+    "visual_result": "undetermined",
+    "needs_reobserve": true
+  },
+  "local_static_checks": {
+    "generated/mm_robot_task.py": "passed: python -m py_compile",
+    "generated/mm_task_plan.json": "passed: JSON parse"
+  }
+}

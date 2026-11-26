@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "method": "per_class_visual_references_no_training_no_averaging",
+  "classes": [
+    "bowl",
+    "tray",
+    "cup",
+    "plate",
+    "knife",
+    "fork",
+    "spoon"
+  ],
+  "base_model_sha256": "48f24206bc8680d60cbbfa296b0140da849669b9515058b72f5a945142df0654",
+  "class_sources": {
+    "bowl": {
+      "model": "/home/rob/table_clean_ws/src/yolo_vision/models/visual_prompt_releases/live_seven_v001/model.pt",
+      "sha256": "d78fcabc90d7562252781ee5254221fb8cb7829c26607e22227c1e39531c0b92",
+      "class_index": 0
+    },
+    "tray": {
+      "model": "/home/rob/table_clean_ws/src/yolo_vision/models/visual_prompt_releases/live_seven_v001/model.pt",
+      "sha256": "d78fcabc90d7562252781ee5254221fb8cb7829c26607e22227c1e39531c0b92",
+      "class_index": 1
+    },
+    "cup": {
+      "model": "/home/rob/table_clean_ws/src/yolo_vision/models/visual_prompt_releases/live_seven_v001/model.pt",
+      "sha256": "d78fcabc90d7562252781ee5254221fb8cb7829c26607e22227c1e39531c0b92",
+      "class_index": 2
+    },
+    "plate": {
+      "model": "/home/rob/table_clean_ws/src/yolo_vision/models/visual_prompt_releases/live_seven_v001/model.pt",
+      "sha256": "d78fcabc90d7562252781ee5254221fb8cb7829c26607e22227c1e39531c0b92",
+      "class_index": 3
+    },
+    "knife": {
+      "model": "/home/rob/table_clean_ws/src/yolo_vision/models/visual_prompt_releases/live_seven_v003/model.pt",
+      "sha256": "47b16a5cea42def0dd5852d11b1e4681cb907f9054c3037ff756c68c9bc295db",
+      "class_index": 4
+    },
+    "fork": {
+      "model": "/home/rob/table_clean_ws/src/yolo_vision/models/visual_prompt_releases/live_seven_v002/model.pt",
+      "sha256": "77613b4ba6e388a760f5e57af6a3ec9d108ac1bd49b66f794d603219fb76abf9",
+      "class_index": 5
+    },
+    "spoon": {
+      "model": "/home/rob/table_clean_ws/src/yolo_vision/models/visual_prompt_releases/live_seven_v001/model.pt",
+      "sha256": "d78fcabc90d7562252781ee5254221fb8cb7829c26607e22227c1e39531c0b92",
+      "class_index": 6
+    }
+  },
+  "model_sha256": "41f209e3b01d31f8cb7e8fd35b7c653302615231a3fe5b242e3c14a9b282a764",
+  "validation_status": "candidate_requires_new_frame_validation"
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": 2,
+  "plan_id": "23d3fc37-69f3-495e-b379-5f103d091479",
+  "task_id": "867950d717ab486988f7ecfbd2796a5c",
+  "observation_id": "867950d717ab486988f7ecfbd2796a5c/round_0001",
+  "scene_revision": "308fbf5bc623b52a65386a608d6e4eb29af1afa06ba6837efa1397ec2985e1e7",
+  "action": "select",
+  "selection": {
+    "object_id": 0,
+    "slot_id": "grid:-0.110630:-0.050630"
+  },
+  "reason": "两只碗均已编号，先收较大的#0，选择其首个可用托盘位。"
+}

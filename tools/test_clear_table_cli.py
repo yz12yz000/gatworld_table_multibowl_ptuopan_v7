@@ -75,12 +75,12 @@ def test_offline_rejects_hardware_flag_and_preserves_existing_output(tmp_path):
     assert not (existing / 'result.json').exists()
 
 
-def test_visual_demo_uses_variable_sizes_grid_and_two_frame_confirmation(tmp_path):
+def test_visual_demo_uses_variable_sizes_grid_and_single_frame_confirmation(tmp_path):
     output=tmp_path/'visual'
     p=invoke(tmp_path,'--offline-demo','--scenario','visual','--output-dir',output)
     assert p.returncode==0,p.stdout+p.stderr
     r=json.loads((output/'result.json').read_text())
-    assert r['success'] and r['verified_placed_count']==3 and r['observation_count']==8
+    assert r['success'] and r['verified_placed_count']==3 and r['observation_count']==4
     motions=[row for row in r['rounds'] if row['motion_count']]
     assert [row['motion_count'] for row in motions]==[7,7,7]
     assert [row['decision']['source']['radius'] for row in motions]==[.075,.06,.05]

@@ -1,0 +1,76 @@
+{
+  "original_task": "现在让机器人看看前方有没有黄色物块",
+  "task_type": "perception_only",
+  "robot": {
+    "ssh_user": "pi",
+    "ssh_host": "192.168.0.10",
+    "remote_directory": "/home/pi/gat_mm",
+    "movement_allowed": false
+  },
+  "interfaces": {
+    "rgb": {
+      "topic": "/camera/image_raw",
+      "message_type": "sensor_msgs/msg/Image",
+      "role": "capture RGB frame for local Qwen3-VL review"
+    },
+    "lidar": {
+      "topic": "/scan",
+      "message_type": "sensor_msgs/msg/LaserScan",
+      "role": "capture one-ring range observation for context"
+    },
+    "published_topics": [],
+    "subscribed_topics": ["/camera/image_raw", "/scan"]
+  },
+  "action_sequence": [
+    {
+      "step": 1,
+      "action": "wait_for_rgb_and_single_line_lidar",
+      "timeout_s": 10.0,
+      "motion": false
+    },
+    {
+      "step": 2,
+      "action": "save_observation_metadata",
+      "outputs": [
+        "mm_yellow_block_observation.json",
+        "mm_yellow_block_rgb.ppm",
+        "mm_yellow_block_scan.json"
+      ],
+      "motion": false
+    },
+    {
+      "step": 3,
+      "action": "download_rgb_artifact_and_local_qwen3_vl_visual_review",
+      "required_model": "qwen-local/Qwen3-VL-32B-Instruct",
+      "execution_location": "local workstation using configured local provider",
+      "expected_output": [
+        "yellow_block.present",
+        "yellow_block.confidence",
+        "yellow_block.candidate_bbox_or_mask",
+        "needs_reobserve"
+      ],
+      "status": "requires_local_model_invocation_after_artifact_download"
+    }
+  ],
+  "coordinate_frames": {
+    "required_for_this_task": false,
+    "calibration_used": false,
+    "note": "No XYZ estimate or arm motion is allowed for this observation-only task."
+  },
+  "visual_confidence": null,
+  "compensation_history": [],
+  "limitations": [
+    "A single LaserScan cannot identify object color or complete 3D geometry.",
+    "The generated ROS2 node captures an RGB PPM artifact and a full LaserScan JSON artifact but does not make a color-threshold guess.",
+    "The camera may publish yuv422_yuy2; the robot-side node converts that encoding to RGB PPM without requiring cv_bridge.",
+    "The yellow-object decision must be produced by the configured local Qwen3-VL model.",
+    "No grasp, height, contact, or success claim is made."
+  ],
+  "failure_states": [
+    "rgb_timeout",
+    "lidar_timeout",
+    "observation_capture_failed",
+    "target_uncertain",
+    "needs_reobserve"
+  ]
+}

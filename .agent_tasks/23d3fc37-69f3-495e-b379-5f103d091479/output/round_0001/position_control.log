@@ -1,0 +1,5 @@
+预检通过：驱动、External Control、静止关节、TF、MoveIt 及任务互斥。
+切换控制器：activate=['scaled_joint_trajectory_controller'], deactivate=[]
+已确认：scaled_joint_trajectory_controller active，其余机械臂运动控制器 inactive。
+位置控制已就绪：scaled_joint_trajectory_controller active；未发送运动目标。
+本次未发送目标。执行抓取：./run_grasp_executor.sh --execute；默认只预览。

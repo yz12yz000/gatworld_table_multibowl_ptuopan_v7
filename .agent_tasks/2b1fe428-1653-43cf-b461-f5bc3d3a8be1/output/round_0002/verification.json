@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "task_id": "ad97df15eb7943d49de6b1d4766404b7",
+  "observation_id": "ad97df15eb7943d49de6b1d4766404b7/round_0002",
+  "scene_revision": "4f1f3a04f12b0a3bfc70b6f2a02dbcd765a290592be2daa0e23257992664d785",
+  "passed": true,
+  "command_attempted": true,
+  "candidate_failures": [],
+  "reason": "",
+  "selected": {
+    "object_id": 1,
+    "candidate_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "slot_id": "grid:0.123120:0.052600"
+  },
+  "verification_id": "156674068e38253c8bd58883eb3064a37f9f4c1e7ada146bf97fbabc293afc2c"
+}

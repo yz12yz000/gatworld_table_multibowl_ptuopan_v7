@@ -77,12 +77,74 @@ def test_missing_or_uncertain_frame_breaks_confirmation_streak():
 def test_empty_grasp_motion_never_verifies_placement():
     c,t=scene();s=ClearTableSession(c);d=s.observe(*visual_observation(t,1));s.record_motion(d)
     for n in [2,3,4]:
-        assert s.observe(*visual_observation(t,n))['reason']=='placement_unverified'
+        assert s.observe(*visual_observation(t,n))['reason']=='placed_source_reappeared'
         assert s.verified_placed_count==0
 
 
-def test_visual_runner_preserves_candidates_and_binds_current_snapshot(monkeypatch,tmp_path):
+def test_edge_occupant_confirms_then_allows_next_bowl_and_new_session():
+    import math
+    from yolo_vision.tray_utils import classify_object
+
+    c,t=scene()
+    c.update(edge_margin=.005,position_tolerance=.005)
+    t.config=c
+    t.sources=t.sources[:2]
+    s=ClearTableSession(c,agent_mode=True)
+    d=s.observe(*visual_observation(t,1))
+    s.record_motion(d)
+    t.simulate_placement(d)
+    # Synthetic landing: the measured center is inside, but its conservative
+    # radius crosses the short edge by 4.2 mm, as in the field failure.
+    landed=t.inside[0]
+    landed['uv'][1]=math.copysign(c['tray_size'][1]/2-landed['radius']+.0042,
+                                landed['uv'][1])
+    landed['id']='grid:' + ':'.join(f'{value:.6f}' for value in landed['uv'])
+    v,b=visual_observation(t,2)
+    occupant=v['objects'][-1]
+    assert classify_object(occupant,v['tray'],c)=='unknown'
+    assert s.observe(v,b)['reason']=='confirming_placement'
+    assert s.verified_placed_count==0
+    assert s.observe(*visual_observation(t,3))['kind']=='ready'
+    assert s.verified_placed_count==1 and s.last_placement is None
+    assert s.known_inside[0]['radius']==landed['radius']
+
+    # A new task also sees the occupant without inheriting the previous ledger.
+    fresh=ClearTableSession(c,agent_mode=True)
+    v,b=visual_observation(t,4)
+    assert fresh.observe(v,b)['kind']=='ready'
+    assert fresh.verified_placed_count==fresh.motion_completed_count==0
+    assert len(fresh.known_inside)==1
+    for option in fresh.list_options():
+        assert option['object_id']==v['objects'][0]['object_id']
+        slot=option['slot']
+        assert all(abs(uv)+slot['reserved_radius']+c['edge_margin'] <= size/2+1e-9
+                   for uv,size in zip(slot['uv'],c['tray_size']))
+        assert math.dist(slot['xy'],v['objects'][-1]['center_xy']) > (
+            slot['reserved_radius']+landed['radius']+c['clearance'])
+
+
+def test_observed_occupancy_still_requires_valid_center_within_tray():
+    from yolo_vision.tray_utils import classify_object, tray_polygon
+
+    c,t=scene()
+    v,_=visual_observation(t,1)
+    tray=v['tray']
+    tray['observed_polygon_xy']=tray_polygon(tray['center_xy'],tray['yaw'],tray['size'])
+    obj=dict(object_id=0,position_valid=True,frame_id='base',radius=.06,
+             center_xy=[tray['center_xy'][0]+tray['size'][0]/2-.01,tray['center_xy'][1]])
+    assert classify_object(obj,tray,c,observed_occupancy=True)=='inside'
+    obj['center_xy'][0]+=.02
+    assert classify_object(obj,tray,c,observed_occupancy=True)=='unknown'
+    obj.update(position_valid=False,center_xy=None,radius=None)
+    assert classify_object(obj,tray,c,observed_occupancy=True)=='unknown'
+
+
+@pytest.mark.parametrize('method', ['visual_rim_circle',
+    'concentric_body_sections_and_observed_upper_extent'])
+def test_visual_runner_preserves_candidates_and_binds_current_snapshot(monkeypatch,tmp_path,method):
     c,t=scene();v,b=visual_observation(t,1)
+    for obj in v['objects']:
+        obj['position_reason']=method
     shot=dict(count=len(v['objects']),ids=[o['object_id'] for o in v['objects']],
               positions=[g['candidates'][0]['position'] for g in b['objects']],physical=v['objects'],tray=v['tray'])
     code,r,_,selected=run_fake(monkeypatch,tmp_path,[shot],False,clear_table=c)
@@ -92,7 +154,9 @@ def test_visual_runner_preserves_candidates_and_binds_current_snapshot(monkeypat
     from pathlib import Path
     cfg=json.loads(Path(r['rounds'][0]['config_snapshots']['grasp']).read_text())
     vision=json.loads(Path(r['rounds'][0]['config_snapshots']['vision']).read_text())
-    assert vision['confidence']==.25 and vision['inference_roi']==[300,390,950,630]
+    assert vision['confidence']==.25 and vision['inference_roi']==json.loads((Path(__file__).resolve().parents[1]/'src/yolo_vision/config/clear_table_vision.json').read_text())['inference_roi']
+    assert vision['scene_classes']==['bowl','tray','cup','plate','spoon'] and vision['inference_tile_size']==0
+    assert vision['class_aliases']=={'plate':'bowl','cup':'bowl'}
     assert cfg['tray_placement']['object_id']==selected[0]['objects'][0]['object_id']
     assert cfg['tray_placement']['source_stamp_ns']==selected[0]['source_stamp_ns']
     assert cfg['grasp_offset']==dict(x=0.,y=0.,z=0.)

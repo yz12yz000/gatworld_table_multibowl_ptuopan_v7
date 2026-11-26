@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "method": "yoloe_visual_prompt_no_training",
+  "classes": [
+    "bowl",
+    "tray",
+    "cup",
+    "plate",
+    "knife",
+    "fork",
+    "spoon"
+  ],
+  "profile": {
+    "schema_version": 1,
+    "annotation": "annotations/atlas.json",
+    "classes": [
+      "bowl",
+      "tray",
+      "cup",
+      "plate",
+      "knife",
+      "fork",
+      "spoon"
+    ],
+    "inference_roi": [
+      0,
+      0,
+      1200,
+      900
+    ],
+    "imgsz": 1280
+  },
+  "annotation": {
+    "schema_version": 1,
+    "image": "images/reference_atlas.png",
+    "image_size": [
+      1200,
+      900
+    ],
+    "objects": [
+      {
+        "class_id": 0,
+        "bbox_xyxy": [
+          71.56989247311827,
+          36.774193548387096,
+          328.77419354838713,
+          263.2258064516129
+        ]
+      },
+      {
+        "class_id": 0,
+        "bbox_xyxy": [
+          482.7741935483871,
+          36.774193548387096,
+          717.6129032258065,
+          263.2258064516129
+        ]
+      },
+      {
+        "class_id": 0,
+        "bbox_xyxy": [
+          884.9583333333334,
+          38.958333333333336,
+          1115.1666666666667,
+          261.0416666666667
+        ]
+      },
+      {
+        "class_id": 1,
+        "bbox_xyxy": [
+          44.45283018867924,
+          353.9433962264151,
+          355.5471698113207,
+          545.4905660377358
+        ]
+      },
+      {
+        "class_id": 2,
+        "bbox_xyxy": [
+          511.07246376811594,
+          338.84057971014494,
+          688.1739130434783,
+          561.159420289855
+        ]
+      },
+      {
+        "class_id": 3,
+        "bbox_xyxy": [
+          853.8571428571429,
+          337.14285714285717,
+          1145.2857142857142,
+          562.8571428571429
+        ]
+      },
+      {
+        "class_id": 4,
+        "bbox_xyxy": [
+          43.80165289256198,
+          719.900826446281,
+          356.198347107438,
+          779.404958677686
+        ]
+      },
+      {
+        "class_id": 5,
+        "bbox_xyxy": [
+          445.94594594594594,
+          711.972972972973,
+          754.0540540540541,
+          786.5675675675676
+        ]
+      },
+      {
+        "class_id": 6,
+        "bbox_xyxy": [
+          845.7142857142857,
+          661.6938775510204,
+          1154.2857142857142,
+          838.0204081632653
+        ]
+      }
+    ]
+  },
+  "ultralytics_version": "8.4.89",
+  "base_model_sha256": "48f24206bc8680d60cbbfa296b0140da849669b9515058b72f5a945142df0654",
+  "reference_sha256": "16b4bb7304d6e48e689ac847fe4d713d7f6baf5d93dfd2bf798927241214c36f",
+  "annotation_sha256": "2377323f4d3473fa7f0a5388ac8c91f95e5298f8367b11615bc402c6deccbead",
+  "model_sha256": "47b16a5cea42def0dd5852d11b1e4681cb907f9054c3037ff756c68c9bc295db",
+  "validation_status": "reference_smoke_only_not_hardware_approved"
+}

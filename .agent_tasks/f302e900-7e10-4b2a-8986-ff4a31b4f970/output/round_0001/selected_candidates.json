@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "task_id": "8d30788100ef4c71b69ef62cbd875688",
+  "observation_id": "8d30788100ef4c71b69ef62cbd875688/round_0001",
+  "source_stamp_ns": 1794724369453182976,
+  "frame_id": "base_link",
+  "tool_frame": "grasp_center",
+  "objects": [
+    {
+      "object_id": 0,
+      "distance": 0.8297962792752684,
+      "candidates": [
+        {
+          "candidate_id": 0,
+          "position": [
+            0.8264884207597081,
+            0.07401861555854106,
+            -0.019764049848864484
+          ],
+          "orientation": [
+            0.734747442133422,
+            -0.6783407670768385,
+            0.0,
+            0.0
+          ],
+          "geometry": {
+            "wall_radius": 0.0125,
+            "wall_count": 86,
+            "wall_span": 0.021486448874885128,
+            "wall_residual": 0.0008891431105762059,
+            "anchor_plane_distance": 0.002695578946440859,
+            "wall_tilt_deg": 3.247648001612401,
+            "corroborating_radius": 0.018750000000000003,
+            "corroborating_count": 137,
+            "normal_change_deg": 2.9898033832086788,
+            "searched_contacts": 1,
+            "rejected_neighborhoods": {},
+            "method": "supported_wall_circle_radial",
+            "circle_center_xy": [
+              0.8569398723040857,
+              0.07645357524719011
+            ],
+            "circle_radius": 0.03049879186894714,
+            "circle_residual": 0.0020624309956635183,
+            "circle_coverage_deg": 158.3639668403668,
+            "circle_inlier_ratio": 0.5384615384615384,
+            "circle_inlier_count": 126,
+            "circle_sector_count": 6,
+            "circle_min_coverage_deg": 120.0,
+            "circle_min_sector_count": 4,
+            "circle_input_count": 296,
+            "circle_sample_count": 234,
+            "measured_wall_normal": [
+              -0.9803147443006296,
+              -0.1891390368904335,
+              0.056651803421866945
+            ],
+            "radial_wall_deviation_deg": 6.348537437991165,
+            "radial_contact_error": 4.985670746172205e-05,
+            "outside_finger_axis": "positive_y",
+            "tool_tilt_deg": 0.0
+          },
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "rejected": []
+}

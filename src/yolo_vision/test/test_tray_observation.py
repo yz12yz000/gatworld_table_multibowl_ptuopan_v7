@@ -286,3 +286,29 @@ def test_missing_tray_model_fails_initialization_before_bowl_model_and_sensors(m
     assert len(loads) == 1 and loads[0][0] == tmp_path / 'models/tray-seg.pt'
     assert loads[0][1].device == 'cpu' and loads[0][1].inference_roi is None
     assert loads[0][2] == {'require_target': True}
+
+
+@pytest.mark.parametrize('case', ['empty', 'valid', 'invalid_depth'])
+def test_agent_rgb_is_exact_segmentation_frame_even_without_valid_targets(monkeypatch, case):
+    from copy import deepcopy
+    node = enable_tray(FakeNode(monkeypatch, [[] if case == 'empty' else result()]), monkeypatch)
+    if case == 'invalid_depth':
+        node.xyz[:] = 0.
+    published, segmented, encoded = [], [], []
+    node.rgb_pub = NS(publish=published.append)
+    node.bridge.cv2_to_imgmsg = lambda bgr, **kwargs: encoded.append(bgr) or NS(header=None)
+    original = node.segmenter.predict_all
+    node.segmenter.predict_all = lambda bgr: segmented.append(bgr) or original(bgr)
+    frames = pair()
+    frames[0].header = deepcopy(frames[0].header)
+    frames[0].header.stamp.nanosec += 1000  # Synchronized pairs need not have equal stamps.
+    node.on_pair(*frames)
+    assert node.state == {'empty':'no_targets', 'valid':'success', 'invalid_depth':'failed'}[case]
+    assert len(published) == 1 and encoded[0] is segmented[0]
+    assert published[0].header == frames[0].header
+    payload = node.reports[-1]
+    assert payload['rgbd_pair']['rgb_stamp_ns'] == 99_000_001_042
+    assert payload['rgbd_pair']['depth_stamp_ns'] == payload['source_stamp_ns'] == 99_000_000_042
+    if case != 'empty':
+        obj = payload['objects' if case == 'valid' else 'rejected'][0]
+        assert obj['pixel_bbox'] == [0, 0, 3, 2]

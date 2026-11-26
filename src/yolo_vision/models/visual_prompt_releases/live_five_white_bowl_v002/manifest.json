@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "method": "visual_prompts_per_class_no_training_no_averaging",
+  "classes": [
+    "bowl",
+    "tray",
+    "cup",
+    "plate",
+    "spoon"
+  ],
+  "base_model_sha256": "48f24206bc8680d60cbbfa296b0140da849669b9515058b72f5a945142df0654",
+  "class_sources": {
+    "bowl": {
+      "model": "/home/rob/table_clean_ws/src/yolo_vision/models/visual_prompt_releases/live_five_white_bowl_v001/model.pt",
+      "sha256": "bb8c59a7b38094b1e7cc55f066e0a7a6f984eef09e0474f70271c2ff823574a0"
+    },
+    "tray": {
+      "model": "/home/rob/table_clean_ws/src/yolo_vision/models/visual_prompt_releases/live_five_v001/model.pt",
+      "sha256": "f792d3ec08f59bd9426ec40073ed1cee30291c6df02edda9349ba0b686428a87"
+    },
+    "cup": {
+      "model": "/home/rob/table_clean_ws/src/yolo_vision/models/visual_prompt_releases/live_five_v001/model.pt",
+      "sha256": "f792d3ec08f59bd9426ec40073ed1cee30291c6df02edda9349ba0b686428a87"
+    },
+    "plate": {
+      "model": "/home/rob/table_clean_ws/src/yolo_vision/models/visual_prompt_releases/live_five_v001/model.pt",
+      "sha256": "f792d3ec08f59bd9426ec40073ed1cee30291c6df02edda9349ba0b686428a87"
+    },
+    "spoon": {
+      "model": "/home/rob/table_clean_ws/src/yolo_vision/models/visual_prompt_releases/live_five_v001/model.pt",
+      "sha256": "f792d3ec08f59bd9426ec40073ed1cee30291c6df02edda9349ba0b686428a87"
+    }
+  },
+  "model_sha256": "f2878148c759dc5c0626e0ac25bdeb646b1b19eac75ded9927dec03f285f3b3e",
+  "non_bowl_prompts_bitwise_unchanged": true,
+  "validation_status": "candidate_visual_only",
+  "hardware_motion": false
+}

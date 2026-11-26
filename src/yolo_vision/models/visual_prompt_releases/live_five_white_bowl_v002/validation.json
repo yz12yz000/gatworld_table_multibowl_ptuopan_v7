@@ -1,0 +1,45 @@
+{
+  "method": "native_visual_prompt_reference_sheet_then_per_class_bowl_update",
+  "training": false,
+  "hardware_motion": false,
+  "selected_model": "models/visual_prompt_releases/live_five_white_bowl_v002/model.pt",
+  "non_bowl_prompt_embeddings_unchanged": true,
+  "same_scene_new_frames": [
+    {
+      "image": "/home/rob/table_clean_ws/debug_output/white_bowl_20261030/validation_capture/frame_001.png",
+      "before": 0.34728652238845825,
+      "after": 0.6293486952781677
+    },
+    {
+      "image": "/home/rob/table_clean_ws/debug_output/white_bowl_20261030/validation_capture/frame_002.png",
+      "before": 0.3492448329925537,
+      "after": 0.6188244819641113
+    },
+    {
+      "image": "/home/rob/table_clean_ws/debug_output/white_bowl_20261030/validation_capture/frame_003.png",
+      "before": 0.28242766857147217,
+      "after": 0.5730249881744385
+    }
+  ],
+  "historical_replay": [
+    {
+      "image": "/home/rob/table_clean_ws/debug_output/live_containers_20261022/new_capture/frame_001.png",
+      "counts": {
+        "bowl": 3,
+        "tray": 1,
+        "spoon": 0
+      },
+      "best_matched_mask_iou_all_objects": 1.0
+    },
+    {
+      "image": "/home/rob/table_clean_ws/visual_prompt_library/images/live_five_table_20261022.png",
+      "counts": {
+        "bowl": 5,
+        "tray": 1,
+        "spoon": 1
+      },
+      "best_matched_mask_iou_all_objects": 1.0
+    }
+  ],
+  "limitations": "Three later frames of unchanged arrangement, not independent poses; confidence improvement is not measured recognition accuracy or grasp success."
+}

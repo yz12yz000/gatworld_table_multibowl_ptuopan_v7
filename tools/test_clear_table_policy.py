@@ -105,13 +105,13 @@ def test_initial_unlocalized_object_remains_unresolved_after_disappearing(depth_
     assert not session.used_positions
 
 
-def test_preoccupied_bowl_missing_blocks_next_selection():
+def test_preoccupied_bowl_missing_keeps_occupancy_without_blocking_next_selection():
     session, table = setup_scene()
     assert observe(session, table, 1)['slot']['id'] != 'A'
     table.inside = []
     second = observe(session, table, 2)
-    assert second['kind'] == 'observe_again'
-    assert second['reason'] == 'observation_objects_missing'
+    assert second['kind'] == 'ready'
+    assert second['slot']['id'] != 'A'
     assert len(session.known_inside) == 1
 
 
@@ -168,7 +168,7 @@ def test_small_continuous_occupant_drift_updates_record_without_ghost_occupancy(
     assert len(session.known_inside) == 3  # Two prior occupants and one new bowl.
 
 
-def test_last_placed_bowl_missing_stays_pending_and_reserved_until_seen():
+def test_last_placed_bowl_missing_stays_reserved_without_blocking_next_selection():
     session, table = setup_scene()
     first = observe(session, table, 1)
     session.record_motion(first)
@@ -176,8 +176,10 @@ def test_last_placed_bowl_missing_stays_pending_and_reserved_until_seen():
     placed = table.inside.pop()
     for index in (2, 3):
         decision = observe(session, table, index)
-        assert decision['kind'] == 'observe_again'
-        assert session.last_placement is not None
+        assert decision['kind'] == 'ready'
+        assert decision['slot']['id'] != first['slot']['id']
+        assert len(session.estimated_placements) == 1
+        assert session.last_placement is None
         assert session.verified_placed_count == 0
         assert session.used_positions == {first['slot']['id']}
     table.inside.append(placed)
@@ -193,10 +195,8 @@ def test_motion_ack_without_source_removal_or_new_occupancy_never_verifies():
     session.record_motion(first)
     for index in (2, 3, 4):
         decision = observe(session, table, index)
-        assert decision['kind'] == 'observe_again'
-        assert decision['reason'] == 'placement_unverified'
-        assert decision['verification']['source_absent'] is False
-        assert decision['verification']['new_at_slot'] is False
+        assert decision['kind'] == 'stop'
+        assert decision['reason'] == 'placed_source_reappeared'
     assert session.motion_completed_count == 1 and session.verified_placed_count == 0
 
 

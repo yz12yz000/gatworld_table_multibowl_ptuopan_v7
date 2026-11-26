@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "task_id": "fb4b32cf626340ce933cd89e8fbb93cf",
+  "observation_id": "fb4b32cf626340ce933cd89e8fbb93cf/round_0003",
+  "source_stamp_ns": 1794724839757639936,
+  "frame_id": "base_link",
+  "tool_frame": "grasp_center",
+  "objects": [],
+  "rejected": [
+    {
+      "object_id": 0,
+      "reason": "pose_not_found:circle_radius_out_of_range"
+    }
+  ]
+}

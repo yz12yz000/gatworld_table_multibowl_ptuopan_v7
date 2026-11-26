@@ -1,0 +1,16 @@
+{
+  "plan_id": "33d1aa3f-3355-4b8f-b742-328ba0142699",
+  "argv": [
+    "bash",
+    "/home/rob/table_clean_ws/run_clear_table.sh",
+    "--task-policy",
+    "/home/rob/table_clean_ws/.agent_tasks/33d1aa3f-3355-4b8f-b742-328ba0142699/task_policy.json",
+    "--output-dir",
+    "/home/rob/table_clean_ws/.agent_tasks/33d1aa3f-3355-4b8f-b742-328ba0142699/output",
+    "--agent-decision-dir",
+    "/home/rob/table_clean_ws/.agent_tasks/33d1aa3f-3355-4b8f-b742-328ba0142699/decisions",
+    "--agent-round-protocol",
+    "v3"
+  ],
+  "mode": "preview"
+}

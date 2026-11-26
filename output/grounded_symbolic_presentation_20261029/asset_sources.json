@@ -1,0 +1,64 @@
+{
+  "assets": {
+    "initial.jpg": {
+      "source": "/home/rob/table_clean_ws/debug_output/implement1029_validation/gpt_replay_two_bowls/camera_rgb.jpg",
+      "sha256": "078ec77609ed59be32903658bd11091dcecc36f0ab7c4a1d9ec89c862f0b02d4"
+    },
+    "occupied.jpg": {
+      "source": "/home/rob/table_clean_ws/debug_output/implement1029_validation/gpt_replay_after_green/camera_rgb.jpg",
+      "sha256": "fca2f6deac3bf78641ba1d7e2fd282c5c51419f7abe48f9d2686a91ec09e4527"
+    },
+    "initial_overlay.jpg": {
+      "source": "/home/rob/table_clean_ws/debug_output/implement1029_validation/gpt_replay_two_bowls/agent_overlay.jpg",
+      "sha256": "21089ef50061f372a7da42feddf4c3d781828df67de3bb6f4eb6a6bc0d266818"
+    },
+    "occupied_overlay.jpg": {
+      "source": "/home/rob/table_clean_ws/debug_output/implement1029_validation/gpt_replay_after_green/agent_overlay.jpg",
+      "sha256": "c96a55c1aeaaa41eb3bce4ca1b0bf2bf54490cc35df91aa3eadbef35b0f4d0a1"
+    },
+    "storyboard.png": {
+      "source": "/home/rob/table_clean_ws/output/symbolic_agent_presentation_20261029/assets/agent_method_storyboard.png",
+      "sha256": "acbea6680f26fabb66f2824d4aa8e7aa0a81f6d58a6daf00364de1e4260c80ca"
+    },
+    "reference.jpg": {
+      "source": "/home/rob/table_clean_ws/src/yolo_vision/models/visual_prompt_releases/live_five_v001/reference_overlay.jpg",
+      "sha256": "62324d0654a341b2095d7692ded3ce80ad7e690ea2dc7987fc74fbfe5c5e3726"
+    },
+    "multi.png": {
+      "source": "/home/rob/table_clean_ws/debug_output/live_five_visual_prompts_20261022/results/image_001/table_2x.png",
+      "sha256": "4dadabf22ded2d4d4cd7a644ac5ef26d4312555bcc6b002b7d5b1ba2a1a335fd"
+    },
+    "pattern.png": {
+      "source": "/home/rob/table_clean_ws/debug_output/yoloe_joint_validation_20261022/pattern/image_001/table_2x.png",
+      "sha256": "d50eba38a17f1770542b5df45464121e06bda4eb7b1f20fe024f6b2c3b8ad551"
+    },
+    "gray.png": {
+      "source": "/home/rob/table_clean_ws/debug_output/yoloe_joint_validation_20261022/gray/image_002/table_2x.png",
+      "sha256": "e55ed47a3aae731b9a2d8eaf9798b462776b2fc799582caa15f04e3b0697e952"
+    },
+    "replay.png": {
+      "source": "/home/rob/table_clean_ws/debug_output/implement1029_validation/yolo_historical_replay/image_002/table_2x.png",
+      "sha256": "ae22d5d3b287f282d4df3e195447109618911cf18ae382f8d333d2661242e7ab"
+    },
+    "geometry.png": {
+      "source": "built-in image_gen",
+      "prompt": "image_prompt.txt",
+      "model": "not exposed",
+      "sha256": "cfefe16c14b26ad14eae09d8520ed74eb9a466ee0a60fa585f8fbc8e229c19fe"
+    }
+  },
+  "slide_sources": [
+    "Scope: current bowl-handling pipeline; no stacking or global packing optimality claim. Method: implement1029.md; tools/place_rounds.py.",
+    "Sources: tools/build_table_visual_prompt.py; clear_table_vision.json; recorded RGB-D replay, 29 Oct 2026. Reference example is not an independent test.",
+    "Implementation: placement_grid.py; ClearTableSession.check_layout(); candidate-specific compensation described in implement_new2.md.",
+    "Current v3: Agent chooses object_id + slot_id; local execution retains available grasps. Sources: implement1029.md; tools/place_rounds.py.",
+    "Sources: ClearTableSession.observe(), record_motion(); implement1029.md. Remaining layout entries have no precomputed motion guarantee.",
+    "Sources: yoloe_joint_validation_20261022; live_five_visual_prompts_20261022/README.md. Confidence values are not accuracy measurements.",
+    "29 Oct 2026: three GPT replay cases passed; zero motion/gripper commands. Sources: implement1029_validation/summary.json; symbolic_agent_comparison.json.",
+    "Sources: docs/implement1029_validation.md; debug_output/implement1029_validation/summary.json. MoveIt tests use synthetic feedback/execution interfaces."
+  ],
+  "generated_illustrations": [
+    "geometry.png",
+    "storyboard.png"
+  ]
+}

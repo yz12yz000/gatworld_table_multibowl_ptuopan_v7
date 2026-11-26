@@ -1,0 +1,872 @@
+{
+  "task_id": "390130a098cb428a880647d0d4a7c4d9",
+  "observation_id": "390130a098cb428a880647d0d4a7c4d9/round_0003",
+  "namespace": "/place_demo_390130a098cb428a880647d0d4a7c4d9/round_0003",
+  "source_not_before_ns": 1793351546880844261,
+  "task_deadline_monotonic_ns": 9470357824344,
+  "supervisor_pid": 441487,
+  "supervisor_start_ticks": 856770,
+  "mode": "execute",
+  "completed_count": 0,
+  "plan_id": "d64cc54f-6fe6-4fe4-9dd2-16397fe9cb1f",
+  "config_snapshots": {
+    "vision": "/home/rob/table_clean_ws/.agent_tasks/d64cc54f-6fe6-4fe4-9dd2-16397fe9cb1f/output/round_0003/effective_vision_config.json",
+    "rim": "/home/rob/table_clean_ws/.agent_tasks/d64cc54f-6fe6-4fe4-9dd2-16397fe9cb1f/output/round_0003/effective_rim_config.json",
+    "grasp": null
+  },
+  "home_check": {
+    "tolerance_rad": 0.01,
+    "expected": {
+      "shoulder_pan_joint": 5.452189922332764,
+      "shoulder_lift_joint": -1.7065321407713832,
+      "elbow_joint": -1.8778775930404663,
+      "wrist_1_joint": -1.1240374010852356,
+      "wrist_2_joint": 1.568919062614441,
+      "wrist_3_joint": 0.7025181651115417
+    },
+    "actual": {
+      "shoulder_lift_joint": -1.706639905969137,
+      "elbow_joint": -1.8778237104415894,
+      "wrist_1_joint": -1.1239481431296845,
+      "wrist_2_joint": 1.5689681768417358,
+      "wrist_3_joint": 0.7024239897727966,
+      "shoulder_pan_joint": 5.452118396759033
+    },
+    "velocity": {
+      "shoulder_lift_joint": 0.0,
+      "elbow_joint": -0.0,
+      "wrist_1_joint": -0.0,
+      "wrist_2_joint": 0.0,
+      "wrist_3_joint": 0.0,
+      "shoulder_pan_joint": 0.0
+    }
+  },
+  "camera_rgb_header": {
+    "stamp_ns": 1793351553878195968,
+    "frame_id": "camera_color_optical_frame"
+  },
+  "base_cloud": "/home/rob/table_clean_ws/.agent_tasks/d64cc54f-6fe6-4fe4-9dd2-16397fe9cb1f/output/round_0003/base_cloud.npz",
+  "detection_overlay": "/home/rob/table_clean_ws/.agent_tasks/d64cc54f-6fe6-4fe4-9dd2-16397fe9cb1f/output/round_0003/detection_overlay.png",
+  "detection_image_header": {
+    "stamp_ns": 1793351553878195968,
+    "frame_id": "camera_color_optical_frame"
+  },
+  "clear_table_decision": {
+    "kind": "observe_again",
+    "reason": "tray_inconsistent_depth"
+  },
+  "tray_state": {
+    "motion_completed_count": 1,
+    "verified_placed_count": 0,
+    "estimated_placed_count": 0,
+    "estimated_placements": [],
+    "used_positions": [
+      "grid:0.125269:-0.065269"
+    ],
+    "last_placement": {
+      "source": {
+        "object_id": 1,
+        "point_count": 2859,
+        "confidence": 0.39048150181770325,
+        "pixel_bbox": [
+          629,
+          444,
+          687,
+          502
+        ],
+        "manipulation_class": "bowl",
+        "mask_pixels": 2859,
+        "valid_depth_points": 2859,
+        "valid_depth_ratio": 1.0,
+        "center_xy": [
+          -0.6730954015399697,
+          -0.12407773935149385
+        ],
+        "center_z": -0.014598183621586448,
+        "estimated_radius": 0.0603842672667631,
+        "estimated_diameter": 0.1207685345335262,
+        "observed_rim_radius": 0.05303339000321867,
+        "size_uncertainty": 0.004346713595751944,
+        "radius": 0.06473098086251505,
+        "rim_fit_residual": 0.002173356797875972,
+        "rim_fit_coverage_deg": 231.00046103244102,
+        "rim_fit_inlier_ratio": 0.6702127659574468,
+        "position_valid": true,
+        "frame_id": "base",
+        "position_reason": "visual_rim_circle",
+        "source_stamp_ns": 1793351397597775872
+      },
+      "slot": {
+        "id": "grid:0.125269:-0.065269",
+        "uv": [
+          0.12526901913748495,
+          -0.06526901913748495
+        ],
+        "xy": [
+          -0.3590538968002433,
+          -0.5482157571816473
+        ],
+        "reserved_radius": 0.06973098086251506,
+        "remaining_candidate_count": 0,
+        "boundary_clearance": 0.0050000000000000044
+      },
+      "inside_uv": [
+        [
+          -0.12633050638870214,
+          -0.029363519923362745
+        ]
+      ],
+      "other_sources": []
+    },
+    "remaining_sources": [
+      [
+        -0.6730954015399697,
+        -0.12407773935149385
+      ]
+    ],
+    "empty_confirmations": 0,
+    "minimum_object_count": 2,
+    "failed_options": [],
+    "replans_used": 0,
+    "known_inside": [
+      {
+        "uv": [
+          -0.12633050638870214,
+          -0.029363519923362745
+        ],
+        "radius": 0.0799211005909595
+      },
+      {
+        "uv": [
+          0.12526901913748495,
+          -0.06526901913748495
+        ],
+        "radius": 0.11473098086251506,
+        "estimated": true,
+        "evidence": "completed_release_and_return"
+      }
+    ],
+    "unhandled": [],
+    "last_layout": {
+      "observation_id": "390130a098cb428a880647d0d4a7c4d9/round_0001",
+      "layout": [
+        {
+          "object_id": 1,
+          "slot_id": "grid:0.125269:-0.065269"
+        }
+      ],
+      "reason": "仅白碗在托盘外；选托盘空闲端位，与已在托盘中的绿碗保持充分间距，其余区域保留给后续观察。"
+    },
+    "layout_rejections": [],
+    "policy": {
+      "limits": {
+        "deadline_s": 900,
+        "max_observation_rounds": 30,
+        "max_reobservations": 2,
+        "max_replans": 12
+      },
+      "mode": "execute",
+      "model": {
+        "model": "gpt-6-sol",
+        "plan_hash": "76c7fc2111ca9d7629a1ddc05826042fe74518620a910d3a19d810da1e7c4a16",
+        "provider": "openai"
+      },
+      "plan_id": "d64cc54f-6fe6-4fe4-9dd2-16397fe9cb1f",
+      "priority": {
+        "order": "largest_first",
+        "regions": []
+      },
+      "runner_protocol_version": "table-runner-v1",
+      "schema_version": 1,
+      "selector": {
+        "kind": "all_bowls"
+      },
+      "task_type": "clear_table",
+      "workspace_revision": "release:table-clean-v1"
+    }
+  },
+  "scene_revision": "100c0d333a33b1d59e2ca5aeb32d8e28dae24460d01bde82650b53b09d108399",
+  "kind": "retry",
+  "error": "tray_inconsistent_depth",
+  "statuses": {
+    "rim_locator": {
+      "status": "success",
+      "task_id": "390130a098cb428a880647d0d4a7c4d9",
+      "observation_id": "390130a098cb428a880647d0d4a7c4d9/round_0003",
+      "source_stamp_ns": 1793351553875875072,
+      "object_count": 2,
+      "objects": [
+        {
+          "object_id": 0,
+          "distance": 0.668122185747952,
+          "xyz": [
+            0.5191023464066729,
+            0.42061860282648883,
+            -0.004971571826571819
+          ],
+          "rpy": [
+            3.141592653589793,
+            0.0,
+            -3.057263077730671
+          ],
+          "candidate_count": 357,
+          "grasp_candidate_count": 8,
+          "local_count": 35,
+          "geometry": {
+            "wall_radius": 0.0125,
+            "wall_count": 72,
+            "wall_span": 0.020519141272976275,
+            "wall_residual": 0.0005084795418403086,
+            "anchor_plane_distance": 0.004516460900198378,
+            "wall_tilt_deg": 14.161587717985622,
+            "corroborating_radius": 0.018750000000000003,
+            "corroborating_count": 149,
+            "normal_change_deg": 2.0020170010528227,
+            "searched_contacts": 15,
+            "rejected_neighborhoods": {
+              "pose_not_found:wall_normal_out_of_range": 8,
+              "pose_not_found:wall_fit_residual": 20,
+              "pose_not_found:degenerate_wall_neighborhood": 7,
+              "pose_not_found:uncorroborated_wall_normal": 4,
+              "pose_not_found:insufficient_wall_points": 2,
+              "pose_not_found:anchor_not_on_wall": 1
+            },
+            "method": "supported_wall_circle_radial",
+            "circle_center_xy": [
+              0.5246602119755428,
+              0.3548684270007127
+            ],
+            "circle_radius": 0.06445245502390524,
+            "circle_residual": 0.0021870973874951963,
+            "circle_coverage_deg": 238.16139659982963,
+            "circle_inlier_ratio": 0.6838235294117647,
+            "circle_inlier_count": 186,
+            "circle_sector_count": 6,
+            "circle_min_coverage_deg": 120.0,
+            "circle_min_sector_count": 4,
+            "circle_input_count": 357,
+            "circle_sample_count": 272,
+            "measured_wall_normal": [
+              0.0802703985239829,
+              0.9662812336210815,
+              -0.24465739447750634
+            ],
+            "radial_wall_deviation_deg": 9.580469727986396,
+            "radial_contact_error": 0.0015322060027462836,
+            "outside_finger_axis": "positive_y",
+            "tool_tilt_deg": 0.0
+          }
+        },
+        {
+          "object_id": 1,
+          "distance": 0.7129210574421905,
+          "xyz": [
+            0.34931110259845877,
+            0.6214806414892905,
+            0.006039484819226559
+          ],
+          "rpy": [
+            3.141592653589793,
+            0.0,
+            -2.7262123799533313
+          ],
+          "candidate_count": 273,
+          "grasp_candidate_count": 8,
+          "local_count": 34,
+          "geometry": {
+            "wall_radius": 0.0125,
+            "wall_count": 69,
+            "wall_span": 0.021066177360374173,
+            "wall_residual": 0.0011161697188340083,
+            "anchor_plane_distance": 0.003956164572620275,
+            "wall_tilt_deg": 14.533309635934136,
+            "corroborating_radius": 0.018750000000000003,
+            "corroborating_count": 128,
+            "normal_change_deg": 2.7913270157003667,
+            "searched_contacts": 9,
+            "rejected_neighborhoods": {
+              "pose_not_found:anchor_not_on_wall": 8,
+              "pose_not_found:wall_fit_residual": 8,
+              "pose_not_found:wall_normal_out_of_range": 3,
+              "pose_not_found:degenerate_wall_neighborhood": 1,
+              "pose_not_found:uncorroborated_wall_normal": 3,
+              "pose_not_found:insufficient_wall_points": 1
+            },
+            "method": "supported_wall_fallback",
+            "circle_fallback_reason": "pose_not_found:circle_insufficient_coverage",
+            "circle_fit_rejected": {
+              "circle_center_xy": [
+                0.37013872676167664,
+                0.5753689405456577
+              ],
+              "circle_radius": 0.05102654769132342,
+              "circle_residual": 0.002092495314014514,
+              "circle_coverage_deg": 117.55348546262607,
+              "circle_inlier_ratio": 0.8,
+              "circle_inlier_count": 148,
+              "circle_sector_count": 4,
+              "circle_min_coverage_deg": 120.0,
+              "circle_min_sector_count": 4,
+              "circle_input_count": 273,
+              "circle_sample_count": 185,
+              "rim_component_count": 2545,
+              "rim_z_top": 0.007841415261726475,
+              "rim_z_min": -0.000528518906261155,
+              "rim_z_max": 0.013855594969740093
+            },
+            "outside_finger_axis": "positive_y",
+            "measured_wall_normal": [
+              -0.39062545600585485,
+              0.8856858703057541,
+              -0.2509428067527666
+            ],
+            "tool_tilt_deg": 0.0
+          }
+        }
+      ],
+      "rejected": [],
+      "cloud_transform": {
+        "source_frame": "camera_color_optical_frame",
+        "target_frame": "base_link",
+        "translation": [
+          0.17858988937044337,
+          -0.4382847809591247,
+          0.9676738807420829
+        ],
+        "rotation": [
+          0.8747896754380383,
+          -0.31018570841352633,
+          0.11822028110499652,
+          -0.3529189923742641
+        ],
+        "source_stamp_ns": 1793351553875875072
+      },
+      "ordered_object_ids": [
+        0,
+        1
+      ]
+    },
+    "yolo_vision": {
+      "status": "success",
+      "detected_count": 2,
+      "object_count": 2,
+      "objects": [
+        {
+          "object_id": 0,
+          "point_count": 3907,
+          "confidence": 0.8089913725852966,
+          "pixel_bbox": [
+            499,
+            407,
+            566,
+            475
+          ],
+          "manipulation_class": "bowl",
+          "mask_pixels": 3907,
+          "valid_depth_points": 3907,
+          "valid_depth_ratio": 1.0,
+          "center_xy": [
+            -0.5230608391873669,
+            -0.3539374821914129
+          ],
+          "center_z": -0.007235870520088217,
+          "estimated_radius": 0.07555989289107329,
+          "estimated_diameter": 0.15111978578214658,
+          "observed_rim_radius": 0.0635901030486039,
+          "size_uncertainty": 0.004421487369567314,
+          "radius": 0.0799813802606406,
+          "rim_fit_residual": 0.002210743684783657,
+          "rim_fit_coverage_deg": 252.39808513235647,
+          "rim_fit_inlier_ratio": 0.56640625,
+          "position_valid": true,
+          "frame_id": "base",
+          "position_reason": "visual_rim_circle"
+        },
+        {
+          "object_id": 1,
+          "point_count": 2577,
+          "confidence": 0.3307972848415375,
+          "pixel_bbox": [
+            392,
+            384,
+            450,
+            436
+          ],
+          "manipulation_class": "bowl",
+          "mask_pixels": 2578,
+          "valid_depth_points": 2577,
+          "valid_depth_ratio": 0.9996121024049651,
+          "center_xy": [
+            -0.3733793823604782,
+            -0.5643379122802454
+          ],
+          "center_z": 0.0019673499702573287,
+          "estimated_radius": 0.06917171714512549,
+          "estimated_diameter": 0.13834343429025098,
+          "observed_rim_radius": 0.060348708124986224,
+          "size_uncertainty": 0.004396088956376198,
+          "radius": 0.07356780610150168,
+          "rim_fit_residual": 0.002198044478188099,
+          "rim_fit_coverage_deg": 121.16053070665362,
+          "rim_fit_inlier_ratio": 0.6893939393939394,
+          "position_valid": true,
+          "frame_id": "base",
+          "position_reason": "visual_rim_circle"
+        }
+      ],
+      "class_name": "bowl",
+      "rejected": [],
+      "tray": {
+        "status": "invalid",
+        "frame_id": "base",
+        "reason": "tray_inconsistent_depth"
+      },
+      "obstacles": [],
+      "perception": {
+        "mode": "single_yoloe_scene",
+        "model_inferences": 1,
+        "roi": [
+          330,
+          375,
+          930,
+          595
+        ],
+        "class_counts": {
+          "bowl": 2,
+          "tray": 1,
+          "spoon": 0
+        }
+      },
+      "rgbd_pair": {
+        "rgb_stamp_ns": 1793351553878195968,
+        "depth_stamp_ns": 1793351553875875072,
+        "rgb_frame_id": "camera_color_optical_frame",
+        "depth_frame_id": "camera_color_optical_frame",
+        "sync_slop_s": 0.1,
+        "width": 1280,
+        "height": 800
+      },
+      "camera_to_base_matrix": [
+        [
+          -0.779617582862909,
+          0.45925014540561804,
+          -0.42577661800046507,
+          -0.17858988937044343
+        ],
+        [
+          0.6261388753487286,
+          0.5584660222350658,
+          -0.5441192983032052,
+          0.4382847809591247
+        ],
+        [
+          -0.0121050926483309,
+          -0.6908002648768033,
+          -0.7229442999139795,
+          0.9676738807420829
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "camera_projection": {
+        "model": "rectified_pinhole",
+        "origin": "camera_info",
+        "width": 1280,
+        "height": 800,
+        "k": [
+          614.7130737304688,
+          0.0,
+          636.3009033203125,
+          0.0,
+          614.8883056640625,
+          397.95623779296875,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "frame_id": "camera_color_optical_frame",
+        "source_stamp_ns": 1793351553875875072,
+        "image_stamp_ns": 1793351553878195968
+      },
+      "source_stamp_ns": 1793351553875875072,
+      "rgb_depth_delta_s": 0.002320896,
+      "task_id": "390130a098cb428a880647d0d4a7c4d9",
+      "observation_id": "390130a098cb428a880647d0d4a7c4d9/round_0003",
+      "source_not_before_ns": 1793351546880844261
+    }
+  },
+  "history": [
+    {
+      "node": "rim_locator",
+      "status": {
+        "status": "waiting_input",
+        "task_id": "390130a098cb428a880647d0d4a7c4d9",
+        "observation_id": "390130a098cb428a880647d0d4a7c4d9/round_0003"
+      }
+    },
+    {
+      "node": "yolo_vision",
+      "status": {
+        "status": "ready",
+        "task_id": "390130a098cb428a880647d0d4a7c4d9",
+        "observation_id": "390130a098cb428a880647d0d4a7c4d9/round_0003",
+        "source_not_before_ns": 1793351546880844261
+      }
+    },
+    {
+      "node": "yolo_vision",
+      "status": {
+        "status": "processing",
+        "task_id": "390130a098cb428a880647d0d4a7c4d9",
+        "observation_id": "390130a098cb428a880647d0d4a7c4d9/round_0003",
+        "source_not_before_ns": 1793351546880844261
+      }
+    },
+    {
+      "node": "yolo_vision",
+      "status": {
+        "status": "success",
+        "detected_count": 2,
+        "object_count": 2,
+        "objects": [
+          {
+            "object_id": 0,
+            "point_count": 3907,
+            "confidence": 0.8089913725852966,
+            "pixel_bbox": [
+              499,
+              407,
+              566,
+              475
+            ],
+            "manipulation_class": "bowl",
+            "mask_pixels": 3907,
+            "valid_depth_points": 3907,
+            "valid_depth_ratio": 1.0,
+            "center_xy": [
+              -0.5230608391873669,
+              -0.3539374821914129
+            ],
+            "center_z": -0.007235870520088217,
+            "estimated_radius": 0.07555989289107329,
+            "estimated_diameter": 0.15111978578214658,
+            "observed_rim_radius": 0.0635901030486039,
+            "size_uncertainty": 0.004421487369567314,
+            "radius": 0.0799813802606406,
+            "rim_fit_residual": 0.002210743684783657,
+            "rim_fit_coverage_deg": 252.39808513235647,
+            "rim_fit_inlier_ratio": 0.56640625,
+            "position_valid": true,
+            "frame_id": "base",
+            "position_reason": "visual_rim_circle"
+          },
+          {
+            "object_id": 1,
+            "point_count": 2577,
+            "confidence": 0.3307972848415375,
+            "pixel_bbox": [
+              392,
+              384,
+              450,
+              436
+            ],
+            "manipulation_class": "bowl",
+            "mask_pixels": 2578,
+            "valid_depth_points": 2577,
+            "valid_depth_ratio": 0.9996121024049651,
+            "center_xy": [
+              -0.3733793823604782,
+              -0.5643379122802454
+            ],
+            "center_z": 0.0019673499702573287,
+            "estimated_radius": 0.06917171714512549,
+            "estimated_diameter": 0.13834343429025098,
+            "observed_rim_radius": 0.060348708124986224,
+            "size_uncertainty": 0.004396088956376198,
+            "radius": 0.07356780610150168,
+            "rim_fit_residual": 0.002198044478188099,
+            "rim_fit_coverage_deg": 121.16053070665362,
+            "rim_fit_inlier_ratio": 0.6893939393939394,
+            "position_valid": true,
+            "frame_id": "base",
+            "position_reason": "visual_rim_circle"
+          }
+        ],
+        "class_name": "bowl",
+        "rejected": [],
+        "tray": {
+          "status": "invalid",
+          "frame_id": "base",
+          "reason": "tray_inconsistent_depth"
+        },
+        "obstacles": [],
+        "perception": {
+          "mode": "single_yoloe_scene",
+          "model_inferences": 1,
+          "roi": [
+            330,
+            375,
+            930,
+            595
+          ],
+          "class_counts": {
+            "bowl": 2,
+            "tray": 1,
+            "spoon": 0
+          }
+        },
+        "rgbd_pair": {
+          "rgb_stamp_ns": 1793351553878195968,
+          "depth_stamp_ns": 1793351553875875072,
+          "rgb_frame_id": "camera_color_optical_frame",
+          "depth_frame_id": "camera_color_optical_frame",
+          "sync_slop_s": 0.1,
+          "width": 1280,
+          "height": 800
+        },
+        "camera_to_base_matrix": [
+          [
+            -0.779617582862909,
+            0.45925014540561804,
+            -0.42577661800046507,
+            -0.17858988937044343
+          ],
+          [
+            0.6261388753487286,
+            0.5584660222350658,
+            -0.5441192983032052,
+            0.4382847809591247
+          ],
+          [
+            -0.0121050926483309,
+            -0.6908002648768033,
+            -0.7229442999139795,
+            0.9676738807420829
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "camera_projection": {
+          "model": "rectified_pinhole",
+          "origin": "camera_info",
+          "width": 1280,
+          "height": 800,
+          "k": [
+            614.7130737304688,
+            0.0,
+            636.3009033203125,
+            0.0,
+            614.8883056640625,
+            397.95623779296875,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "frame_id": "camera_color_optical_frame",
+          "source_stamp_ns": 1793351553875875072,
+          "image_stamp_ns": 1793351553878195968
+        },
+        "source_stamp_ns": 1793351553875875072,
+        "rgb_depth_delta_s": 0.002320896,
+        "task_id": "390130a098cb428a880647d0d4a7c4d9",
+        "observation_id": "390130a098cb428a880647d0d4a7c4d9/round_0003",
+        "source_not_before_ns": 1793351546880844261
+      }
+    },
+    {
+      "node": "rim_locator",
+      "status": {
+        "status": "processing",
+        "task_id": "390130a098cb428a880647d0d4a7c4d9",
+        "observation_id": "390130a098cb428a880647d0d4a7c4d9/round_0003"
+      }
+    },
+    {
+      "node": "rim_locator",
+      "status": {
+        "status": "waiting_tf",
+        "task_id": "390130a098cb428a880647d0d4a7c4d9",
+        "observation_id": "390130a098cb428a880647d0d4a7c4d9/round_0003"
+      }
+    },
+    {
+      "node": "rim_locator",
+      "status": {
+        "status": "success",
+        "task_id": "390130a098cb428a880647d0d4a7c4d9",
+        "observation_id": "390130a098cb428a880647d0d4a7c4d9/round_0003",
+        "source_stamp_ns": 1793351553875875072,
+        "object_count": 2,
+        "objects": [
+          {
+            "object_id": 0,
+            "distance": 0.668122185747952,
+            "xyz": [
+              0.5191023464066729,
+              0.42061860282648883,
+              -0.004971571826571819
+            ],
+            "rpy": [
+              3.141592653589793,
+              0.0,
+              -3.057263077730671
+            ],
+            "candidate_count": 357,
+            "grasp_candidate_count": 8,
+            "local_count": 35,
+            "geometry": {
+              "wall_radius": 0.0125,
+              "wall_count": 72,
+              "wall_span": 0.020519141272976275,
+              "wall_residual": 0.0005084795418403086,
+              "anchor_plane_distance": 0.004516460900198378,
+              "wall_tilt_deg": 14.161587717985622,
+              "corroborating_radius": 0.018750000000000003,
+              "corroborating_count": 149,
+              "normal_change_deg": 2.0020170010528227,
+              "searched_contacts": 15,
+              "rejected_neighborhoods": {
+                "pose_not_found:wall_normal_out_of_range": 8,
+                "pose_not_found:wall_fit_residual": 20,
+                "pose_not_found:degenerate_wall_neighborhood": 7,
+                "pose_not_found:uncorroborated_wall_normal": 4,
+                "pose_not_found:insufficient_wall_points": 2,
+                "pose_not_found:anchor_not_on_wall": 1
+              },
+              "method": "supported_wall_circle_radial",
+              "circle_center_xy": [
+                0.5246602119755428,
+                0.3548684270007127
+              ],
+              "circle_radius": 0.06445245502390524,
+              "circle_residual": 0.0021870973874951963,
+              "circle_coverage_deg": 238.16139659982963,
+              "circle_inlier_ratio": 0.6838235294117647,
+              "circle_inlier_count": 186,
+              "circle_sector_count": 6,
+              "circle_min_coverage_deg": 120.0,
+              "circle_min_sector_count": 4,
+              "circle_input_count": 357,
+              "circle_sample_count": 272,
+              "measured_wall_normal": [
+                0.0802703985239829,
+                0.9662812336210815,
+                -0.24465739447750634
+              ],
+              "radial_wall_deviation_deg": 9.580469727986396,
+              "radial_contact_error": 0.0015322060027462836,
+              "outside_finger_axis": "positive_y",
+              "tool_tilt_deg": 0.0
+            }
+          },
+          {
+            "object_id": 1,
+            "distance": 0.7129210574421905,
+            "xyz": [
+              0.34931110259845877,
+              0.6214806414892905,
+              0.006039484819226559
+            ],
+            "rpy": [
+              3.141592653589793,
+              0.0,
+              -2.7262123799533313
+            ],
+            "candidate_count": 273,
+            "grasp_candidate_count": 8,
+            "local_count": 34,
+            "geometry": {
+              "wall_radius": 0.0125,
+              "wall_count": 69,
+              "wall_span": 0.021066177360374173,
+              "wall_residual": 0.0011161697188340083,
+              "anchor_plane_distance": 0.003956164572620275,
+              "wall_tilt_deg": 14.533309635934136,
+              "corroborating_radius": 0.018750000000000003,
+              "corroborating_count": 128,
+              "normal_change_deg": 2.7913270157003667,
+              "searched_contacts": 9,
+              "rejected_neighborhoods": {
+                "pose_not_found:anchor_not_on_wall": 8,
+                "pose_not_found:wall_fit_residual": 8,
+                "pose_not_found:wall_normal_out_of_range": 3,
+                "pose_not_found:degenerate_wall_neighborhood": 1,
+                "pose_not_found:uncorroborated_wall_normal": 3,
+                "pose_not_found:insufficient_wall_points": 1
+              },
+              "method": "supported_wall_fallback",
+              "circle_fallback_reason": "pose_not_found:circle_insufficient_coverage",
+              "circle_fit_rejected": {
+                "circle_center_xy": [
+                  0.37013872676167664,
+                  0.5753689405456577
+                ],
+                "circle_radius": 0.05102654769132342,
+                "circle_residual": 0.002092495314014514,
+                "circle_coverage_deg": 117.55348546262607,
+                "circle_inlier_ratio": 0.8,
+                "circle_inlier_count": 148,
+                "circle_sector_count": 4,
+                "circle_min_coverage_deg": 120.0,
+                "circle_min_sector_count": 4,
+                "circle_input_count": 273,
+                "circle_sample_count": 185,
+                "rim_component_count": 2545,
+                "rim_z_top": 0.007841415261726475,
+                "rim_z_min": -0.000528518906261155,
+                "rim_z_max": 0.013855594969740093
+              },
+              "outside_finger_axis": "positive_y",
+              "measured_wall_normal": [
+                -0.39062545600585485,
+                0.8856858703057541,
+                -0.2509428067527666
+              ],
+              "tool_tilt_deg": 0.0
+            }
+          }
+        ],
+        "rejected": [],
+        "cloud_transform": {
+          "source_frame": "camera_color_optical_frame",
+          "target_frame": "base_link",
+          "translation": [
+            0.17858988937044337,
+            -0.4382847809591247,
+            0.9676738807420829
+          ],
+          "rotation": [
+            0.8747896754380383,
+            -0.31018570841352633,
+            0.11822028110499652,
+            -0.3529189923742641
+          ],
+          "source_stamp_ns": 1793351553875875072
+        },
+        "ordered_object_ids": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "detected_count": 2,
+  "target_count": 2,
+  "selected_object_ids": [],
+  "preview_batches": [],
+  "intermediate_previews": [],
+  "candidate_attempt_count": 0,
+  "rejected": {
+    "yolo_vision": [],
+    "rim_locator": []
+  },
+  "grasp_pose_overlay_status": "no_selected_pose"
+}

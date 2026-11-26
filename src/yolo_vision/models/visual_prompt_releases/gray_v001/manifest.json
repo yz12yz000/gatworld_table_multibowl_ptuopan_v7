@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "method": "yoloe_visual_prompt_no_training",
+  "classes": [
+    "bowl",
+    "tray"
+  ],
+  "profile": {
+    "schema_version": 1,
+    "annotation": "annotations/gray_table.json",
+    "inference_roi": [
+      220,
+      300,
+      1000,
+      700
+    ],
+    "imgsz": 960
+  },
+  "annotation": {
+    "schema_version": 1,
+    "image": "images/gray_table.jpeg",
+    "image_size": [
+      1280,
+      800
+    ],
+    "objects": [
+      {
+        "class_id": 0,
+        "bbox_xyxy": [
+          574,
+          394,
+          650,
+          465
+        ]
+      },
+      {
+        "class_id": 0,
+        "bbox_xyxy": [
+          757,
+          401,
+          857,
+          479
+        ]
+      },
+      {
+        "class_id": 0,
+        "bbox_xyxy": [
+          824,
+          486,
+          881,
+          537
+        ]
+      },
+      {
+        "class_id": 0,
+        "bbox_xyxy": [
+          743,
+          484,
+          798,
+          540
+        ]
+      },
+      {
+        "class_id": 1,
+        "bbox_xyxy": [
+          350,
+          392,
+          582,
+          532
+        ]
+      }
+    ]
+  },
+  "ultralytics_version": "8.4.89",
+  "base_model_sha256": "48f24206bc8680d60cbbfa296b0140da849669b9515058b72f5a945142df0654",
+  "reference_sha256": "b7069c870fbf81c1dffcbbdca357b41fd59b48f7223ee9666c6b42bc90817055",
+  "annotation_sha256": "481b55eeb0ceb26371f50229fefb29f87b18f7e6df11e6c0aa4b65fd645cde88",
+  "model_sha256": "4e49732cf334eb2b17675d2d5e851d368c86ae634651192ebdfb999b90a14e1f",
+  "validation_status": "reference_smoke_only_not_hardware_approved"
+}

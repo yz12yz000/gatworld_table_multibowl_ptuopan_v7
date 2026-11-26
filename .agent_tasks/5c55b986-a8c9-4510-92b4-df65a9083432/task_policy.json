@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "plan_id": "5c55b986-a8c9-4510-92b4-df65a9083432",
+  "task_type": "clear_table",
+  "selector": {"kind": "all_bowls"},
+  "priority": {"order": "largest_first", "regions": []},
+  "limits": {"max_completed_objects": 2, "max_reobservations": 2, "max_observation_rounds": 30, "max_replans": 12, "deadline_s": 900},
+  "mode": "preview",
+  "runner_protocol_version": "table-runner-v1",
+  "workspace_revision": "release:table-clean-v1",
+  "model": {"provider": "openai", "model": "gpt-6-sol", "plan_hash": "6adecf34ce2830f9b437a6ac84f55a9d04660db79574930741b9363b1e698f9e"}
+}

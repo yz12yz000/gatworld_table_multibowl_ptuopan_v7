@@ -1,0 +1,38 @@
+{
+  "task": "判断机器人前方是否存在黄色物块",
+  "status": "observation_captured",
+  "movement_performed": false,
+  "model_required": "qwen-local/Qwen3-VL-32B-Instruct",
+  "model_status": "not_invoked_by_robot_node",
+  "visual_decision": "needs_local_qwen3_vl_review",
+  "yellow_block": {
+    "present": null,
+    "confidence": null,
+    "candidate_bbox_or_mask": null,
+    "reason": "RGB frame is captured for local Qwen3-VL review; no color-threshold guess is made."
+  },
+  "rgb": {
+    "topic": "/camera/image_raw",
+    "encoding": "yuv422_yuy2",
+    "width": 640,
+    "height": 480,
+    "step": 1280,
+    "received_unix_s": 1791193542.1731954,
+    "raw_bytes": 614400,
+    "artifact": "mm_yellow_block_rgb.ppm"
+  },
+  "lidar": {
+    "topic": "/scan",
+    "frame_id": "laser_link",
+    "angle_min_rad": -1.5707963705062866,
+    "angle_max_rad": 1.5707963705062866,
+    "angle_increment_rad": 0.013993730768561363,
+    "range_min_m": 0.15000000596046448,
+    "range_max_m": 100.0,
+    "point_count": 226,
+    "finite_point_count": 223,
+    "nearest_valid_range_m": 0.49799999594688416,
+    "received_unix_s": 1791193542.179071,
+    "artifact": "mm_yellow_block_scan.json"
+  }
+}

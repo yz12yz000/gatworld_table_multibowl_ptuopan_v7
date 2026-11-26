@@ -1,0 +1,37 @@
+{
+  "task": "把桌上两只碗收入托盘",
+  "preview_plan_id": "0bfe9fd1-b403-456b-9c06-1b2d49e9902b",
+  "execute_plan_id": "23d3fc37-69f3-495e-b379-5f103d091479",
+  "plan_id": "23d3fc37-69f3-495e-b379-5f103d091479",
+  "preview": {
+    "passed": true,
+    "outcome": "planned",
+    "simulated": false,
+    "hardware_motion_requested": false,
+    "result": "reports/table/0bfe9fd1-b403-456b-9c06-1b2d49e9902b/result.json"
+  },
+  "execute": {
+    "passed": false,
+    "outcome": "partial",
+    "exit_code": 1,
+    "stop_reason": "object_position_uncertain",
+    "verified_placed_count": 0,
+    "motion_completed_count": 1,
+    "grasp_verified": false,
+    "placement_verified": false,
+    "returned_home": true,
+    "observed_bowls": 2,
+    "unhandled_bowls": 2,
+    "unsupported_targets_observed": 0,
+    "result": "reports/table/23d3fc37-69f3-495e-b379-5f103d091479/result.json"
+  },
+  "previous_attempt": {
+    "preview_plan_id": "5c55b986-a8c9-4510-92b4-df65a9083432",
+    "preview_result": "reports/table/5c55b986-a8c9-4510-92b4-df65a9083432/result.json",
+    "execute_plan_id": "cb7351ed-f450-4552-add5-92ceadfc6eb0",
+    "execute_result": "reports/table/cb7351ed-f450-4552-add5-92ceadfc6eb0/result.json",
+    "execute_stop_reason": "gripper_command_failed:1:gripper_state_feedback_timeout:require_GPP_raw_register_reply",
+    "verified_placed_count": 0
+  },
+  "note": "本次在线preview通过完整路径校验，未请求硬件运动。本次execute第一轮动作完成且runner报告已回初始位，但后续观察因object_position_uncertain（期间亦出现source_outside_detection_view）耗尽重观察预算而停止；原始结果verified_placed_count=0、grasp_verified=false、placement_verified=false，不能认定任一碗已放妥。两只碗均未确认处理，未再次启动runner或重抓；请现场看护人员核查桌面、托盘及夹爪。新旧原始证据保留于reports/table/<plan_id>及工作区.agent_tasks/<plan_id>。"
+}

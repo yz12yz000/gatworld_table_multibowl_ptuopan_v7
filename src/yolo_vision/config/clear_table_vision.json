@@ -6,9 +6,9 @@
   "output_topic": "/yolo_vision/object_cloud",
   "target_class": "bowl",
   "confidence": 0.25,
-  "imgsz": 512,
-  "device": "intel:cpu",
-  "model_path": "yolo26n-seg_openvino_model",
+  "imgsz": 960,
+  "device": "cpu",
+  "model_path": "models/visual_prompt_releases/live_five_white_bowl_v002/model.pt",
   "sync_queue_size": 20,
   "sync_slop": 0.1,
   "input_timeout": 90.0,
@@ -18,13 +18,27 @@
   "publish_debug": true,
   "max_source_age": 10.0,
   "inference_roi": [
-    300,
-    390,
-    950,
-    630
+    330,
+    340,
+    960,
+    615
   ],
-  "inference_tile_size": 512,
+  "inference_tile_size": 0,
   "tile_overlap": 0.5,
   "tile_mask_iou": 0.5,
-  "tile_single_confidence": 0.25
+  "tile_single_confidence": 0.25,
+  "scene_classes": [
+    "bowl",
+    "tray",
+    "cup",
+    "plate",
+    "spoon"
+  ],
+  "class_aliases": {
+    "plate": "bowl",
+    "cup": "bowl"
+  },
+  "class_confidences": {
+    "tray": 0.5
+  }
 }
